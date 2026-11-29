@@ -5,12 +5,15 @@
     const hidden = document.getElementById('patientIdHidden');
     const status = document.getElementById('patientSearchStatus');
     const register = document.getElementById('registerPatientButton');
+    // M7b: texts come from the search box's data-text-* attributes (translated on the page); English otherwise.
+    const text = (key, fallback, ...values) => (input.dataset[key] || fallback)
+        .replace(/\{(\d)\}/g, (_, i) => values[Number(i)] ?? '');
     const list = document.createElement('div');
     list.id = 'patientSearchResults';
     list.className = 'list-group shadow-sm position-absolute w-100';
     list.style.cssText = 'z-index:1050;max-height:260px;overflow-y:auto';
     list.setAttribute('role', 'listbox');
-    list.setAttribute('aria-label', 'Matching patients');
+    list.setAttribute('aria-label', text('textMatching', 'Matching patients'));
     list.hidden = true;
     input.parentElement.appendChild(list);
     input.setAttribute('role', 'combobox');
@@ -34,7 +37,7 @@
     function validateSelection() {
         const valid = Number.isSafeInteger(Number(hidden.value)) && Number(hidden.value) > 0
             && input.value.trim().length > 0;
-        input.setCustomValidity(valid ? '' : 'Select a patient from the search results.');
+        input.setCustomValidity(valid ? '' : text('textSelectFromResults', 'Select a patient from the search results.'));
         // Prevent accidental registration while a patient is selected, including initial preselection.
         register.disabled = valid;
         return valid;
@@ -46,7 +49,7 @@
         hidden.value = String(id);
         input.value = patient.fullName + (patient.primaryPhone ? ' — ' + patient.primaryPhone : '');
         validateSelection(); close();
-        status.textContent = 'Selected patient #' + id + ': ' + patient.fullName;
+        status.textContent = text('textSelected', 'Selected patient #{0}: {1}', id, patient.fullName);
         input.focus();
     }
     function highlight(index) {
@@ -64,7 +67,7 @@
         close();
         items = results.filter(p => Number.isSafeInteger(Number(p.id))
             && Number(p.id) > 0 && typeof p.fullName === 'string');
-        if (!items.length) { status.textContent = 'No matching patients. Try another search or register a patient.'; return; }
+        if (!items.length) { status.textContent = text('textNoMatch', 'No matching patients. Try another search or register a patient.'); return; }
         items.forEach((p, i) => {
             const option = document.createElement('button');
             option.type = 'button'; option.tabIndex = -1;
@@ -88,9 +91,9 @@
         hidden.value = '';
         validateSelection();
         const term = input.value.trim();
-        if (term.length < 2) { status.textContent = 'Type at least 2 characters.'; return; }
+        if (term.length < 2) { status.textContent = text('textTooShort', 'Type at least 2 characters.'); return; }
         const current = revision;
-        status.textContent = 'Searching…';
+        status.textContent = text('textSearching', 'Searching…');
         timer = setTimeout(async () => {
             const controller = new AbortController(); request = controller;
             try {
@@ -109,7 +112,7 @@
                 render(results);
             } catch (error) {
                 if (error.name === 'AbortError' || current !== revision) return;
-                close(); status.textContent = 'Patient search is unavailable. Check your connection/sign-in, then try again.';
+                close(); status.textContent = text('textUnavailable', 'Patient search is unavailable. Check your connection/sign-in, then try again.');
             }
         }, 300);
     });
@@ -121,7 +124,7 @@
         else if (e.key === 'Enter') {
             e.preventDefault();
             if (active >= 0) select(items[active]);
-            else status.textContent = 'Choose a result with the arrow keys or click a patient.';
+            else status.textContent = text('textChooseResult', 'Choose a result with the arrow keys or click a patient.');
         }
     });
     input.addEventListener('blur', () => setTimeout(() => {
@@ -136,7 +139,7 @@
     register.addEventListener('click', () => {
         popup = window.open(register.dataset.popupUrl, 'NewPatient',
             'width=900,height=700,scrollbars=yes,resizable=yes');
-        if (!popup) status.textContent = 'Allow popups to register a patient, then try again.';
+        if (!popup) status.textContent = text('textAllowPopups', 'Allow popups to register a patient, then try again.');
     });
     window.addEventListener('message', e => {
         if (e.origin !== location.origin || !popup || e.source !== popup ||
@@ -144,5 +147,5 @@
         select(e.data.patient);
     });
     validateSelection();
-    if (Number(hidden.value) > 0) status.textContent = 'Selected patient #' + hidden.value;
+    if (Number(hidden.value) > 0) status.textContent = text('textSelectedId', 'Selected patient #{0}', hidden.value);
 })();

@@ -202,7 +202,7 @@
      aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-            <form asp-action="AddPhone" method="post" id="addPhoneForm" data-contact-modal="true">
+            <form asp-action="AddPhone" method="post" id="addPhoneForm" data-contact-modal="true" data-text-saving="@T["Saving…"]" data-text-not-confirmed="@T["Could not confirm the save. Refresh and check the contact list before submitting again."]" data-text-not-confirmed-sign-in="@T["Could not confirm the save. Refresh and check the contact list and your sign-in before submitting again."]" data-text-could-not-save="@T["Could not save. Check the values and try again."]" data-text-interrupted="@T["The connection was interrupted. Refresh and check the contact list before submitting again."]">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="patientId" value="@patient.Id" />
 
@@ -260,7 +260,7 @@
      aria-labelledby="addAddressTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
-            <form asp-action="AddAddress" method="post" data-contact-modal>
+            <form asp-action="AddAddress" method="post" data-contact-modal data-text-saving="@T["Saving…"]" data-text-not-confirmed="@T["Could not confirm the save. Refresh and check the contact list before submitting again."]" data-text-not-confirmed-sign-in="@T["Could not confirm the save. Refresh and check the contact list and your sign-in before submitting again."]" data-text-could-not-save="@T["Could not save. Check the values and try again."]" data-text-interrupted="@T["The connection was interrupted. Refresh and check the contact list before submitting again."]">
                 @Html.AntiForgeryToken()
                 <input type="hidden" name="patientId" value="@patient.Id" />
                 <div class="modal-header">

@@ -1,25 +1,33 @@
-﻿@{
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
+@{
+    // P3: shown in the booking pop-up after registering (or choosing) a patient; sends the patient back and closes.
+    // M7b: in English and Arabic, right to left in Arabic.
     Layout = null;
+    var culture = System.Globalization.CultureInfo.CurrentUICulture;
+    var dir = culture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+    var bootstrapCss = dir == "rtl" ? "~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" : "~/lib/bootstrap/dist/css/bootstrap.min.css";
+    var title = ViewBag.ExistingPatient == true ? T["Patient selected"] : T["Patient Registered"];
 }
 <!DOCTYPE html>
-<html>
+<html lang="@culture.TwoLetterISOLanguageName" dir="@dir">
 <head>
     <meta charset="utf-8" />
-    <title>Patient Registered</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+    <link rel="stylesheet" href="@Url.Content(bootstrapCss)" asp-append-version="true" />
     <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" asp-append-version="true" />
 </head>
 <body class="bg-light">
-    <div class="container py-5 text-center">
+    <main class="container py-5 text-center">
         <div class="card mx-auto" style="max-width:400px;">
             <div class="card-body">
-                <h5 class="text-success"><i class="bi bi-check-circle-fill"></i> @(ViewBag.ExistingPatient == true ? "Patient selected" : "Patient Registered")</h5>
-                <p class="mb-0"><strong>@ViewBag.NewPatientName</strong></p>
-                <p class="text-muted small">ID: @ViewBag.NewPatientId</p>
-                <button type="button" class="btn btn-primary btn-sm" onclick="sendAndClose()">Close & Return</button>
+                <h1 class="h5 text-success"><i class="bi bi-check-circle-fill" aria-hidden="true"></i> @title</h1>
+                <p class="mb-0"><strong dir="auto">@ViewBag.NewPatientName</strong></p>
+                <p class="text-muted small">@T["Patient #{0}", ViewBag.NewPatientId]</p>
+                <button type="button" class="btn btn-primary btn-sm" onclick="sendAndClose()">@T["Close and return"]</button>
             </div>
         </div>
-    </div>
+    </main>
     <script>
             const createdPatient = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(new
                 {
@@ -36,6 +44,5 @@
             }
             setTimeout(sendAndClose, 3000);
     </script>
-
 </body>
 </html>

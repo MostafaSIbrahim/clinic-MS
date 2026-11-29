@@ -1,12 +1,14 @@
 @model UpdatePatientMedicalRequest
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
 @{
-    ViewData["Title"] = "Edit Medical Info";
+    // M7b: in English and Arabic. Rules unchanged.
+    ViewData["Title"] = T["Edit medical information"].Value;
 }
 
 <div class="page-toolbar">
-    <h1 class="mb-0"><i class="bi bi-heart-pulse me-2"></i>Edit Medical Information</h1>
+    <h1 class="mb-0"><i class="bi bi-heart-pulse me-2" aria-hidden="true"></i>@T["Edit medical information"]</h1>
     <a asp-action="Details" asp-route-id="@ViewContext.RouteData.Values["id"]" class="btn btn-sm btn-outline-secondary">
-        <i class="bi bi-arrow-left me-1"></i>Back to Patient
+        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>@T["Back to patient"]
     </a>
 </div>
 
@@ -19,52 +21,52 @@
 
             <div class="row g-3">
                 <div class="col-12 col-md-4">
-                    <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
+                    <label asp-for="DateOfBirth" class="form-label">@T["Date of birth"]</label>
                     <input asp-for="DateOfBirth" type="date" class="form-control" />
                 </div>
                 <div class="col-12 col-md-4">
-                    <label asp-for="Gender" class="form-label">Gender</label>
+                    <label asp-for="Gender" class="form-label">@T["Gender"]</label>
                     <select asp-for="Gender" class="form-select">
-                        <option value="">— Select —</option>
-                        <option value="Male">Male</option>
-                        <option value="Female">Female</option>
+                        <option value="">— @T["Select"] —</option>
+                        <option value="Male">@T["Male"]</option>
+                        <option value="Female">@T["Female"]</option>
                     </select>
                 </div>
                 <div class="col-12 col-md-4">
-                    <label asp-for="BloodType" class="form-label">Blood Type</label>
+                    <label asp-for="BloodType" class="form-label">@T["Blood type"]</label>
                     <select asp-for="BloodType" class="form-select">
-                        <option value="">— Select —</option>
-                        @foreach (var bt in new[] { "APositive","ANegative","BPositive","BNegative","ABPositive","ABNegative","OPositive","ONegative" })
+                        <option value="">— @T["Select"] —</option>
+                        @foreach (var (bt, shown) in new[] { ("APositive", "A+"), ("ANegative", "A−"), ("BPositive", "B+"), ("BNegative", "B−"), ("ABPositive", "AB+"), ("ABNegative", "AB−"), ("OPositive", "O+"), ("ONegative", "O−") })
                         {
-                            <option value="@bt">@bt</option>
+                            <option value="@bt" dir="ltr">@shown</option>
                         }
                     </select>
                 </div>
                 <div class="col-12 col-md-4">
-                    <label asp-for="HeightCm" class="form-label">Height (cm)</label>
+                    <label asp-for="HeightCm" class="form-label">@T["Height (cm)"]</label>
                     <input asp-for="HeightCm" type="number" step="0.1" class="form-control" />
                 </div>
                 <div class="col-12 col-md-4">
-                    <label asp-for="Weight" class="form-label">Weight (kg)</label>
+                    <label asp-for="Weight" class="form-label">@T["Weight (kg)"]</label>
                     <input asp-for="Weight" type="number" step="0.1" class="form-control" />
                 </div>
                 <div class="col-12">
-                    <label asp-for="Allergies" class="form-label">Allergies</label>
+                    <label asp-for="Allergies" class="form-label">@T["Allergies"]</label>
                     <textarea asp-for="Allergies" class="form-control" rows="2"></textarea>
                 </div>
                 <div class="col-12">
-                    <label asp-for="ChronicDiseases" class="form-label">Chronic Diseases</label>
+                    <label asp-for="ChronicDiseases" class="form-label">@T["Chronic diseases"]</label>
                     <textarea asp-for="ChronicDiseases" class="form-control" rows="2"></textarea>
                 </div>
                 <div class="col-12">
-                    <label asp-for="Notes" class="form-label">Notes</label>
+                    <label asp-for="Notes" class="form-label">@T["Notes"]</label>
                     <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
                 </div>
             </div>
 
             <div class="form-actions d-flex gap-2">
-                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Save</button>
-                <a asp-action="Details" asp-route-id="@ViewContext.RouteData.Values["id"]" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>@T["Save"]</button>
+                <a asp-action="Details" asp-route-id="@ViewContext.RouteData.Values["id"]" class="btn btn-outline-secondary">@T["Cancel"]</a>
             </div>
         </form>
     </div>

@@ -1,24 +1,36 @@
-﻿@{
-    Layout = null; // صفحة مستقلة ذات تصميم جذاب للمرضى
+﻿@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
+@inject SafyaClinic.Application.Settings.IClinicProfileService ClinicProfile
+@using System.Globalization
+@using Microsoft.AspNetCore.Localization
+@{
+    // The public page for patients, with its own design. M7b: it follows the language switch like the rest of the
+    // site, but opens in Arabic for a visitor who hasn't chosen a language. The clinic's name, tagline and phone
+    // come from the clinic profile (M5d).
+    Layout = null;
+    if (!Context.Request.Cookies.ContainsKey(CookieRequestCultureProvider.DefaultCookieName))
+        CultureInfo.CurrentUICulture = new CultureInfo(SafyaClinic.Web.Localization.AppCultures.Arabic);
+    var culture = CultureInfo.CurrentUICulture;
+    var isArabic = culture.TextInfo.IsRightToLeft;
+    var profile = await ClinicProfile.GetAsync();
+    var clinicName = isArabic && !string.IsNullOrWhiteSpace(profile.NameAr) ? profile.NameAr! : profile.NameEn;
+    var tagline = isArabic && !string.IsNullOrWhiteSpace(profile.TaglineAr) ? profile.TaglineAr : profile.TaglineEn;
     var clinicInfo = new
     {
-        Name = "Safya Clinic",
-        Tagline = "عناية متكاملة لصحتك ولياقتك",
         Instagram = "https://www.instagram.com/dr.enaselharouny?utm_source=qr",
-        Facebook = "https://www.facebook.com/SafyaClinic" // يمكنك تغيير الرابط
+        Facebook = "https://www.facebook.com/SafyaClinic"
     };
 }
 
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="@culture.TwoLetterISOLanguageName" dir="@(isArabic ? "rtl" : "ltr")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@clinicInfo.Name - @clinicInfo.Tagline</title>
+    <title>@clinicName@(string.IsNullOrWhiteSpace(tagline) ? "" : $" - {tagline}")</title>
     @* F6: fonts, icons and Bootstrap (RTL) are served by the app. *@
     <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="@Url.Content(isArabic ? "~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" : "~/lib/bootstrap/dist/css/bootstrap.min.css")" asp-append-version="true" />
     @* Branding: this public page has no shared layout, so include logo sizing explicitly. *@
     <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/branding.css" asp-append-version="true" />
@@ -180,23 +192,24 @@
     <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
         <div class="container">
             @* Branding: use the approved wordmark instead of the placeholder letter and duplicated text. *@
-            <a class="navbar-brand clinic-brand-link" asp-controller="Home" asp-action="Index" aria-label="عيادة صافيا - الصفحة الرئيسية">
+            <a class="navbar-brand clinic-brand-link" asp-controller="Home" asp-action="Index" aria-label="@T["{0} — home page", clinicName]">
                 @await Html.PartialAsync("_ClinicLogo", "clinic-logo--landing")
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="@T["Menu"]">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-center gap-3">
-                    <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="#services">خدماتنا</a></li>
-                    <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="#videos">المحتوى الطبي</a></li>
-                    <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="#contact">تواصل معنا</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="#services">@T["Our services"]</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="#videos">@T["Medical content"]</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="#contact">@T["Contact us"]</a></li>
                     <!-- Portal Login for Staff & Admin -->
                     <li class="nav-item ms-lg-3">
                         <a href="/Auth/Login" class="btn btn-outline-teal btn-sm px-4">
-                            <i aria-hidden="true" class="bi bi-box-arrow-in-left me-1"></i> دخول الطاقم الطبي
+                            <i aria-hidden="true" class="bi bi-box-arrow-in-left me-1"></i> @T["Staff sign-in"]
                         </a>
                     </li>
+                    <li class="nav-item"><partial name="_LanguageSwitch" /></li>
                 </ul>
             </div>
         </div>
@@ -207,13 +220,13 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-8">
-                    <span class="badge badge-coming-soon mb-3">رعايتكم هي أولوِيتنا</span>
-                    <h1 class="hero-title mb-4">عيادة صافيا الطبية ترحب بكم</h1>
-                    <p class="lead text-muted mb-4">نقدم أحدث الخدمات الطبية المتخصصة تحت إشراف نخبة من الأطباء لضمان صحة أفضل لك ولعائلتك.</p>
+                    <span class="badge badge-coming-soon mb-3">@T["Your care is our priority"]</span>
+                    <h1 class="hero-title mb-4">@T["{0} welcomes you", clinicName]</h1>
+                    <p class="lead text-muted mb-4">@(string.IsNullOrWhiteSpace(tagline) ? T["We offer specialised medical care by experienced doctors, for better health for you and your family."].Value : tagline)</p>
                     <div class="d-flex justify-content-center gap-3 flex-wrap">
-                        <a href="#contact" class="btn btn-gradient">تواصل معنا الآن</a>
-                        <button class="btn btn-outline-secondary rounded-pill px-4" disabled title="قريباً">
-                            حجز موعد (قريباً)
+                        <a href="#contact" class="btn btn-gradient">@T["Contact us now"]</a>
+                        <button class="btn btn-outline-secondary rounded-pill px-4" disabled title="@T["Coming soon"]">
+                            @T["Book an appointment (coming soon)"]
                         </button>
                     </div>
                 </div>
@@ -225,33 +238,33 @@
     <section id="services" class="py-5">
         <div class="container py-4">
             <div class="text-center mb-5">
-                <h2 class="fw-bold text-dark">تخصصاتنا وخدماتنا</h2>
-                <p class="text-muted">تغطية طبية شاملة ومتميزة لتلبية كافة احتياجاتكم الصحية</p>
+                <h2 class="fw-bold text-dark">@T["Our specialties and services"]</h2>
+                <p class="text-muted">@T["Complete, high-quality medical care for all your health needs"]</p>
             </div>
             <div class="row g-4">
                 <!-- Internal Medicine -->
                 <div class="col-md-4">
                     <div class="card service-card p-4 text-center">
                         <div class="service-icon mx-auto"><i aria-hidden="true" class="bi bi-heart-pulse"></i></div>
-                        <h4 class="fw-bold mb-3">الباطنة العامة</h4>
-                        <p class="text-muted">تشخيص وعلاج الأمراض المزمنة، المتابعة الدورية، والفحوصات الشاملة بأحدث التقنيات.</p>
+                        <h3 class="h4 fw-bold mb-3">@T["Internal Medicine"]</h3>
+                        <p class="text-muted">@T["Diagnosis and treatment of chronic illness, regular follow-up and full check-ups with modern equipment."]</p>
                     </div>
                 </div>
                 <!-- Nutrition -->
                 <div class="col-md-4">
                     <div class="card service-card p-4 text-center">
                         <div class="service-icon mx-auto"><i aria-hidden="true" class="bi bi-basket2"></i></div>
-                        <h4 class="fw-bold mb-3">التغذية العلاجية</h4>
-                        <p class="text-muted">برامج غذائية مخصصة لإنقاص أو زيادة الوزن، وتغذية الرياضيين والمرضى باحترافية.</p>
+                        <h3 class="h4 fw-bold mb-3">@T["Clinical nutrition"]</h3>
+                        <p class="text-muted">@T["Personal diet plans to lose or gain weight, and expert nutrition for athletes and patients."]</p>
                     </div>
                 </div>
                 <!-- Physio Therapy (Coming Soon) -->
                 <div class="col-md-4">
                     <div class="card service-card p-4 text-center position-relative">
                         <div class="service-icon mx-auto"><i aria-hidden="true" class="bi bi-person-hearts"></i></div>
-                        <span class="badge badge-coming-soon position-absolute top-0 end-0 m-3">قريباً</span>
-                        <h4 class="fw-bold mb-3">العلاج الطبيعي</h4>
-                        <p class="text-muted">جلسات تأهيل وإعادة حركة بأحدث الأجهزة لمساعدتك على استعادة نشاطك وصحتك البدنية.</p>
+                        <span class="badge badge-coming-soon position-absolute top-0 end-0 m-3">@T["Coming soon"]</span>
+                        <h3 class="h4 fw-bold mb-3">@T["Physiotherapy"]</h3>
+                        <p class="text-muted">@T["Rehabilitation sessions with modern equipment to help you regain your movement and fitness."]</p>
                     </div>
                 </div>
             </div>
@@ -263,21 +276,21 @@
         <div class="container py-4">
             <div class="row align-items-center g-5">
                 <div class="col-lg-5">
-                    <h2 class="fw-bold mb-3">تابعوا نصائحنا الطبية على إنستغرام</h2>
-                    <p class="text-muted mb-4">نشارككم يومياً فيديوهات توعوية ونصائح طبية للحفاظ على صحتكم وإجابات على أشهر استفساراتكم.</p>
+                    <h2 class="fw-bold mb-3">@T["Follow our medical tips on Instagram"]</h2>
+                    <p class="text-muted mb-4">@T["Every day we share health videos, medical tips and answers to the most common questions."]</p>
 
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        <a href="@clinicInfo.Instagram" target="_blank" class="social-link bg-instagram">
+                        <a href="@clinicInfo.Instagram" target="_blank" rel="noopener" class="social-link bg-instagram" aria-label="Instagram">
                             <i aria-hidden="true" class="bi bi-instagram"></i>
                         </a>
-                        <a href="@clinicInfo.Facebook" target="_blank" class="social-link bg-facebook">
+                        <a href="@clinicInfo.Facebook" target="_blank" rel="noopener" class="social-link bg-facebook" aria-label="Facebook">
                             <i aria-hidden="true" class="bi bi-facebook"></i>
                         </a>
-                        <span class="fw-bold">dr.enaselharouny</span>
+                        <span class="fw-bold" dir="ltr">@@dr.enaselharouny</span>
                     </div>
 
-                    <a href="@clinicInfo.Instagram" target="_blank" class="btn btn-outline-teal">
-                        زيارة حساب إنستغرام <i aria-hidden="true" class="bi bi-arrow-left ms-2"></i>
+                    <a href="@clinicInfo.Instagram" target="_blank" rel="noopener" class="btn btn-outline-teal">
+                        @T["Visit our Instagram"] <i aria-hidden="true" class="bi @(isArabic ? "bi-arrow-left" : "bi-arrow-right") ms-2"></i>
                     </a>
                 </div>
 
@@ -300,25 +313,25 @@
                 <div class="col-lg-8">
                     <div class="card service-card p-5">
                         <div class="text-center mb-4">
-                            <h3 class="fw-bold">مركز الرسائل والتواصل</h3>
-                            <p class="text-muted">يسعدنا استقبال استفساراتكم وملاحظاتكم وسنقوم بالرد عليكم في أقرب وقت</p>
+                            <h2 class="h3 fw-bold">@T["Messages and contact"]</h2>
+                            <p class="text-muted">@T["We welcome your questions and comments and will reply as soon as we can."]</p>
                         </div>
-                        <form id="contactForm" onsubmit="event.preventDefault(); alert('تم استلام رسالتكم بنجاح وسنتواصل معكم قريباً!');">
+                        <form id="contactForm" data-sent="@T["Thank you. We have received your message and will contact you soon."]" onsubmit="event.preventDefault(); alert(this.dataset.sent);">
                             <div class="row g-3">
                                 <div class="col-md-6">
-                                    <label class="form-label fw-semibold">الاسم بالكامل</label>
-                                    <input type="text" class="form-control rounded-3" required placeholder="أدخل اسمك">
+                                    <label for="contactName" class="form-label fw-semibold">@T["Full name"]</label>
+                                    <input id="contactName" type="text" class="form-control rounded-3" required autocomplete="name">
                                 </div>
                                 <div class="col-md-6">
-                                    <label class="form-label fw-semibold">رقم الهاتف / الواتساب</label>
-                                    <input type="tel" class="form-control rounded-3" required placeholder="01xxxxxxxx">
+                                    <label for="contactPhone" class="form-label fw-semibold">@T["Phone / WhatsApp number"]</label>
+                                    <input id="contactPhone" type="tel" class="form-control rounded-3" required placeholder="01xxxxxxxxx" dir="ltr" autocomplete="tel">
                                 </div>
                                 <div class="col-12">
-                                    <label class="form-label fw-semibold">الرسالة</label>
-                                    <textarea class="form-control rounded-3" rows="4" required placeholder="اكتب استفسارك هنا..."></textarea>
+                                    <label for="contactMessage" class="form-label fw-semibold">@T["Message"]</label>
+                                    <textarea id="contactMessage" class="form-control rounded-3" rows="4" required></textarea>
                                 </div>
                                 <div class="col-12 text-center mt-4">
-                                    <button type="submit" class="btn btn-gradient px-5">إرسال الرسالة</button>
+                                    <button type="submit" class="btn btn-gradient px-5">@T["Send message"]</button>
                                 </div>
                             </div>
                         </form>
@@ -331,7 +344,7 @@
     <!-- Footer -->
     <footer class="py-4 text-center">
         <div class="container">
-            <p class="mb-0">&copy; @DateTime.Now.Year Safya Clinic. جميع الحقوق محفوظة.</p>
+            <p class="mb-0">&copy; @Clock.Now.Year <span dir="auto">@clinicName</span>. @T["All rights reserved."]</p>
         </div>
     </footer>
 

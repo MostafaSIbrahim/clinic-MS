@@ -7,6 +7,8 @@
         if (!modal || !errorBox || !submit) return;
         form.dataset.bound = 'true';
         const originalText = submit.textContent;
+        // M7b: texts come from the form's data-text-* attributes (translated on the page); English otherwise.
+        const text = (key, fallback) => form.dataset[key] || fallback;
         let saving = false;
         modal.addEventListener('shown.bs.modal', () => {
             form.querySelector('[data-modal-focus]')?.focus();
@@ -20,7 +22,7 @@
             const body = new FormData(form);
             saving = true;
             submit.disabled = true;
-            submit.textContent = 'Saving…';
+            submit.textContent = text('textSaving', 'Saving…');
             form.setAttribute('aria-busy', 'true');
             errorBox.hidden = true;
             let saved = false;
@@ -35,26 +37,26 @@
                 if (response.redirected ||
                     !(response.headers.get('content-type') || '')
                         .includes('application/json')) {
-                    throw new Error('Could not confirm the save. Refresh and check ' +
-                        'the contact list and your sign-in before submitting again.');
+                    throw new Error(text('textNotConfirmedSignIn', 'Could not confirm the save. Refresh and check ' +
+                        'the contact list and your sign-in before submitting again.'));
                 }
                 let data;
                 try { data = await response.json(); }
                 catch {
-                    throw new Error('Could not confirm the save. Refresh and check ' +
-                        'the contact list before submitting again.');
+                    throw new Error(text('textNotConfirmed', 'Could not confirm the save. Refresh and check ' +
+                        'the contact list before submitting again.'));
                 }
                 if (!response.ok || data.success !== true) {
                     const errors = Array.isArray(data.errors) && data.errors.length
-                        ? data.errors : ['Could not save. Check the values and try again.'];
+                        ? data.errors : [text('textCouldNotSave', 'Could not save. Check the values and try again.')];
                     throw new Error(errors.join(' '));
                 }
                 saved = true;
                 window.location.reload();
             } catch (error) {
                 errorBox.textContent = error instanceof TypeError
-                    ? 'The connection was interrupted. Refresh and check the contact ' +
-                      'list before submitting again.'
+                    ? text('textInterrupted', 'The connection was interrupted. Refresh and check the contact ' +
+                      'list before submitting again.')
                     : error.message;
                 errorBox.hidden = false;
                 errorBox.focus();

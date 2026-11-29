@@ -1,45 +1,47 @@
 @model IReadOnlyList<SafyaClinic.Web.Startup.ReadinessItem>
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
 @using SafyaClinic.Web.Startup
 @{
-    ViewData["Title"] = "Site readiness";
+    // M7b: in English and Arabic. The check names are translated; their details follow in M7c with the other messages.
+    ViewData["Title"] = T["Site readiness"].Value;
     var problems = Model.Count(i => i.Level == ReadinessLevel.Problem);
     var warnings = Model.Count(i => i.Level == ReadinessLevel.Warning);
 }
 
-<h1>Site readiness</h1>
-<p class="text-muted">Checks before real patients are entered, and after each deployment. Nothing here changes the site.</p>
+<h1>@T["Site readiness"]</h1>
+<p class="text-muted">@T["Checks before real patients are entered, and after each deployment. Nothing here changes the site."]</p>
 
 @{
     var summary = problems > 0
-        ? $"{problems} problem(s) to fix" + (warnings > 0 ? $" and {warnings} warning(s) to review." : ".")
-        : warnings > 0 ? $"{warnings} warning(s) to review." : "Every check passed.";
-    var verdict = problems > 0 ? "Not ready:" : warnings > 0 ? "Almost ready:" : "Ready.";
+        ? (warnings > 0 ? T["{0} problem(s) to fix and {1} warning(s) to review.", problems, warnings] : T["{0} problem(s) to fix.", problems])
+        : warnings > 0 ? T["{0} warning(s) to review.", warnings] : T["Every check passed."];
+    var verdict = problems > 0 ? T["Not ready:"] : warnings > 0 ? T["Almost ready:"] : T["Ready."];
 }
 <div class="alert @(problems > 0 ? "alert-danger" : warnings > 0 ? "alert-warning" : "alert-success")" role="status">
     <strong>@verdict</strong> <span>@summary</span>
 </div>
 
-<div class="table-responsive" tabindex="0" role="region" aria-label="Readiness checks">
+<div class="table-responsive" tabindex="0" role="region" aria-label="@T["Readiness checks"]">
     <table class="table align-middle">
         <thead>
-            <tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Details</th></tr>
+            <tr><th scope="col">@T["Check"]</th><th scope="col">@T["Result"]</th><th scope="col">@T["Details"]</th></tr>
         </thead>
         <tbody>
             @foreach (var item in Model)
             {
                 <tr>
-                    <td class="fw-semibold">@item.Name</td>
+                    <td class="fw-semibold">@T[item.Name]</td>
                     <td>
                         @switch (item.Level)
                         {
                             case ReadinessLevel.Ok:
-                                <span class="badge bg-success"><i class="bi bi-check-lg" aria-hidden="true"></i> OK</span>
+                                <span class="badge bg-success"><i class="bi bi-check-lg" aria-hidden="true"></i> @T["OK"]</span>
                                 break;
                             case ReadinessLevel.Warning:
-                                <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-lg" aria-hidden="true"></i> Review</span>
+                                <span class="badge bg-warning text-dark"><i class="bi bi-exclamation-lg" aria-hidden="true"></i> @T["Review"]</span>
                                 break;
                             default:
-                                <span class="badge bg-danger"><i class="bi bi-x-lg" aria-hidden="true"></i> Problem</span>
+                                <span class="badge bg-danger"><i class="bi bi-x-lg" aria-hidden="true"></i> @T["Problem"]</span>
                                 break;
                         }
                     </td>
