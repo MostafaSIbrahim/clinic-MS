@@ -236,6 +236,19 @@ test('pilot visit: book, check in, consult, prescribe, complete, collect, write 
         await page.locator('input[name="Amount"]').fill('500');
         await page.getByRole('button', { name: 'Collect Payment' }).click();
         await expect(page.locator('body')).toContainText('Payment of');
+        // M6c: the Payments tab offers the receipt of the payment just collected: a bilingual A5 printout.
+        const receiptUrl = await page.locator('main').getByRole('link', { name: /Print receipt/ }).getAttribute('href');
+        const receipt = await page.context().newPage();
+        await receipt.goto(receiptUrl);
+        await expect(receipt.locator('h1')).toContainText('Payment receipt');
+        await expect(receipt.locator('.print-receipt-amount')).toContainText('500.00 EGP');
+        await expect(receipt.locator('.print-sheet--A5')).toBeVisible();
+        await checkA11y(receipt, 'Payment receipt');
+        // M6c: the same payment's history as a printout.
+        await receipt.goto(receiptUrl.replace('/Receipt', '/PrintHistory'));
+        await expect(receipt.locator('h1')).toContainText('Payment history');
+        await checkA11y(receipt, 'Payment history printout');
+        await receipt.close();
         await expect(page.locator('main').getByRole('link', { name: /Write off$/ })).toHaveCount(0);   // the front desk can't write off
     });
 

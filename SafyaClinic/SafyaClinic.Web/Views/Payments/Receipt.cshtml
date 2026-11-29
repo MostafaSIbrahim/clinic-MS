@@ -1,0 +1,69 @@
+@model PaymentDto
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
+@inject SafyaClinic.Application.Settings.IClinicProfileService ClinicProfile
+@using System.Globalization
+@using SafyaClinic.Application.Common
+@using SafyaClinic.Web.Components
+@{
+    // M6c: a bilingual A5 receipt for collected money, on the shared print layout (M6a). Times are clinic time.
+    Layout = "_PrintLayout";
+    var bi = new Bilingual(T);
+    var inv = CultureInfo.InvariantCulture;
+    var visit = ViewBag.Visit as ReservationDto;
+    ViewData["Title"] = $"Receipt — #{Model.Id}";
+    ViewData["PrintPaper"] = "A5";
+
+    var clinic = await ClinicProfile.GetAsync();
+    var forWhat = visit is not null
+        ? $"{visit.TreatmentTypeName} — {visit.ReservationDate.ToString("dd MMM yyyy", inv)} {DateTime.Today.Add(visit.ReservationTime).ToString("HH:mm", inv)}"
+        : Model.EnrollmentId is int e ? bi.Pair("Nutrition enrollment #{0}", e)
+        : null;
+}
+
+@section Back {
+    <a asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId" asp-route-tab="payments" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-return-left" aria-hidden="true"></i> @T["Back to the patient"]
+    </a>
+}
+
+<header class="print-header">
+    @await Html.PartialAsync("_ClinicLogo", "clinic-logo--print")
+    <partial name="_PrintClinicDetails" model="clinic" />
+</header>
+
+<h1 class="print-title">@bi.Html("Payment receipt")</h1>
+
+<div class="print-rows">
+    @bi.Row("Receipt no.", $"#{Model.Id}")
+    @bi.Row("Date", Clock.ToClinicTime(Model.PaymentDate).ToString("dd MMM yyyy, HH:mm", inv))
+    @bi.Row("Patient", $"{Model.PatientName} (#{Model.PatientId})")
+    @if (forWhat is not null)
+    {
+        @bi.Row("For", forWhat)
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.DoctorName ?? visit?.DoctorName))
+    {
+        @bi.Row("Doctor", Model.DoctorName ?? visit?.DoctorName)
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.ClinicName))
+    {
+        @bi.Row("Clinic", Model.ClinicName)
+    }
+    @bi.Row("Method", bi.Pair(Labels.Humanize(Model.PaymentMethod)))
+    @if (!string.IsNullOrWhiteSpace(Model.ReferenceNumber))
+    {
+        @bi.Row("Reference", Model.ReferenceNumber)
+    }
+    @bi.Row("Collected by", Model.CollectorName)
+</div>
+
+<div class="print-band print-receipt-amount">
+    @bi.Row("Amount paid", Model.Amount.ToMoney())
+</div>
+
+<div class="print-signature">@bi.Html("Received by")</div>
+
+<footer class="print-footer">
+    @bi.Html("Thank you.")
+    @bi.Html("Please keep this receipt.")
+</footer>

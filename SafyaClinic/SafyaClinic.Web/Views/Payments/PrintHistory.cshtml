@@ -1,0 +1,109 @@
+@model PaymentAuditDto
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
+@inject SafyaClinic.Application.Settings.IClinicProfileService ClinicProfile
+@using System.Globalization
+@using SafyaClinic.Application.Common
+@using SafyaClinic.Web.Components
+@{
+    // M6c: the payment's history (the dialog on the Payments tab, M2c) as a bilingual printout on the shared print
+    // layout (M6a), e.g. for a patient's question or a supervisor's review. Times are clinic time.
+    Layout = "_PrintLayout";
+    var bi = new Bilingual(T);
+    var inv = CultureInfo.InvariantCulture;
+    var payment = Model.Payment;
+    var history = Model.Adjustments;
+    ViewData["Title"] = $"Payment history — #{payment.Id}";
+    ViewData["PrintPaper"] = "A4";
+
+    var clinic = await ClinicProfile.GetAsync();
+    string When(DateTime utc) => Clock.ToClinicTime(utc).ToString("dd MMM yyyy, HH:mm", inv);
+    var status = payment.Status switch
+    {
+        "WrittenOff" => bi.Pair("Written off"),
+        "Cancelled" => bi.Pair("Cancelled (void)"),
+        _ => bi.Pair("Active"),
+    };
+    var forWhat = payment.ReservationId is int r ? bi.Pair("Visit #{0}", r)
+        : payment.EnrollmentId is int e ? bi.Pair("Nutrition enrollment #{0}", e)
+        : "—";
+    string ActionText(string action) => action switch
+    {
+        "AmountChanged" => bi.Pair("Amount changed"),
+        "Cancelled" => bi.Pair("Cancelled (void)"),
+        "WrittenOff" => bi.Pair("Written off"),
+        "WriteOffCancelled" => bi.Pair("Write-off undone"),
+        _ => action,
+    };
+}
+
+@section Back {
+    <a asp-controller="Patients" asp-action="Details" asp-route-id="@payment.PatientId" asp-route-tab="payments" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-return-left" aria-hidden="true"></i> @T["Back to the patient"]
+    </a>
+}
+
+<header class="print-header">
+    @await Html.PartialAsync("_ClinicLogo", "clinic-logo--print")
+    <partial name="_PrintClinicDetails" model="clinic" />
+</header>
+
+<h1 class="print-title">@bi.Html("Payment history")</h1>
+
+<div class="print-rows">
+    @bi.Row("Payment", $"#{payment.Id}")
+    @bi.Row("Patient", $"{payment.PatientName} (#{payment.PatientId})")
+    @bi.Row("For", forWhat)
+    @bi.Row("Collected", When(payment.PaymentDate))
+    @bi.Row("Collected by", payment.CollectorName)
+    @bi.Row("Method", bi.Pair(Labels.Humanize(payment.PaymentMethod)))
+    @bi.Row("Original amount", payment.OriginalAmount?.ToMoney())
+    @bi.Row("Current amount", payment.Amount.ToMoney())
+    @bi.Row("Status", status)
+    @if (payment.Status == "WrittenOff" && payment.WriteOffReason is not null)
+    {
+        @bi.Row("Reason", bi.Pair(Labels.Humanize(payment.WriteOffReason)))
+    }
+    @if (payment.Status == "Cancelled" && !string.IsNullOrWhiteSpace(payment.CancellationReason))
+    {
+        @bi.Row("Reason", payment.CancellationReason)
+    }
+    @bi.Row("Printed", Clock.Now.ToString("dd MMM yyyy, HH:mm", inv))
+</div>
+
+<h2 class="print-title">@bi.Html("Changes, newest first")</h2>
+@if (!history.Items.Any())
+{
+    <p class="text-center print-muted">@bi.Html("No amount changes, cancellations or write-offs are recorded for this payment.")</p>
+}
+else
+{
+    <table class="print-table">
+        <thead>
+            <tr>
+                <th scope="col">@bi.Html("Date and time")</th>
+                <th scope="col">@bi.Html("Action")</th>
+                <th scope="col">@bi.Html("Previous amount")</th>
+                <th scope="col">@bi.Html("New amount")</th>
+                <th scope="col">@bi.Html("Reason")</th>
+                <th scope="col">@bi.Html("By")</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var a in history.Items)
+            {
+                <tr>
+                    <td class="print-table__num">@When(a.PerformedAt)</td>
+                    <td>@ActionText(a.ActionType)</td>
+                    <td class="print-table__num">@(a.OldAmount?.ToMoney() ?? "—")</td>
+                    <td class="print-table__num">@(a.NewAmount?.ToMoney() ?? "—")</td>
+                    <td dir="auto">@(string.IsNullOrWhiteSpace(a.Reason) ? "—" : a.Reason)</td>
+                    <td dir="auto">@a.PerformedByName</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    @if (history.TotalCount > history.Items.Count())
+    {
+        <p class="print-muted">@bi.Html("The latest {0} of {1} changes are shown.", history.Items.Count(), history.TotalCount)</p>
+    }
+}

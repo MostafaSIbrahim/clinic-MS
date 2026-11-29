@@ -8,9 +8,21 @@
     var canAdjust = await Can.HasAsync(Permissions.Payments.Adjust);   // P9a: not the front desk
     string D(DateTime d) => d.ToString("dd MMM yyyy", System.Globalization.CultureInfo.InvariantCulture);
     var noPayments = new EmptyStateModel(T["No payments recorded."].Value, Icon: "bi-receipt-cutoff");
+    // M6c: right after collecting, offer the receipt of the payment just collected.
+    var justCollected = TempData["ReceiptPaymentId"] as int?;
 }
 <section aria-labelledby="payments-heading">
     <h2 id="payments-heading" class="h5">@T["Payments"]</h2>
+
+    @if (justCollected is int receiptId)
+    {
+        <div class="alert alert-success d-flex flex-wrap align-items-center justify-content-between gap-2" role="status">
+            <span><i class="bi bi-receipt" aria-hidden="true"></i> @T["Payment collected. Print a receipt for the patient?"]</span>
+            <a asp-controller="Payments" asp-action="Receipt" asp-route-paymentId="@receiptId" target="_blank" rel="noopener" class="btn btn-sm btn-success">
+                <i class="bi bi-printer" aria-hidden="true"></i> @T["Print receipt"]<span class="visually-hidden"> (@T["opens in a new tab"])</span>
+            </a>
+        </div>
+    }
 
     <div class="row g-3 mb-4">
         <div class="col-12 col-sm-6 col-xl-3">
@@ -179,6 +191,13 @@
                                         data-audit-url="@Url.Action("Audit", "Payments", new { paymentId = p.Id })">
                                     <i class="bi bi-clock-history" aria-hidden="true"></i> @T["History"]<span class="visually-hidden"> @when</span>
                                 </button>
+                                @if (p.Status == "Active")
+                                {
+                                    @* M6c: a printable A5 receipt for collected money. *@
+                                    <a asp-controller="Payments" asp-action="Receipt" asp-route-paymentId="@p.Id" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-printer" aria-hidden="true"></i> @T["Receipt"]<span class="visually-hidden"> @when (@T["opens in a new tab"])</span>
+                                    </a>
+                                }
                                 @if (p.Status == "WrittenOff" && canWriteOff)
                                 {
                                     <a asp-controller="Payments" asp-action="CancelWriteOff" asp-route-paymentId="@p.Id" class="btn btn-sm btn-outline-danger">

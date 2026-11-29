@@ -46,6 +46,42 @@ public class PaymentsController : BaseController
         return PartialView("Audit", result.Data);
     }
 
+    // M6c: the payment's history as a bilingual printout (the dialog's content on the print layout): the payment,
+    // then its changes, newest first. Up to 100 changes; the printout says when there are more.
+    [HttpGet]
+    [RequirePermission(Permissions.Payments.View)]
+    public async Task<IActionResult> PrintHistory(int paymentId)
+    {
+        var result = await _paymentService.GetPaymentAuditAsync(paymentId, new PaginationRequest { Page = 1, PageSize = 100 });
+        if (!result.IsSuccess || result.Data is null)
+            return NotFound("Payment not found.");
+        return View(result.Data);
+    }
+
+    // M6c: a bilingual A5 receipt for collected money. A voided or written-off payment isn't money received,
+    // so it has no receipt.
+    [HttpGet]
+    [RequirePermission(Permissions.Payments.View)]
+    public async Task<IActionResult> Receipt(int paymentId)
+    {
+        var result = await _paymentService.GetPaymentByIdAsync(paymentId);
+        if (!result.IsSuccess || result.Data is null)
+            return NotFound("Payment not found.");
+        var payment = result.Data;
+        if (payment.Status != "Active")
+        {
+            Error("Only collected payments have a receipt. This payment was cancelled or written off.");
+            return RedirectToAction(nameof(PatientSummary), new { patientId = payment.PatientId });
+        }
+
+        if (payment.ReservationId is int reservationId)
+        {
+            var visit = await _reservationService.GetReservationByIdAsync(reservationId);
+            ViewBag.Visit = visit.IsSuccess ? visit.Data : null;
+        }
+        return View(payment);
+    }
+
     [HttpGet]
     [RequirePermission(Permissions.Payments.ViewReport)]
     public async Task<IActionResult> Report(DateTime? from, DateTime? to, bool run = false,
@@ -279,6 +315,7 @@ public class PaymentsController : BaseController
             return View(model);
         }
 
+        TempData["ReceiptPaymentId"] = result.Data!.Id;   // M6c: the Payments tab offers its receipt
         var message = result.Data!.IsFirstVisitDeduction
             ? $"Payment of {Money.Format(result.Data.Amount)} collected. First-visit source deduction of {Money.Format(result.Data.SourceDeductionAmount)} ({result.Data.DeductionPercentage}%) applied."
             : $"Payment of {Money.Format(result.Data.Amount)} collected.";
