@@ -1,6 +1,8 @@
 @model PagedResult<ReservationSummaryDto>
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
 @{
-    ViewData["Title"] = "Reservations";
+    // M7a: in English and Arabic; status as the shared badge instead of a coloured inline style. Rules unchanged.
+    ViewData["Title"] = T["Reservations"].Value;
     var filter = ViewBag.Filter as ReservationFilterRequest;
 }
 
@@ -8,39 +10,39 @@
     @* Review fix: allow header actions to wrap and use a real page heading. *@
     <div class="card-header page-toolbar mb-0">
         <div>
-            <h1 class="mb-1"><i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>Reservations</h1>
-            <p class="text-muted mb-2">Find a reservation or register a new reservation.</p>
+            <h1 class="mb-1"><i class="bi bi-calendar2-week me-2" aria-hidden="true"></i>@T["Reservations"]</h1>
+            <p class="text-muted mb-2">@T["Find a reservation or register a new reservation."]</p>
         </div>
         <div class="page-actions">
             @* P2d: booking and today's list live on the Appointments screen; this page finds reservations. *@
-            <a asp-controller="Appointments" asp-action="Index" class="btn btn-sm btn-primary"><i class="bi bi-calendar-plus me-1" aria-hidden="true"></i>Appointments</a>
-            <a asp-action="Create" class="btn btn-sm btn-outline-secondary"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>New Reservation (full form)</a>
+            <a asp-controller="Appointments" asp-action="Index" class="btn btn-sm btn-primary"><i class="bi bi-calendar-plus me-1" aria-hidden="true"></i>@T["Appointments"]</a>
+            <a asp-action="Create" class="btn btn-sm btn-outline-secondary"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>@T["New Reservation (full form)"]</a>
         </div>
     </div>
     <div class="card-body">
         <form method="get" asp-action="Index" class="row g-3 align-items-end mb-3 filter-panel">
             <div class="col-md-2">
-                 <label for="reservationDateFrom" class="form-label">From:</label>
+                <label for="reservationDateFrom" class="form-label">@T["From"]</label>
                 @* Review fix: names bind the filter DTO; IDs associate the visible labels. *@
                 <input type="date" name="DateFrom" value="@filter?.DateFrom?.ToString("yyyy-MM-dd")" class="form-control form-control-sm" id="reservationDateFrom"/>
             </div>
             <div class="col-md-2">
-                <label for="reservationDateTo" class="form-label">To:</label>    
+                <label for="reservationDateTo" class="form-label">@T["To"]</label>
                 @* Review fix: preserve the DateTo model-binding key. *@
                 <input type="date" name="DateTo" value="@filter?.DateTo?.ToString("yyyy-MM-dd")" class="form-control form-control-sm" id="reservationDateTo"/>
             </div>
             <div class="col-md-2">
-                <label for="reservationCategory" class="form-label">Treatment Category:</label>
+                <label for="reservationCategory" class="form-label">@T["Treatment Category"]</label>
                 @* Review fix: preserve the Category model-binding key. *@
                 <select name="Category" class="form-select form-select-sm" id="reservationCategory">
-                    <option value="">All Categories</option>
-                    <option value="InternalMedicine" selected="@(filter?.Category == "InternalMedicine")">Internal Medicine</option>
-                    <option value="Nutritional" selected="@(filter?.Category == "Nutritional")">Nutritional</option>
+                    <option value="">@T["All Categories"]</option>
+                    <option value="InternalMedicine" selected="@(filter?.Category == "InternalMedicine")">@T["Internal Medicine"]</option>
+                    <option value="Nutritional" selected="@(filter?.Category == "Nutritional")">@T["Nutritional"]</option>
                 </select>
             </div>
             <div class="col-auto">
-                <button type="submit" class="btn btn-sm btn-outline-primary"><i class="bi bi-funnel me-1"></i>Filter</button>
-                <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+                <button type="submit" class="btn btn-sm btn-outline-primary"><i class="bi bi-funnel me-1" aria-hidden="true"></i>@T["Filter"]</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">@T["Clear"]</a>
             </div>
         </form>
 
@@ -48,32 +50,32 @@
         <div asp-validation-summary="All" class="text-danger" role="alert"></div>
         @if (!ViewData.ModelState.IsValid)
         {
-            <p class="text-muted py-3">Check the filters above and try again.</p>
+            <p class="text-muted py-3">@T["Check the filters above and try again."]</p>
         }
         else if (ViewBag.HasSearch != true)
         {
-            <div class="empty-state" role="status">Choose at least one date or treatment category, then select Filter to load reservations.</div>
+            <div class="empty-state" role="status">@T["Choose at least one date or treatment category, then select Filter to load reservations."]</div>
         }
         else if (Model == null || !Model.Items.Any())
         {
-            <div class="text-center text-muted py-5" tabindex="0" role="region" aria-label="Reservation results">
-                <i class="bi bi-calendar-x fs-1 d-block mb-2 opacity-50"></i>
-                No reservations match these filters.
+            <div class="text-center text-muted py-5" tabindex="0" role="region" aria-label="@T["Reservation results"]">
+                <i class="bi bi-calendar-x fs-1 d-block mb-2 opacity-50" aria-hidden="true"></i>
+                @T["No reservations match these filters."]
             </div>
         }
         else
         {
-            <div class="table-responsive" tabindex="0" role="region" aria-label="Reservation results">
+            <div class="table-responsive" tabindex="0" role="region" aria-label="@T["Reservation results"]">
                 <table class="table table-hover align-middle">
                     <thead>
                         <tr>
-                            <th scope="col">Date</th>
-                            <th scope="col">Time</th>
-                            <th scope="col">Patient</th>
-                            <th scope="col">Doctor</th>
-                            <th scope="col">Category</th>
-                            <th scope="col">Status</th>
-                            <th scope="col"><span class="visually-hidden">Actions</span></th>
+                            <th scope="col">@T["Date"]</th>
+                            <th scope="col">@T["Time"]</th>
+                            <th scope="col">@T["Patient"]</th>
+                            <th scope="col">@T["Doctor"]</th>
+                            <th scope="col">@T["Category"]</th>
+                            <th scope="col">@T["Status"]</th>
+                            <th scope="col"><span class="visually-hidden">@T["Actions"]</span></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -82,13 +84,13 @@
                             <tr>
                                 <td>@r.ReservationDate.ToString("dd MMM yyyy")</td>
                                 <td>@r.ReservationTime.ToString(@"hh\:mm")</td>
-                                <td>@r.PatientName</td>
-                                <td>@r.DoctorName</td>
-                                <td><span class="badge bg-secondary">@Labels.Humanize(r.Category)</span></td>
-                                <td><span class="badge" style="background-color:@r.StatusColor;color:#fff;">@r.StatusName</span></td>
+                                <td dir="auto">@r.PatientName</td>
+                                <td dir="auto">@r.DoctorName</td>
+                                <td><span class="badge bg-secondary">@T[Labels.Humanize(r.Category)]</span></td>
+                                <td><partial name="_StatusBadge" model="r.StatusName" /></td>
                                 <td class="text-end">
                                     <a asp-action="Details" asp-route-id="@r.Id" class="btn btn-sm btn-outline-primary">
-                                        <i class="bi bi-eye"></i> View
+                                        <i class="bi bi-eye" aria-hidden="true"></i> @T["View"]<span class="visually-hidden"> @r.PatientName</span>
                                     </a>
                                 </td>
                             </tr>

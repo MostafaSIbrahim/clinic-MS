@@ -1,18 +1,20 @@
 ﻿@model SafyaClinic.Web.Models.PatientFollowUpsViewModel
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
 
 @{
-    ViewData["Title"] = "Patient Follow-ups";
-    var today = DateTime.Today;
+    // M7a: in English and Arabic. Overdue / due today now use the clinic's date, not the server's. Rules unchanged.
+    ViewData["Title"] = (Model.CanViewAll ? T["Patient Follow-ups"] : T["My Patient Follow-ups"]).Value;
+    var today = Clock.Today;
     var canOpenRecord = await Can.HasAsync(Permissions.Records.View);
 }
 
 <div class="page-toolbar">
     <h1 class="mb-0">
-        @(Model.CanViewAll ? "Patient Follow-ups" : "My Patient Follow-ups")
+        @(Model.CanViewAll ? T["Patient Follow-ups"] : T["My Patient Follow-ups"])
     </h1>
 </div>
 <div class="text-muted mb-3">
-    Pending follow-ups that have not yet been booked or dismissed.
+    @T["Pending follow-ups that have not yet been booked or dismissed."]
 </div>
 
 <div class="filter-panel card mb-4">
@@ -26,41 +28,41 @@
             @if (Model.CanViewAll)
             {
                 <div class="col-md-3">
-                    <label asp-for="DoctorId" class="form-label">Doctor</label>
+                    <label asp-for="DoctorId" class="form-label">@T["Doctor"]</label>
                     <select asp-for="DoctorId"
                             asp-items="Model.Doctors"
                             class="form-select">
-                        <option value="">All doctors</option>
+                        <option value="">@T["All doctors"]</option>
                     </select>
                 </div>
             }
 
             <div class="col-md-3">
-                <label asp-for="Due" class="form-label">Due</label>
+                <label asp-for="Due" class="form-label">@T["Due"]</label>
                 <select asp-for="Due" class="form-select">
-                    <option value="All">All pending</option>
-                    <option value="Overdue">Overdue</option>
-                    <option value="Today">Due today</option>
-                    <option value="Upcoming">Upcoming</option>
+                    <option value="All">@T["All pending"]</option>
+                    <option value="Overdue">@T["Overdue"]</option>
+                    <option value="Today">@T["Due today"]</option>
+                    <option value="Upcoming">@T["Upcoming"]</option>
                 </select>
             </div>
 
             <div class="col-md-3">
-                <label asp-for="From" class="form-label">From</label>
+                <label asp-for="From" class="form-label">@T["From"]</label>
                 <input asp-for="From" type="date" class="form-control" />
             </div>
 
             <div class="col-md-3">
-                <label asp-for="To" class="form-label">To</label>
+                <label asp-for="To" class="form-label">@T["To"]</label>
                 <input asp-for="To" type="date" class="form-control" />
             </div>
 
             <div class="col-12">
                 <button type="submit" class="btn btn-primary">
-                    Apply Filters
+                    @T["Apply Filters"]
                 </button>
                 <a asp-action="Index" class="btn btn-outline-secondary">
-                    Reset
+                    @T["Reset"]
                 </a>
             </div>
         </form>
@@ -71,7 +73,7 @@
 {
     <div class="card">
         <div class="card-header d-flex justify-content-between align-items-center">
-            <span>Pending Follow-ups</span>
+            <h2 class="h6 mb-0">@T["Pending Follow-ups"]</h2>
             <span class="badge bg-secondary">
                 @Model.Results.TotalCount
             </span>
@@ -80,7 +82,7 @@
         @if (!Model.Results.Items.Any())
         {
             <div class="card-body text-center text-muted py-5">
-                No pending follow-ups match these filters.
+                @T["No pending follow-ups match these filters."]
             </div>
         }
         else
@@ -89,11 +91,11 @@
                 <table class="table table-hover align-middle mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th scope="col">Patient</th>
-                            <th scope="col">Doctor</th>
-                            <th scope="col">Follow-up Date</th>
-                            <th scope="col">Due</th>
-                            <th scope="col" class="text-end">Actions</th>
+                            <th scope="col">@T["Patient"]</th>
+                            <th scope="col">@T["Doctor"]</th>
+                            <th scope="col">@T["Follow-up date"]</th>
+                            <th scope="col">@T["Due"]</th>
+                            <th scope="col" class="text-end">@T["Actions"]</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -101,8 +103,8 @@
                         {
                             var date = item.FollowUpDate.Date;
                             var label = date < today
-                                ? "Overdue"
-                                : date == today ? "Due today" : "Upcoming";
+                                ? T["Overdue"]
+                                : date == today ? T["Due today"] : T["Upcoming"];
 
                             var badgeClass = date < today
                                 ? "bg-danger"
@@ -111,8 +113,8 @@
                                     : "bg-info text-dark";
 
                             <tr>
-                                <td class="fw-semibold">@item.PatientName</td>
-                                <td>@item.DoctorName</td>
+                                <td class="fw-semibold" dir="auto">@item.PatientName</td>
+                                <td dir="auto">@item.DoctorName</td>
                                 <td>@item.FollowUpDate.ToString("dd MMM yyyy")</td>
                                 <td>
                                     <span class="badge @badgeClass">@label</span>
@@ -123,12 +125,12 @@
                                            asp-action="Details"
                                            asp-route-id="@item.PatientId"
                                            class="btn btn-sm btn-outline-primary">
-                                            View Patient
+                                            @T["View Patient"]<span class="visually-hidden"> @item.PatientName</span>
                                         </a>
                                         <a asp-action="Book"
                                            asp-route-recordId="@item.RecordId"
                                            class="btn btn-sm btn-success">
-                                            Book Follow-up
+                                            @T["Book Follow-up"]<span class="visually-hidden"> @item.PatientName</span>
                                         </a>
                                         <button type="button"
                                                 class="btn btn-sm btn-outline-danger"
@@ -136,7 +138,7 @@
                                                 data-bs-target="#dismissFollowUpModal"
                                                 data-record-id="@item.RecordId"
                                                 data-patient-name="@item.PatientName">
-                                            Dismiss
+                                            @T["Dismiss"]<span class="visually-hidden"> @item.PatientName</span>
                                         </button>
                                         @if (canOpenRecord)
                                         {
@@ -144,7 +146,7 @@
                                                asp-action="Details"
                                                asp-route-id="@item.RecordId"
                                                class="btn btn-sm btn-outline-secondary">
-                                                Open Record
+                                                @T["Open Record"]<span class="visually-hidden"> @item.PatientName</span>
                                             </a>
                                         }
                                     </div>
@@ -157,7 +159,7 @@
 
             <div class="card-footer d-flex justify-content-between align-items-center">
                 <span class="small text-muted">
-                    Page @Model.Results.Page of @Model.Results.TotalPages
+                    @T["Page {0} of {1}", Model.Results.Page, Model.Results.TotalPages]
                 </span>
 
                 <div class="d-flex gap-2">
@@ -171,7 +173,7 @@
                            asp-route-from="@(Model.From?.ToString("yyyy-MM-dd"))"
                            asp-route-to="@(Model.To?.ToString("yyyy-MM-dd"))"
                            class="btn btn-sm btn-outline-secondary">
-                            Previous
+                            @T["Previous"]
                         </a>
                     }
 
@@ -185,7 +187,7 @@
                            asp-route-from="@(Model.From?.ToString("yyyy-MM-dd"))"
                            asp-route-to="@(Model.To?.ToString("yyyy-MM-dd"))"
                            class="btn btn-sm btn-outline-secondary">
-                            Next
+                            @T["Next"]
                         </a>
                     }
                 </div>
@@ -204,13 +206,13 @@
                 @Html.AntiForgeryToken()
 
                 <div class="modal-header">
-                    <h5 class="modal-title" id="dismissFollowUpTitle">
-                        Dismiss Follow-up
-                    </h5>
+                    <h2 class="modal-title fs-5" id="dismissFollowUpTitle">
+                        @T["Dismiss Follow-up"]
+                    </h2>
                     <button type="button"
                             class="btn-close"
                             data-bs-dismiss="modal"
-                            aria-label="Close"></button>
+                            aria-label="@T["Close"]"></button>
                 </div>
 
                 <div class="modal-body">
@@ -219,18 +221,16 @@
                            id="dismissFollowUpRecordId" />
 
                     <p>
-                        Patient:
-                        <strong id="dismissFollowUpPatient"></strong>
+                        @T["Patient"]:
+                        <strong id="dismissFollowUpPatient" dir="auto"></strong>
                     </p>
 
                     <p class="text-muted small">
-                        This removes the follow-up from the pending list.
-                        The medical record remains unchanged except for
-                        its follow-up tracking information.
+                        @T["This removes the follow-up from the pending list. The medical record remains unchanged except for its follow-up tracking information."]
                     </p>
 
                     <label for="dismissFollowUpReason" class="form-label">
-                        Reason
+                        @T["Reason"]
                     </label>
                     <textarea id="dismissFollowUpReason"
                               name="reason"
@@ -244,10 +244,10 @@
                     <button type="button"
                             class="btn btn-outline-secondary"
                             data-bs-dismiss="modal">
-                        Cancel
+                        @T["Cancel"]
                     </button>
                     <button type="submit" class="btn btn-danger">
-                        Dismiss Follow-up
+                        @T["Dismiss Follow-up"]
                     </button>
                 </div>
             </form>

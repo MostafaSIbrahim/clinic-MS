@@ -1,8 +1,9 @@
 @model (int ReservationId, int PatientId, bool IsPaid)
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
 <partial name="_StatusBadge" model="@(Model.IsPaid ? "Covered" : "Not fully covered")" />
 @if (await Can.HasAsync(Permissions.Reservations.View) && await Can.HasAsync(Permissions.Payments.View))
 {
     <a asp-controller="Payments" asp-action="PatientSummary"
        asp-route-patientId="@Model.PatientId"
-       class="btn btn-sm btn-outline-secondary ms-1">Payment summary</a>
+       class="btn btn-sm btn-outline-secondary ms-1">@T["Payment summary"]</a>
 }

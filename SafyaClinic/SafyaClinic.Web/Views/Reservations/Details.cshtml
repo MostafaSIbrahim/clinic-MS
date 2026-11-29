@@ -1,8 +1,10 @@
 @using System.Security.Claims
 @model ReservationDto
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
 @using SafyaClinic.Domain.Enums
 @{
-    ViewData["Title"] = "Reservation Details";
+    // M7a: in English and Arabic; status as the shared badge instead of a coloured inline style. Rules unchanged.
+    ViewData["Title"] = T["Reservation Details"].Value;
     var canCheckIn =
     await Can.HasAsync(Permissions.Reservations.CheckIn) &&
     Model.ReservationDate.Date == Clock.Today &&
@@ -12,12 +14,12 @@
 
     var queueLabel = Model.QueueStatus switch
     {
-        PatientQueueStatus.NotCheckedIn => "Not checked in",
-        PatientQueueStatus.Waiting => "Waiting",
-        PatientQueueStatus.InConsultation => "In consultation",
-        PatientQueueStatus.Finished => "Finished",
-        PatientQueueStatus.Left => "Left",
-        _ => "Unknown"
+        PatientQueueStatus.NotCheckedIn => T["Not Checked In"],
+        PatientQueueStatus.Waiting => T["Waiting"],
+        PatientQueueStatus.InConsultation => T["In Consultation"],
+        PatientQueueStatus.Finished => T["Finished"],
+        PatientQueueStatus.Left => T["Left"],
+        _ => T["Unknown"]
     };
     var hasUserId = int.TryParse(
         User.FindFirst(ClaimTypes.NameIdentifier)?.Value,
@@ -35,8 +37,8 @@
 
 <div class="d-flex justify-content-between align-items-start mb-3">
     <div>
-        <h4 class="mb-0">Reservation #@Model.Id</h4>
-        <small class="text-muted">@Model.ReservationDate.ToString("dd MMM yyyy") at @Model.ReservationTime.ToString(@"hh\:mm")</small>
+        <h1 class="h4 mb-0">@T["Reservation #{0}", Model.Id]</h1>
+        <small class="text-muted">@T["{0} at {1}", Model.ReservationDate.ToString("dd MMM yyyy"), Model.ReservationTime.ToString(@"hh\:mm")]</small>
     </div>
     <div class="d-flex gap-2">
         @if (Model.StatusName == "Completed")
@@ -44,8 +46,8 @@
             <button type="button"
                     class="btn btn-sm btn-outline-secondary"
                     disabled
-                    title="Completed reservations cannot be edited.">
-                <i class="bi bi-pencil me-1"></i>Edit
+                    title="@T["Completed reservations cannot be edited."]">
+                <i class="bi bi-pencil me-1" aria-hidden="true"></i>@T["Edit"]
             </button>
         }
         else
@@ -53,7 +55,7 @@
             <a asp-action="Edit"
                asp-route-id="@Model.Id"
                class="btn btn-sm btn-outline-secondary">
-                <i class="bi bi-pencil me-1"></i>Edit
+                <i class="bi bi-pencil me-1" aria-hidden="true"></i>@T["Edit"]
             </a>
         }
         @* P2c: move to another free time of the same doctor. *@
@@ -62,7 +64,7 @@
              && await Can.HasAsync(Permissions.Reservations.Manage))
         {
             <a asp-controller="Appointments" asp-action="Move" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary">
-                <i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i>Move
+                <i class="bi bi-arrow-left-right me-1" aria-hidden="true"></i>@T["Move"]
             </a>
         }
         @if (Model.StatusName != "Cancelled" && Model.StatusName != "Completed"
@@ -72,10 +74,10 @@
                   asp-route-id="@Model.Id"
                   method="post"
                   class="d-inline"
-                  data-confirm="Cancel this reservation?">
+                  data-confirm="@T["Cancel this reservation?"]">
                 @Html.AntiForgeryToken()
                 <button type="submit" class="btn btn-sm btn-outline-danger">
-                    <i class="bi bi-x-circle me-1"></i>Cancel
+                    <i class="bi bi-x-circle me-1" aria-hidden="true"></i>@T["Cancel"]
                 </button>
             </form>
         }
@@ -85,16 +87,15 @@
 <div class="card mb-3">
     <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div>
-            <div class="small text-muted mb-1">Patient Queue</div>
+            <div class="small text-muted mb-1">@T["Patient Queue"]</div>
             <div class="fw-semibold">
-                <i class="bi bi-person-check me-1"></i>@queueLabel
+                <i class="bi bi-person-check me-1" aria-hidden="true"></i>@queueLabel
             </div>
 
             @if (Model.CheckedInAtUtc.HasValue)
             {
                 <div class="small text-muted mt-1">
-                    Checked in:
-                    @Clock.ToClinicTime(Model.CheckedInAtUtc.Value).ToString("dd MMM yyyy HH:mm")
+                    @T["Checked in: {0}", Clock.ToClinicTime(Model.CheckedInAtUtc.Value).ToString("dd MMM yyyy HH:mm")]
                 </div>
             }
         </div>
@@ -106,7 +107,7 @@
                   method="post">
                 @Html.AntiForgeryToken()
                 <button type="submit" class="btn btn-success">
-                    <i class="bi bi-person-check me-1"></i>Check In
+                    <i class="bi bi-person-check me-1" aria-hidden="true"></i>@T["Check in"]
                 </button>
             </form>
         }
@@ -117,21 +118,19 @@
                   method="post">
                 @Html.AntiForgeryToken()
                 <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-play-circle me-1"></i>Start Consultation
+                    <i class="bi bi-play-circle me-1" aria-hidden="true"></i>@T["Start Consultation"]
                 </button>
             </form>
         }
         @if (Model.ConsultationStartedAtUtc.HasValue)
         {
             <div class="small text-muted mt-1">
-                Consultation started:
-                @Clock.ToClinicTime(Model.ConsultationStartedAtUtc.Value).ToString("dd MMM yyyy HH:mm")
+                @T["Consultation started: {0}", Clock.ToClinicTime(Model.ConsultationStartedAtUtc.Value).ToString("dd MMM yyyy HH:mm")]
             </div>
         }
     </div>
     <p class="small text-muted mt-1 mb-1 ms-3">
-        Check in places the patient in Waiting. Start Consultation begins the visit.
-        Completing an active consultation finishes the queue entry.
+        @T["Check in places the patient in Waiting. Start Consultation begins the visit. Completing an active consultation finishes the queue entry."]
     </p>
 
 </div>
@@ -139,28 +138,28 @@
 <div class="row g-3">
     <div class="col-md-7">
         <div class="card">
-            <div class="card-header"><i class="bi bi-info-circle me-2"></i>Details</div>
+            <div class="card-header"><h2 class="h6 mb-0"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>@T["Details"]</h2></div>
             <div class="card-body">
                 <dl class="row mb-0">
-                    <dt class="col-4 text-muted">Patient</dt>
-                    <dd class="col-8">@Model.PatientName</dd>
-                    <dt class="col-4 text-muted">Doctor</dt>
-                    <dd class="col-8">@Model.DoctorName</dd>
-                    <dt class="col-4 text-muted">Treatment Type</dt>
-                    <dd class="col-8">@Model.TreatmentTypeName</dd>
-                    <dt class="col-4 text-muted">Category</dt>
-                    <dd class="col-8"><span class="badge bg-secondary">@Labels.Humanize(Model.Category)</span></dd>
-                    <dt class="col-4 text-muted">Status</dt>
-                    <dd class="col-8"><span class="badge" style="background-color:@Model.StatusColor;color:#fff;">@Model.StatusName</span></dd>
-                    <dt class="col-4 text-muted">Duration</dt>
-                    <dd class="col-8">@Model.DurationMinutes minutes</dd>
-                    <dt class="col-4 text-muted">Reason</dt>
-                    <dd class="col-8">@(Model.Reason ?? "—")</dd>
-                    <dt class="col-4 text-muted">Notes</dt>
-                    <dd class="col-8">@(Model.Notes ?? "—")</dd>
-                    <dt class="col-4 text-muted">Amount</dt>
+                    <dt class="col-4 text-muted">@T["Patient"]</dt>
+                    <dd class="col-8" dir="auto">@Model.PatientName</dd>
+                    <dt class="col-4 text-muted">@T["Doctor"]</dt>
+                    <dd class="col-8" dir="auto">@Model.DoctorName</dd>
+                    <dt class="col-4 text-muted">@T["Treatment Type"]</dt>
+                    <dd class="col-8" dir="auto">@Model.TreatmentTypeName</dd>
+                    <dt class="col-4 text-muted">@T["Category"]</dt>
+                    <dd class="col-8"><span class="badge bg-secondary">@T[Labels.Humanize(Model.Category)]</span></dd>
+                    <dt class="col-4 text-muted">@T["Status"]</dt>
+                    <dd class="col-8"><partial name="_StatusBadge" model="Model.StatusName" /></dd>
+                    <dt class="col-4 text-muted">@T["Duration"]</dt>
+                    <dd class="col-8">@T["{0} minutes", Model.DurationMinutes]</dd>
+                    <dt class="col-4 text-muted">@T["Reason"]</dt>
+                    <dd class="col-8" dir="auto">@(Model.Reason ?? "—")</dd>
+                    <dt class="col-4 text-muted">@T["Notes"]</dt>
+                    <dd class="col-8" dir="auto">@(Model.Notes ?? "—")</dd>
+                    <dt class="col-4 text-muted">@T["Amount"]</dt>
                     <dd class="col-8">@(Model.TotalAmount?.ToMoney() ?? "—")</dd>
-                    <dt class="col-4 text-muted">Payment coverage</dt>
+                    <dt class="col-4 text-muted">@T["Payment coverage"]</dt>
                     <dd class="col-8">@await Html.PartialAsync("_PaymentStatusToggle", (Model.Id, Model.PatientId, Model.IsPaid))</dd>
                 </dl>
             </div>
@@ -169,7 +168,7 @@
 
     <div class="col-md-5">
         <div class="card mb-3">
-            <div class="card-header"><i class="bi bi-arrow-repeat me-2"></i>Update Status</div>
+            <div class="card-header"><h2 class="h6 mb-0"><i class="bi bi-arrow-repeat me-2" aria-hidden="true"></i>@T["Update Status"]</h2></div>
             <div class="card-body">
                 @{ var isCompleted = Model.StatusName == "Completed"; }
                 @* P9b: a cancelled or no-show reservation is changed only by people who can reopen it. *@
@@ -182,26 +181,26 @@
 
                 <form asp-action="UpdateStatus" asp-route-id="@Model.Id" method="post" class="d-flex gap-2">
                     @Html.AntiForgeryToken()
-                    <label for="reservationStatus" class="form-label mb-0 small text-muted">Status</label>
+                    <label for="reservationStatus" class="form-label mb-0 small text-muted">@T["Status"]</label>
                     <select id="reservationStatus" name="statusId" class="form-select form-select-sm" disabled="@(isCompleted || isLocked)">
-                        <option value="1" selected="@(Model.StatusName == "Pending")">Pending</option>
-                        <option value="2" selected="@(Model.StatusName == "Confirmed")">Confirmed</option>
-                        <option value="3" selected="@(Model.StatusName == "Completed")" disabled="@(!canCompleteFromQueue || !await Can.HasAsync(Permissions.Reservations.SetCompleted))">Completed</option>
-                        <option value="4" selected="@(Model.StatusName == "Cancelled")">Cancelled</option>
-                        <option value="5" selected="@(Model.StatusName == "NoShow")">NoShow</option>
+                        <option value="1" selected="@(Model.StatusName == "Pending")">@T["Pending"]</option>
+                        <option value="2" selected="@(Model.StatusName == "Confirmed")">@T["Confirmed"]</option>
+                        <option value="3" selected="@(Model.StatusName == "Completed")" disabled="@(!canCompleteFromQueue || !await Can.HasAsync(Permissions.Reservations.SetCompleted))">@T["Completed"]</option>
+                        <option value="4" selected="@(Model.StatusName == "Cancelled")">@T["Cancelled"]</option>
+                        <option value="5" selected="@(Model.StatusName == "NoShow")">@T["No Show"]</option>
                     </select>
-                    <button type="submit" class="btn btn-sm btn-primary" disabled="@(isCompleted || isLocked)">Update</button>
+                    <button type="submit" class="btn btn-sm btn-primary" disabled="@(isCompleted || isLocked)">@T["Update"]</button>
                 </form>
                 <p class="small text-muted mt-2 mb-0">
-                    Doctors complete the visit from the consultation screen. Only an administrator can set Completed here, after the consultation starts.
+                    @T["Doctors complete the visit from the consultation screen. Only an administrator can set Completed here, after the consultation starts."]
                 </p>
                 @if (isCompleted)
                 {
-                    <small class="text-muted d-block mt-2">This reservation is completed and its status can no longer be changed.</small>
+                    <small class="text-muted d-block mt-2">@T["This reservation is completed and its status can no longer be changed."]</small>
                 }
                 else if (isLocked)
                 {
-                    <small class="text-muted d-block mt-2">This reservation is cancelled or marked no-show. Only a supervisor can change its status.</small>
+                    <small class="text-muted d-block mt-2">@T["This reservation is cancelled or marked no-show. Only a supervisor can change its status."]</small>
                 }
             </div>
         </div>
@@ -210,25 +209,25 @@
             @if (await Can.HasAsync(Permissions.Payments.Collect))
              {
                     <div class="card mb-3">
-                        <div class="card-header">Payment</div>
+                        <div class="card-header"><h2 class="h6 mb-0">@T["Payment"]</h2></div>
                         <div class="card-body">
                             @if (ViewBag.CanCollectPayment == true)
                             {
                                 <a asp-controller="Payments" asp-action="Collect"
                                    asp-route-patientId="@Model.PatientId" asp-route-reservationId="@Model.Id"
-                                   class="btn btn-success w-100">Collect Payment</a>
+                                   class="btn btn-success w-100">@T["Collect Payment"]</a>
                             }
                             else
                             {
                                 <p class="text-muted mb-2">
                                     @(ViewBag.CollectionStateKnown == true
-                                        ? "No collectible balance for this reservation."
-                                        : "Collection eligibility could not be confirmed. Check the payment summary.")
+                                        ? T["No collectible balance for this reservation."]
+                                        : T["Collection eligibility could not be confirmed. Check the payment summary."])
                                 </p>
                             }
                             <a asp-controller="Payments" asp-action="PatientSummary"
                                asp-route-patientId="@Model.PatientId"
-                               class="btn btn-outline-secondary w-100 mt-2">Payment Summary</a>
+                               class="btn btn-outline-secondary w-100 mt-2">@T["Payment summary"]</a>
                         </div>
                     </div>
              }
@@ -237,7 +236,7 @@
         @if (await Can.HasAsync(Permissions.Records.View))
         {
             <div class="card mb-3">
-                <div class="card-header"><i class="bi bi-file-medical me-2"></i>Clinical</div>
+                <div class="card-header"><h2 class="h6 mb-0"><i class="bi bi-file-medical me-2" aria-hidden="true"></i>@T["Clinical"]</h2></div>
                 <div class="card-body">
                     @* Review fix: resume through the existing ownership-checked consultation endpoint. *@
                     @if (hasUserId && (await Can.HasAsync(Permissions.Consultations.ActOnBehalf) || Model.DoctorId == currentUserId)
@@ -245,13 +244,13 @@
                         && Model.QueueStatus == PatientQueueStatus.InConsultation)
                     {
                         <a asp-controller="MedicalRecords" asp-action="Consultation"
-                           asp-route-reservationId="@Model.Id" class="btn btn-primary w-100">Open consultation</a>
+                           asp-route-reservationId="@Model.Id" class="btn btn-primary w-100">@T["Open consultation"]</a>
                     }
                     else
                     {
-                        <p class="small text-muted">Start an eligible consultation using the queue actions. Previous records remain available below.</p>
+                        <p class="small text-muted">@T["Start an eligible consultation using the queue actions. Previous records remain available below."]</p>
                     }
-                    <a asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId" asp-route-tab="records" class="btn btn-outline-secondary w-100 mt-2">Patient medical records</a>
+                    <a asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId" asp-route-tab="records" class="btn btn-outline-secondary w-100 mt-2">@T["Patient medical records"]</a>
                 </div>
             </div>
         }
