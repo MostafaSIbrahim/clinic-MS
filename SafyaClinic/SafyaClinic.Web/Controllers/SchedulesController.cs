@@ -72,13 +72,13 @@ public class SchedulesController : BaseController
         var dto = change.ToChange(view.Data!.Schedule.Mode, out var formErrors);
         if (dto is null || formErrors.Count > 0)
         {
-            Error(string.Join(" ", formErrors));
+            Error(string.Join(" ", formErrors.Select(Translate)));
         }
         else
         {
             var result = await _schedules.SetDateChangeAsync(doctorId, clinicId, dto, CurrentUserId);
             if (result.IsSuccess) Success(result.Message);
-            else { Error(string.Join(" ", result.Errors)); NoteStrandedBookings(result.Errors); }
+            else { Error(string.Join(" ", result.Errors.Select(Translate))); NoteStrandedBookings(result.Errors); }
         }
         return RedirectToAction(nameof(Edit), new { doctorId, clinicId });
     }
@@ -91,7 +91,7 @@ public class SchedulesController : BaseController
 
         var result = await _schedules.RemoveDateChangeAsync(doctorId, clinicId, date, CurrentUserId);
         if (result.IsSuccess) Success(result.Message);
-        else { Error(string.Join(" ", result.Errors)); NoteStrandedBookings(result.Errors); }
+        else { Error(string.Join(" ", result.Errors.Select(Translate))); NoteStrandedBookings(result.Errors); }
         return RedirectToAction(nameof(Edit), new { doctorId, clinicId });
     }
 

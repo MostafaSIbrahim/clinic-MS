@@ -294,6 +294,7 @@ public class PatientsController : BaseController
                 .Select(e => string.IsNullOrWhiteSpace(e.ErrorMessage)
                     ? "Check the entered values."
                     : e.ErrorMessage)
+                .Select(Translate)   // M7c
                 .ToArray();
 
             if (isAjax)
@@ -308,7 +309,7 @@ public class PatientsController : BaseController
         if (!result.IsSuccess)
         {
             if (isAjax)
-                return BadRequest(new { errors = result.Errors });
+                return BadRequest(new { errors = result.Errors.Select(Translate) });
 
             Error(result.Errors.FirstOrDefault() ?? "Could not add the phone.");
             return RedirectToAction(nameof(Details), new { id = patientId });
@@ -369,7 +370,7 @@ public class PatientsController : BaseController
         {
             var errors = ModelState.Values.SelectMany(v => v.Errors)
                 .Select(e => string.IsNullOrWhiteSpace(e.ErrorMessage)
-                    ? "Check the entered values." : e.ErrorMessage).ToArray();
+                    ? "Check the entered values." : e.ErrorMessage).Select(Translate).ToArray();   // M7c
             if (isAjax) return BadRequest(new { errors });
             Error(string.Join(" ", errors));
             return RedirectToAction(nameof(Details), new { id = patientId });
@@ -378,7 +379,7 @@ public class PatientsController : BaseController
         var result = await _patientService.AddAddressAsync(patientId, model);
         if (!result.IsSuccess)
         {
-            if (isAjax) return BadRequest(new { errors = result.Errors });
+            if (isAjax) return BadRequest(new { errors = result.Errors.Select(Translate) });
             Error(result.Errors.FirstOrDefault() ?? "Could not add the address.");
             return RedirectToAction(nameof(Details), new { id = patientId });
         }

@@ -20,7 +20,7 @@
             </div>
             @if (TempData["Success"] is string signInMessage)
             {
-                <div class="alert alert-success py-2" role="status">@signInMessage</div>
+                <div class="alert alert-success py-2" role="status">@SafyaClinic.Web.Localization.MessageTranslator.Translate(T, signInMessage)</div>
             }
             <form asp-controller="Auth" asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
                 @Html.AntiForgeryToken()
