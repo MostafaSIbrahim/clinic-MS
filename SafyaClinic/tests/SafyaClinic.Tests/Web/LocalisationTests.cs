@@ -217,4 +217,20 @@ public class LocalisationTests
 
         Assert.Empty(physical);
     }
+
+    // M7d: arrows that point back, forward, in or out are mirrored in Arabic. Printouts are left to right on
+    // purpose (bilingual), and the public home page picks its arrow itself.
+    [Fact]
+    public void Directional_icons_in_the_app_screens_are_mirrored_in_Arabic()
+    {
+        var css = File.ReadAllText(Path.Combine(WebProject(), "wwwroot", "css", "site.css"));
+        var mirrored = Regex.Matches(css, @"\[dir=""rtl""\]\s+\.(bi-[a-z-]+)").Select(m => m.Groups[1].Value).ToHashSet();
+        var views = Directory.GetFiles(Path.Combine(WebProject(), "Views"), "*.cshtml", SearchOption.AllDirectories)
+            .Where(f => !File.ReadAllText(f).Contains("Layout = \"_PrintLayout\"") && !f.EndsWith(Path.Combine("Home", "Index.cshtml")));
+        var used = views.SelectMany(f => Regex.Matches(File.ReadAllText(f), @"\bbi-(?:arrow|chevron|box-arrow|caret)[a-z-]*(?:left|right)\b").Select(m => m.Value))
+            .Where(icon => icon != "bi-arrow-left-right" && !icon.Contains("-up-"))   // two-way, and "opens in a new tab"
+            .ToHashSet();
+
+        Assert.Empty(used.Except(mirrored));
+    }
 }

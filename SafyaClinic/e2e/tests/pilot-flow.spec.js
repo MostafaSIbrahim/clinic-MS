@@ -370,9 +370,45 @@ test('pilot screens at 1366, 1024 and 390 px', async ({ browser }) => {
         await admin.page.setViewportSize({ width, height: width === 390 ? 844 : 768 });
         for (const [name, path] of Object.entries(visited)) {
             await admin.page.goto(path);
+            // M7d: a picture of each screen in English (and in Arabic below), for the right-to-left checklist.
+            if (width === 1366) await admin.page.screenshot({ path: screenshotPath(name, 'en'), fullPage: true });
             await checkNoSidewaysScroll(admin.page, name);
             await checkA11y(admin.page, `${name} @${width}`);
         }
     }
     await admin.context.close();
+});
+
+// M7d: screenshots go with the test results (results/screens), named after the screen and the language.
+function screenshotPath(name, language) {
+    const file = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return require('node:path').join(__dirname, '..', 'results', 'screens', `${file}.${language}.png`);
+}
+
+// M7d: the same screens in Arabic, right to left: accessibility and no sideways scrolling at the three widths.
+test('pilot screens in Arabic at 1366, 1024 and 390 px', async ({ browser }) => {
+    const visited = loadScreens();
+    test.skip(Object.keys(visited).length === 0, 'needs the pilot visit to have run');
+    const admin = await newSession(browser, USERS.admin);
+    const { page } = admin;
+    await page.goto(Object.values(visited)[0]);
+    await page.locator('.app-language-switch button').first().click();
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    try {
+        for (const width of [1366, 1024, 390]) {
+            await page.setViewportSize({ width, height: width === 390 ? 844 : 768 });
+            for (const [name, path] of Object.entries(visited)) {
+                await page.goto(path);
+                await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+                if (width === 1366) await page.screenshot({ path: screenshotPath(name, 'ar'), fullPage: true });
+                await checkNoSidewaysScroll(page, `${name} (Arabic)`);
+                await checkA11y(page, `${name} (Arabic) @${width}`);
+            }
+        }
+    } finally {
+        // Back to English, so a saved language preference doesn't change later runs.
+        await page.goto(Object.values(visited)[0]);
+        await page.locator('.app-language-switch button').first().click();
+        await admin.context.close();
+    }
 });
