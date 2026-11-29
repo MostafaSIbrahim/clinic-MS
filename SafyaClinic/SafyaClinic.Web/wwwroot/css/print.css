@@ -174,6 +174,10 @@ body.print-page:lang(ar),
 .print-table__amount { font-weight: 700; white-space: nowrap; }
 .print-table__note td { border-bottom-style: dashed; color: var(--print-muted); font-style: italic; }
 
+/* Receipt: the amount paid stands out. */
+.print-receipt-amount .print-row { font-size: var(--font-size-xl); }
+.print-receipt-amount .print-row__value { font-weight: 700; }
+
 /* Prescription parts. */
 .print-rx-symbol {
     font-family: var(--print-heading-font);

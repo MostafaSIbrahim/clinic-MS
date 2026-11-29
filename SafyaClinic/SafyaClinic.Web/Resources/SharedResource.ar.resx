@@ -2709,4 +2709,49 @@
   <data name="Print visit history" xml:space="preserve">
     <value>طباعة سجل الزيارات</value>
   </data>
+  <data name="Amount paid" xml:space="preserve">
+    <value>المبلغ المدفوع</value>
+  </data>
+  <data name="Changes, newest first" xml:space="preserve">
+    <value>التغييرات، الأحدث أولًا</value>
+  </data>
+  <data name="For" xml:space="preserve">
+    <value>مقابل</value>
+  </data>
+  <data name="Nutrition enrollment #{0}" xml:space="preserve">
+    <value>اشتراك تغذية رقم {0}</value>
+  </data>
+  <data name="Payment collected. Print a receipt for the patient?" xml:space="preserve">
+    <value>تم تحصيل الدفعة. هل تريد طباعة إيصال للمريض؟</value>
+  </data>
+  <data name="Payment receipt" xml:space="preserve">
+    <value>إيصال دفع</value>
+  </data>
+  <data name="Please keep this receipt." xml:space="preserve">
+    <value>يرجى الاحتفاظ بهذا الإيصال.</value>
+  </data>
+  <data name="Print receipt" xml:space="preserve">
+    <value>طباعة الإيصال</value>
+  </data>
+  <data name="Receipt" xml:space="preserve">
+    <value>الإيصال</value>
+  </data>
+  <data name="Receipt no." xml:space="preserve">
+    <value>رقم الإيصال</value>
+  </data>
+  <data name="Received by" xml:space="preserve">
+    <value>المستلم</value>
+  </data>
+  <data name="Reference" xml:space="preserve">
+    <value>المرجع</value>
+  </data>
+  <data name="Thank you." xml:space="preserve">
+    <value>شكرًا لكم.</value>
+  </data>
+  <data name="The latest {0} of {1} changes are shown." xml:space="preserve">
+    <value>يظهر أحدث {0} من {1} تغييرًا.</value>
+  </data>
+  <data name="Visit #{0}" xml:space="preserve">
+    <value>زيارة رقم {0}</value>
+  </data>
 </root>

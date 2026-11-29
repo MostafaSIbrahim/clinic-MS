@@ -52,6 +52,8 @@ public class DesignTokensTests
     [InlineData("MedicalRecords/PrintPrescription.cshtml")]
     [InlineData("Analysis/PrintRequestSlip.cshtml")]
     [InlineData("Reservations/VisitHistory.cshtml")]
+    [InlineData("Payments/PrintHistory.cshtml")]
+    [InlineData("Payments/Receipt.cshtml")]
     public void Printed_documents_use_the_print_layout_and_tokens(string view)
     {
         var page = Read(Path.GetFullPath(Path.Combine(WebRoot, "..", "Views", view)));
