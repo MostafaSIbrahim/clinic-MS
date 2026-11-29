@@ -2754,4 +2754,256 @@
   <data name="Visit #{0}" xml:space="preserve">
     <value>زيارة رقم {0}</value>
   </data>
+  <data name="All Categories" xml:space="preserve">
+    <value>كل الفئات</value>
+  </data>
+  <data name="All doctors" xml:space="preserve">
+    <value>كل الأطباء</value>
+  </data>
+  <data name="All pending" xml:space="preserve">
+    <value>كل المعلقة</value>
+  </data>
+  <data name="Apply Filters" xml:space="preserve">
+    <value>تطبيق الفلاتر</value>
+  </data>
+  <data name="Apply filters / Refresh" xml:space="preserve">
+    <value>تطبيق الفلاتر / تحديث</value>
+  </data>
+  <data name="Appointment" xml:space="preserve">
+    <value>الموعد</value>
+  </data>
+  <data name="Auto-filled from the treatment type's price — adjust if needed." xml:space="preserve">
+    <value>يُملأ تلقائيًا من سعر نوع العلاج — عدّله إن لزم.</value>
+  </data>
+  <data name="Auto-update on" xml:space="preserve">
+    <value>التحديث التلقائي يعمل</value>
+  </data>
+  <data name="Auto-update paused" xml:space="preserve">
+    <value>التحديث التلقائي متوقف</value>
+  </data>
+  <data name="Book Follow-up" xml:space="preserve">
+    <value>حجز متابعة</value>
+  </data>
+  <data name="Book New Reservation" xml:space="preserve">
+    <value>حجز جديد</value>
+  </data>
+  <data name="Book Reservation" xml:space="preserve">
+    <value>تأكيد الحجز</value>
+  </data>
+  <data name="Cancel this reservation?" xml:space="preserve">
+    <value>إلغاء هذا الحجز؟</value>
+  </data>
+  <data name="Change reservation status from the reservation details page." xml:space="preserve">
+    <value>غيّر حالة الحجز من صفحة تفاصيل الحجز.</value>
+  </data>
+  <data name="Changing this updates the price below." xml:space="preserve">
+    <value>تغيير هذا يحدّث السعر بالأسفل.</value>
+  </data>
+  <data name="Check in places the patient in Waiting. Start Consultation begins the visit. Completing an active consultation finishes the queue entry." xml:space="preserve">
+    <value>تسجيل الحضور يضع المريض في الانتظار. بدء الكشف يبدأ الزيارة. وإنهاء كشف جارٍ ينهي دوره في القائمة.</value>
+  </data>
+  <data name="Check the filters above and try again." xml:space="preserve">
+    <value>راجع الفلاتر بالأعلى وحاول مرة أخرى.</value>
+  </data>
+  <data name="Checked in: {0}" xml:space="preserve">
+    <value>سجّل الحضور: {0}</value>
+  </data>
+  <data name="Choose a current or future time; past times can't be booked." xml:space="preserve">
+    <value>اختر وقتًا حاليًا أو قادمًا؛ لا يمكن الحجز في وقت مضى.</value>
+  </data>
+  <data name="Choose at least one date or treatment category, then select Filter to load reservations." xml:space="preserve">
+    <value>اختر تاريخًا أو فئة علاج على الأقل، ثم اضغط تصفية لعرض الحجوزات.</value>
+  </data>
+  <data name="Collection eligibility could not be confirmed. Check the payment summary." xml:space="preserve">
+    <value>تعذّر التأكد من إمكانية التحصيل. راجع ملخص الدفع.</value>
+  </data>
+  <data name="Completed reservations cannot be edited." xml:space="preserve">
+    <value>لا يمكن تعديل الحجوزات المكتملة.</value>
+  </data>
+  <data name="Consultation started: {0}" xml:space="preserve">
+    <value>بدأ الكشف: {0}</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>استبعاد</value>
+  </data>
+  <data name="Dismiss Follow-up" xml:space="preserve">
+    <value>استبعاد المتابعة</value>
+  </data>
+  <data name="Doctor queue results" xml:space="preserve">
+    <value>نتائج قائمة انتظار الطبيب</value>
+  </data>
+  <data name="Doctors complete the visit from the consultation screen. Only an administrator can set Completed here, after the consultation starts." xml:space="preserve">
+    <value>يُنهي الأطباء الزيارة من شاشة الكشف. لا يمكن تعيين الحالة «مكتمل» هنا إلا للمسؤول وبعد بدء الكشف.</value>
+  </data>
+  <data name="Due today" xml:space="preserve">
+    <value>مستحقة اليوم</value>
+  </data>
+  <data name="Edit Reservation" xml:space="preserve">
+    <value>تعديل الحجز</value>
+  </data>
+  <data name="Filter" xml:space="preserve">
+    <value>تصفية</value>
+  </data>
+  <data name="Find a reservation or register a new reservation." xml:space="preserve">
+    <value>ابحث عن حجز أو سجّل حجزًا جديدًا.</value>
+  </data>
+  <data name="My Patient Follow-ups" xml:space="preserve">
+    <value>متابعات مرضاي</value>
+  </data>
+  <data name="New Reservation" xml:space="preserve">
+    <value>حجز جديد</value>
+  </data>
+  <data name="New Reservation (full form)" xml:space="preserve">
+    <value>حجز جديد (النموذج الكامل)</value>
+  </data>
+  <data name="No collectible balance for this reservation." xml:space="preserve">
+    <value>لا يوجد رصيد قابل للتحصيل لهذا الحجز.</value>
+  </data>
+  <data name="No other bookings today for the selected filters." xml:space="preserve">
+    <value>لا توجد حجوزات أخرى اليوم حسب الفلاتر المختارة.</value>
+  </data>
+  <data name="No patients in this queue for the selected filters." xml:space="preserve">
+    <value>لا يوجد مرضى في هذه القائمة حسب الفلاتر المختارة.</value>
+  </data>
+  <data name="No pending follow-ups match these filters." xml:space="preserve">
+    <value>لا توجد متابعات معلقة تطابق هذه الفلاتر.</value>
+  </data>
+  <data name="No reservations match these filters." xml:space="preserve">
+    <value>لا توجد حجوزات تطابق هذه الفلاتر.</value>
+  </data>
+  <data name="Not checked in yet" xml:space="preserve">
+    <value>لم يسجّلوا الحضور بعد</value>
+  </data>
+  <data name="Open Record" xml:space="preserve">
+    <value>فتح السجل</value>
+  </data>
+  <data name="Open Reservation" xml:space="preserve">
+    <value>فتح الحجز</value>
+  </data>
+  <data name="Open consultation" xml:space="preserve">
+    <value>فتح الكشف</value>
+  </data>
+  <data name="Overdue" xml:space="preserve">
+    <value>متأخرة</value>
+  </data>
+  <data name="Patient (required)" xml:space="preserve">
+    <value>المريض (مطلوب)</value>
+  </data>
+  <data name="Patient Follow-ups" xml:space="preserve">
+    <value>متابعات المرضى</value>
+  </data>
+  <data name="Patient Queue" xml:space="preserve">
+    <value>دور المريض</value>
+  </data>
+  <data name="Patient medical records" xml:space="preserve">
+    <value>السجلات الطبية للمريض</value>
+  </data>
+  <data name="Payment summary" xml:space="preserve">
+    <value>ملخص الدفع</value>
+  </data>
+  <data name="Pending Follow-ups" xml:space="preserve">
+    <value>المتابعات المعلقة</value>
+  </data>
+  <data name="Pending follow-ups that have not yet been booked or dismissed." xml:space="preserve">
+    <value>متابعات معلقة لم تُحجز أو تُستبعد بعد.</value>
+  </data>
+  <data name="Queue Status" xml:space="preserve">
+    <value>حالة الدور</value>
+  </data>
+  <data name="Register New Patient" xml:space="preserve">
+    <value>تسجيل مريض جديد</value>
+  </data>
+  <data name="Requested follow-up: {0}" xml:space="preserve">
+    <value>المتابعة المطلوبة: {0}</value>
+  </data>
+  <data name="Reservation #{0}" xml:space="preserve">
+    <value>حجز رقم {0}</value>
+  </data>
+  <data name="Reservation Details" xml:space="preserve">
+    <value>تفاصيل الحجز</value>
+  </data>
+  <data name="Reservation results" xml:space="preserve">
+    <value>نتائج الحجوزات</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>إعادة تعيين</value>
+  </data>
+  <data name="Search by name or mobile number..." xml:space="preserve">
+    <value>ابحث بالاسم أو رقم الموبايل...</value>
+  </data>
+  <data name="Select Doctor" xml:space="preserve">
+    <value>اختر الطبيب</value>
+  </data>
+  <data name="Select Treatment Type" xml:space="preserve">
+    <value>اختر نوع العلاج</value>
+  </data>
+  <data name="Select clinic" xml:space="preserve">
+    <value>اختر العيادة</value>
+  </data>
+  <data name="Select treatment" xml:space="preserve">
+    <value>اختر العلاج</value>
+  </data>
+  <data name="Set by the treatment type. Only an administrator can change the price." xml:space="preserve">
+    <value>يحدده نوع العلاج. لا يغيّر السعر إلا المسؤول.</value>
+  </data>
+  <data name="Sets the price for this reservation automatically." xml:space="preserve">
+    <value>يحدد سعر هذا الحجز تلقائيًا.</value>
+  </data>
+  <data name="Start Consultation" xml:space="preserve">
+    <value>بدء الكشف</value>
+  </data>
+  <data name="Start an eligible consultation using the queue actions. Previous records remain available below." xml:space="preserve">
+    <value>ابدأ الكشف المتاح من أزرار قائمة الانتظار. تبقى السجلات السابقة متاحة بالأسفل.</value>
+  </data>
+  <data name="These counts reflect the selected filters." xml:space="preserve">
+    <value>هذه الأعداد حسب الفلاتر المختارة.</value>
+  </data>
+  <data name="These patients are booked for today. They appear in the queue as Waiting once the front desk checks them in." xml:space="preserve">
+    <value>هؤلاء المرضى محجوزون اليوم. يظهرون في القائمة كـ«في الانتظار» بعد أن يسجّل الاستقبال حضورهم.</value>
+  </data>
+  <data name="This removes the follow-up from the pending list. The medical record remains unchanged except for its follow-up tracking information." xml:space="preserve">
+    <value>يزيل هذا المتابعة من القائمة المعلقة. يبقى السجل الطبي كما هو عدا بيانات تتبع المتابعة.</value>
+  </data>
+  <data name="This reservation is cancelled or marked no-show. Only a supervisor can change its status." xml:space="preserve">
+    <value>هذا الحجز ملغى أو مسجّل كعدم حضور. لا يغيّر حالته إلا المشرف.</value>
+  </data>
+  <data name="This reservation is completed and its status can no longer be changed." xml:space="preserve">
+    <value>هذا الحجز مكتمل ولا يمكن تغيير حالته.</value>
+  </data>
+  <data name="Treatment Category" xml:space="preserve">
+    <value>فئة العلاج</value>
+  </data>
+  <data name="Treatment Type" xml:space="preserve">
+    <value>نوع العلاج</value>
+  </data>
+  <data name="Type at least 2 characters, then select a patient from the results." xml:space="preserve">
+    <value>اكتب حرفين على الأقل، ثم اختر مريضًا من النتائج.</value>
+  </data>
+  <data name="Unknown" xml:space="preserve">
+    <value>غير معروف</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>قادمة</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="Update Status" xml:space="preserve">
+    <value>تحديث الحالة</value>
+  </data>
+  <data name="Updates every 30 seconds. Actions are checked against the latest saved state." xml:space="preserve">
+    <value>يتحدّث كل 30 ثانية. يتم التحقق من الإجراءات مقابل آخر حالة محفوظة.</value>
+  </data>
+  <data name="Uses the treatment's standard price and duration." xml:space="preserve">
+    <value>يستخدم السعر والمدة المعتادين للعلاج.</value>
+  </data>
+  <data name="View" xml:space="preserve">
+    <value>عرض</value>
+  </data>
+  <data name="View Patient" xml:space="preserve">
+    <value>عرض المريض</value>
+  </data>
+  <data name="{0} patient(s)" xml:space="preserve">
+    <value>{0} مريض</value>
+  </data>
 </root>
