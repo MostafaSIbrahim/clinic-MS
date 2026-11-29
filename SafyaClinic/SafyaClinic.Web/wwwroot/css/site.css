@@ -1584,3 +1584,18 @@ a.app-tabs__tab {
         position: static;
     }
 }
+
+/* M7d: arrows that point "back", "forward", "in" or "out" follow the reading direction, so in Arabic they're
+   mirrored. Icons that don't point (the two-way arrow, up-right "opens in a new tab") are left as they are. */
+[dir="rtl"] .bi-arrow-left,
+[dir="rtl"] .bi-arrow-right,
+[dir="rtl"] .bi-arrow-return-left,
+[dir="rtl"] .bi-chevron-left,
+[dir="rtl"] .bi-chevron-right,
+[dir="rtl"] .bi-box-arrow-left,
+[dir="rtl"] .bi-box-arrow-right,
+[dir="rtl"] .bi-box-arrow-in-left,
+[dir="rtl"] .bi-box-arrow-in-right {
+    display: inline-block;
+    transform: scaleX(-1);
+}
