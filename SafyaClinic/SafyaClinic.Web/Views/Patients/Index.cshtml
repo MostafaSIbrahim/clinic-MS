@@ -1,16 +1,18 @@
 @model PagedResult<PatientSummaryDto>
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
 @using SafyaClinic.Web.Components
 @{
-    ViewData["Title"] = "Patients";
+    // M7b: in English and Arabic. Search unchanged.
+    ViewData["Title"] = T["Patients"].Value;
     var startHint = new EmptyStateModel(
-        "Find a patient to get started",
+        T["Find a patient to get started"].Value,
         Icon: "bi-search",
-        Hint: "Enter a name, phone number or national ID, then select Search.");
+        Hint: T["Enter a name, phone number or national ID, then select Search."].Value);
     var noMatch = new EmptyStateModel(
-        "No patients match this search",
+        T["No patients match this search"].Value,
         Icon: "bi-person-x",
-        Hint: "Check the spelling or try the phone number.",
-        ActionText: "Register patient",
+        Hint: T["Check the spelling or try the phone number."].Value,
+        ActionText: T["Register patient"].Value,
         ActionUrl: Url.Action("Create"));
 }
 
@@ -18,21 +20,21 @@
     @* Review fix: wrap the actions on small screens and expose the page title as a heading. *@
     <div class="card-header page-toolbar mb-0">
         <div>
-            <h1 class="mb-1"><i class="bi bi-person-badge me-2" aria-hidden="true"></i>Patients</h1>
-            <p class="text-muted mb-2">Find a patient or register a new patient.</p>
+            <h1 class="mb-1"><i class="bi bi-person-badge me-2" aria-hidden="true"></i>@T["Patients"]</h1>
+            <p class="text-muted mb-2">@T["Find a patient or register a new patient."]</p>
         </div>
     <div class="page-actions">
         <a asp-action="Create" class="btn btn-primary">
-            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Register Patient
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>@T["Register patient"]
         </a>
     </div>
     </div>
 
     <div class="card-body">
         @* F8c: filter bar, data table, empty state and pagination components. *@
-        <app-filter-bar label="Find patients" action="@Url.Action("Index")" clear-url="@Url.Action("Index")">
+        <app-filter-bar label="@T["Find patients"].Value" action="@Url.Action("Index")" clear-url="@Url.Action("Index")">
             <div class="app-filter-bar__field">
-                <label for="patientSearch" class="form-label">Name, phone or national ID</label>
+                <label for="patientSearch" class="form-label">@T["Name, phone or national ID"]</label>
                 <input type="text" name="search" value="@ViewBag.Search" class="form-control"
                        id="patientSearch" autocomplete="off" />
             </div>
@@ -42,7 +44,7 @@
         <div asp-validation-summary="All" class="text-danger" role="alert"></div>
         @if (!ViewData.ModelState.IsValid)
         {
-            <p class="text-muted py-3">Check the search above and try again.</p>
+            <p class="text-muted py-3">@T["Check the search above and try again."]</p>
         }
         else if (ViewBag.HasSearch != true)
         {
@@ -54,16 +56,16 @@
         }
         else
         {
-            <app-table caption="Patient results" caption-hidden="true" stack="true">
+            <app-table caption="@T["Patient results"].Value" caption-hidden="true" stack="true">
                 <thead>
                     <tr>
-                        <th scope="col">Name</th>
-                        <th scope="col">National ID</th>
-                        <th scope="col">Phone</th>
-                        <th scope="col" class="app-table__num">Age</th>
-                        <th scope="col">Gender</th>
-                        <th scope="col">Registered</th>
-                        <th scope="col" class="app-table__actions"><span class="visually-hidden">Actions</span></th>
+                        <th scope="col">@T["Name"]</th>
+                        <th scope="col">@T["National ID"]</th>
+                        <th scope="col">@T["Phone"]</th>
+                        <th scope="col" class="app-table__num">@T["Age"]</th>
+                        <th scope="col">@T["Gender"]</th>
+                        <th scope="col">@T["Registered"]</th>
+                        <th scope="col" class="app-table__actions"><span class="visually-hidden">@T["Actions"]</span></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -71,14 +73,14 @@
                     {
                         <tr>
                             <th scope="row" dir="auto">@p.FullName</th>
-                            <td data-label="National ID">@(p.NationalId ?? "—")</td>
-                            <td data-label="Phone">@(p.PrimaryPhone ?? "—")</td>
-                            <td data-label="Age" class="app-table__num">@(p.Age?.ToString() ?? "—")</td>
-                            <td data-label="Gender">@(p.Gender ?? "—")</td>
-                            <td data-label="Registered">@p.CreatedAt.ToString("dd MMM yyyy")</td>
+                            <td data-label="@T["National ID"]">@(p.NationalId ?? "—")</td>
+                            <td data-label="@T["Phone"]" dir="ltr">@(p.PrimaryPhone ?? "—")</td>
+                            <td data-label="@T["Age"]" class="app-table__num">@(p.Age?.ToString() ?? "—")</td>
+                            <td data-label="@T["Gender"]">@(p.Gender is null ? "—" : T[p.Gender].Value)</td>
+                            <td data-label="@T["Registered"]">@p.CreatedAt.ToString("dd MMM yyyy")</td>
                             <td class="app-table__actions">
                                 <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">
-                                    <i class="bi bi-eye" aria-hidden="true"></i> View<span class="visually-hidden"> @p.FullName</span>
+                                    <i class="bi bi-eye" aria-hidden="true"></i> @T["View"]<span class="visually-hidden"> @p.FullName</span>
                                 </a>
                             </td>
                         </tr>

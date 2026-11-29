@@ -1,14 +1,16 @@
 @model UpdatePatientBasicRequest
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
 @using SafyaClinic.Application.DTOs.Settings
 @{
-    ViewData["Title"] = "Edit Basic Info";
+    // M7b: in English and Arabic. Rules unchanged.
+    ViewData["Title"] = T["Edit basic information"].Value;
     var sources = ViewBag.Sources as IEnumerable<PatientSourceDto> ?? Enumerable.Empty<PatientSourceDto>();
 }
 
 <div class="page-toolbar">
-    <h1 class="mb-0"><i class="bi bi-pencil me-2"></i>Edit Basic Information</h1>
+    <h1 class="mb-0"><i class="bi bi-pencil me-2" aria-hidden="true"></i>@T["Edit basic information"]</h1>
     <a asp-action="Details" asp-route-id="@ViewContext.RouteData.Values["id"]" class="btn btn-sm btn-outline-secondary">
-        <i class="bi bi-arrow-left me-1"></i>Back to Patient
+        <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>@T["Back to patient"]
     </a>
 </div>
 
@@ -21,21 +23,21 @@
 
             <div class="row g-3">
                 <div class="col-12 col-md-6">
-                    <label asp-for="FirstName" class="form-label">First Name</label>
+                    <label asp-for="FirstName" class="form-label">@T["First Name"]</label>
                     <input asp-for="FirstName" class="form-control" required />
                 </div>
                 <div class="col-12 col-md-6">
-                    <label asp-for="LastName" class="form-label">Last Name</label>
+                    <label asp-for="LastName" class="form-label">@T["Last Name"]</label>
                     <input asp-for="LastName" class="form-control" required />
                 </div>
                 <div class="col-12 col-md-6">
-                    <label asp-for="NationalId" class="form-label">National ID</label>
+                    <label asp-for="NationalId" class="form-label">@T["National ID"]</label>
                     <input asp-for="NationalId" class="form-control" />
                 </div>
                 <div class="col-12 col-md-6">
-                    <label asp-for="PatientSourceId" class="form-label">Patient Source</label>
+                    <label asp-for="PatientSourceId" class="form-label">@T["Patient source"]</label>
                     <select asp-for="PatientSourceId" class="form-select">
-                        <option value="">— Select Source —</option>
+                        <option value="">— @T["Select Source"] —</option>
                         @foreach (var s in sources)
                         {
                             <option value="@s.Id">@s.Name (@s.DefaultDeductionPercentage.ToString("0.##")%)</option>
@@ -45,8 +47,8 @@
             </div>
 
             <div class="form-actions d-flex gap-2">
-                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Save</button>
-                <a asp-action="Details" asp-route-id="@ViewContext.RouteData.Values["id"]" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1" aria-hidden="true"></i>@T["Save"]</button>
+                <a asp-action="Details" asp-route-id="@ViewContext.RouteData.Values["id"]" class="btn btn-outline-secondary">@T["Cancel"]</a>
             </div>
         </form>
     </div>

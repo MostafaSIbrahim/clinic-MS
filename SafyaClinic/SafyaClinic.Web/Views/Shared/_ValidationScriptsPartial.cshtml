@@ -1,3 +1,8 @@
 <script src="~/lib/jquery/dist/jquery.min.js" asp-append-version="true"></script>
 <script src="~/lib/jquery-validation/dist/jquery.validate.min.js" asp-append-version="true"></script>
 <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js" asp-append-version="true"></script>
+@* M7b: the browser's own form messages ("This field is required.") in Arabic on Arabic screens. *@
+@if (System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar")
+{
+    <script src="~/lib/jquery-validation/dist/localization/messages_ar.min.js" asp-append-version="true"></script>
+}

@@ -3006,4 +3006,355 @@
   <data name="{0} patient(s)" xml:space="preserve">
     <value>{0} مريض</value>
   </data>
+  <data name="A preview isn't available for this file type ({0})." xml:space="preserve">
+    <value>لا تتوفر معاينة لهذا النوع من الملفات ({0}).</value>
+  </data>
+  <data name="A value is required." xml:space="preserve">
+    <value>هذه القيمة مطلوبة.</value>
+  </data>
+  <data name="Access Denied" xml:space="preserve">
+    <value>غير مسموح بالدخول</value>
+  </data>
+  <data name="All rights reserved." xml:space="preserve">
+    <value>جميع الحقوق محفوظة.</value>
+  </data>
+  <data name="Allow popups to register a patient, then try again." xml:space="preserve">
+    <value>اسمح بالنوافذ المنبثقة لتسجيل مريض، ثم حاول مرة أخرى.</value>
+  </data>
+  <data name="Almost ready:" xml:space="preserve">
+    <value>جاهز تقريبًا:</value>
+  </data>
+  <data name="Attachment" xml:space="preserve">
+    <value>مرفق</value>
+  </data>
+  <data name="Attachments folder" xml:space="preserve">
+    <value>مجلد المرفقات</value>
+  </data>
+  <data name="Back to Dashboard" xml:space="preserve">
+    <value>العودة إلى لوحة التحكم</value>
+  </data>
+  <data name="Book an appointment (coming soon)" xml:space="preserve">
+    <value>حجز موعد (قريبًا)</value>
+  </data>
+  <data name="Check" xml:space="preserve">
+    <value>الفحص</value>
+  </data>
+  <data name="Check the spelling or try the phone number." xml:space="preserve">
+    <value>راجع الإملاء أو جرّب رقم الهاتف.</value>
+  </data>
+  <data name="Checks before real patients are entered, and after each deployment. Nothing here changes the site." xml:space="preserve">
+    <value>فحوص قبل إدخال مرضى حقيقيين وبعد كل نشر. لا شيء هنا يغيّر الموقع.</value>
+  </data>
+  <data name="Choose a result with the arrow keys or click a patient." xml:space="preserve">
+    <value>اختر نتيجة بمفاتيح الأسهم أو اضغط على مريض.</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>المدينة</value>
+  </data>
+  <data name="Clinic details" xml:space="preserve">
+    <value>بيانات العيادة</value>
+  </data>
+  <data name="Clinic time" xml:space="preserve">
+    <value>توقيت العيادة</value>
+  </data>
+  <data name="Clinical nutrition" xml:space="preserve">
+    <value>التغذية العلاجية</value>
+  </data>
+  <data name="Close and return" xml:space="preserve">
+    <value>إغلاق والعودة</value>
+  </data>
+  <data name="Coming soon" xml:space="preserve">
+    <value>قريبًا</value>
+  </data>
+  <data name="Complete, high-quality medical care for all your health needs" xml:space="preserve">
+    <value>تغطية طبية شاملة ومتميزة لتلبية كافة احتياجاتكم الصحية</value>
+  </data>
+  <data name="Confirm new password" xml:space="preserve">
+    <value>تأكيد كلمة المرور الجديدة</value>
+  </data>
+  <data name="Contact us" xml:space="preserve">
+    <value>تواصل معنا</value>
+  </data>
+  <data name="Contact us now" xml:space="preserve">
+    <value>تواصل معنا الآن</value>
+  </data>
+  <data name="Could not confirm the save. Refresh and check the contact list and your sign-in before submitting again." xml:space="preserve">
+    <value>تعذّر التأكد من الحفظ. حدّث الصفحة وراجع قائمة جهات الاتصال وتسجيل دخولك قبل الإرسال مرة أخرى.</value>
+  </data>
+  <data name="Could not confirm the save. Refresh and check the contact list before submitting again." xml:space="preserve">
+    <value>تعذّر التأكد من الحفظ. حدّث الصفحة وراجع قائمة جهات الاتصال قبل الإرسال مرة أخرى.</value>
+  </data>
+  <data name="Could not save. Check the values and try again." xml:space="preserve">
+    <value>تعذّر الحفظ. راجع القيم وحاول مرة أخرى.</value>
+  </data>
+  <data name="Current password" xml:space="preserve">
+    <value>كلمة المرور الحالية</value>
+  </data>
+  <data name="Database" xml:space="preserve">
+    <value>قاعدة البيانات</value>
+  </data>
+  <data name="Deducted" xml:space="preserve">
+    <value>المخصوم</value>
+  </data>
+  <data name="Diagnosis and treatment of chronic illness, regular follow-up and full check-ups with modern equipment." xml:space="preserve">
+    <value>تشخيص وعلاج الأمراض المزمنة، المتابعة الدورية، والفحوصات الشاملة بأحدث التقنيات.</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>تنزيل</value>
+  </data>
+  <data name="Download to view" xml:space="preserve">
+    <value>نزّله للعرض</value>
+  </data>
+  <data name="Earliest record" xml:space="preserve">
+    <value>أقدم سجل</value>
+  </data>
+  <data name="Encrypted connection (HTTPS)" xml:space="preserve">
+    <value>اتصال مشفّر (HTTPS)</value>
+  </data>
+  <data name="Enter a name, phone number or national ID, then select Search." xml:space="preserve">
+    <value>أدخل اسمًا أو رقم هاتف أو رقمًا قوميًا، ثم اضغط بحث.</value>
+  </data>
+  <data name="Enter a number." xml:space="preserve">
+    <value>أدخل رقمًا.</value>
+  </data>
+  <data name="Environment" xml:space="preserve">
+    <value>البيئة</value>
+  </data>
+  <data name="Every check passed." xml:space="preserve">
+    <value>نجحت كل الفحوص.</value>
+  </data>
+  <data name="Every day we share health videos, medical tips and answers to the most common questions." xml:space="preserve">
+    <value>نشارككم يوميًا فيديوهات توعوية ونصائح طبية للحفاظ على صحتكم وإجابات على أشهر استفساراتكم.</value>
+  </data>
+  <data name="Find a patient or register a new patient." xml:space="preserve">
+    <value>ابحث عن مريض أو سجّل مريضًا جديدًا.</value>
+  </data>
+  <data name="Find a patient to get started" xml:space="preserve">
+    <value>ابحث عن مريض للبدء</value>
+  </data>
+  <data name="Find patients" xml:space="preserve">
+    <value>البحث عن مرضى</value>
+  </data>
+  <data name="First Name" xml:space="preserve">
+    <value>الاسم الأول</value>
+  </data>
+  <data name="First admin password setting" xml:space="preserve">
+    <value>إعداد كلمة مرور المسؤول الأول</value>
+  </data>
+  <data name="Follow our medical tips on Instagram" xml:space="preserve">
+    <value>تابعوا نصائحنا الطبية على إنستغرام</value>
+  </data>
+  <data name="If it keeps happening, give this reference to the administrator:" xml:space="preserve">
+    <value>إذا تكرر ذلك، أعطِ هذا المرجع للمسؤول:</value>
+  </data>
+  <data name="Last Name" xml:space="preserve">
+    <value>اسم العائلة</value>
+  </data>
+  <data name="Logs" xml:space="preserve">
+    <value>السجلات</value>
+  </data>
+  <data name="Matching patients" xml:space="preserve">
+    <value>المرضى المطابقون</value>
+  </data>
+  <data name="Medical content" xml:space="preserve">
+    <value>المحتوى الطبي</value>
+  </data>
+  <data name="Menu" xml:space="preserve">
+    <value>القائمة</value>
+  </data>
+  <data name="Message" xml:space="preserve">
+    <value>الرسالة</value>
+  </data>
+  <data name="Messages and contact" xml:space="preserve">
+    <value>مركز الرسائل والتواصل</value>
+  </data>
+  <data name="Name, phone or national ID" xml:space="preserve">
+    <value>الاسم أو الهاتف أو الرقم القومي</value>
+  </data>
+  <data name="New password" xml:space="preserve">
+    <value>كلمة المرور الجديدة</value>
+  </data>
+  <data name="No matching patients. Try another search or register a patient." xml:space="preserve">
+    <value>لا يوجد مرضى مطابقون. جرّب بحثًا آخر أو سجّل مريضًا.</value>
+  </data>
+  <data name="No patients match this search" xml:space="preserve">
+    <value>لا يوجد مرضى يطابقون هذا البحث</value>
+  </data>
+  <data name="No payments for {0} fall in the selected date range, but this group has {1} payment(s) on record overall, dated between {2} and {3}." xml:space="preserve">
+    <value>لا توجد مدفوعات لـ {0} في الفترة المختارة، لكن لهذه المجموعة {1} دفعة مسجلة إجمالًا بين {2} و{3}.</value>
+  </data>
+  <data name="No payments found for this group at all." xml:space="preserve">
+    <value>لا توجد مدفوعات لهذه المجموعة على الإطلاق.</value>
+  </data>
+  <data name="Not ready:" xml:space="preserve">
+    <value>غير جاهز:</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>سليم</value>
+  </data>
+  <data name="Open patient #{0}" xml:space="preserve">
+    <value>فتح المريض رقم {0}</value>
+  </data>
+  <data name="Our services" xml:space="preserve">
+    <value>خدماتنا</value>
+  </data>
+  <data name="Our specialties and services" xml:space="preserve">
+    <value>تخصصاتنا وخدماتنا</value>
+  </data>
+  <data name="Patient Registered" xml:space="preserve">
+    <value>تم تسجيل المريض</value>
+  </data>
+  <data name="Patient results" xml:space="preserve">
+    <value>نتائج المرضى</value>
+  </data>
+  <data name="Patient search is unavailable. Check your connection/sign-in, then try again." xml:space="preserve">
+    <value>البحث عن المرضى غير متاح. تحقق من الاتصال وتسجيل الدخول، ثم حاول مرة أخرى.</value>
+  </data>
+  <data name="Patient selected" xml:space="preserve">
+    <value>تم اختيار المريض</value>
+  </data>
+  <data name="Personal diet plans to lose or gain weight, and expert nutrition for athletes and patients." xml:space="preserve">
+    <value>برامج غذائية مخصصة لإنقاص أو زيادة الوزن، وتغذية الرياضيين والمرضى باحترافية.</value>
+  </data>
+  <data name="Phone / WhatsApp number" xml:space="preserve">
+    <value>رقم الهاتف / الواتساب</value>
+  </data>
+  <data name="Phone Type" xml:space="preserve">
+    <value>نوع الهاتف</value>
+  </data>
+  <data name="Physiotherapy" xml:space="preserve">
+    <value>العلاج الطبيعي</value>
+  </data>
+  <data name="Postal Code" xml:space="preserve">
+    <value>الرمز البريدي</value>
+  </data>
+  <data name="Problem" xml:space="preserve">
+    <value>مشكلة</value>
+  </data>
+  <data name="Readiness checks" xml:space="preserve">
+    <value>فحوص الجاهزية</value>
+  </data>
+  <data name="Ready." xml:space="preserve">
+    <value>جاهز.</value>
+  </data>
+  <data name="Registered" xml:space="preserve">
+    <value>تاريخ التسجيل</value>
+  </data>
+  <data name="Rehabilitation sessions with modern equipment to help you regain your movement and fitness." xml:space="preserve">
+    <value>جلسات تأهيل وإعادة حركة بأحدث الأجهزة لمساعدتك على استعادة نشاطك وصحتك البدنية.</value>
+  </data>
+  <data name="Review" xml:space="preserve">
+    <value>مراجعة</value>
+  </data>
+  <data name="Safya Clinic — Polyclinic" xml:space="preserve">
+    <value>عيادة صافيا — مجمع عيادات</value>
+  </data>
+  <data name="Saving…" xml:space="preserve">
+    <value>جارٍ الحفظ…</value>
+  </data>
+  <data name="Searching…" xml:space="preserve">
+    <value>جارٍ البحث…</value>
+  </data>
+  <data name="Select" xml:space="preserve">
+    <value>اختر</value>
+  </data>
+  <data name="Select Source" xml:space="preserve">
+    <value>اختر المصدر</value>
+  </data>
+  <data name="Select a patient from the search results." xml:space="preserve">
+    <value>اختر مريضًا من نتائج البحث.</value>
+  </data>
+  <data name="Selected patient #{0}" xml:space="preserve">
+    <value>المريض المختار رقم {0}</value>
+  </data>
+  <data name="Selected patient #{0}: {1}" xml:space="preserve">
+    <value>المريض المختار رقم {0}: {1}</value>
+  </data>
+  <data name="Send message" xml:space="preserve">
+    <value>إرسال الرسالة</value>
+  </data>
+  <data name="Sign-in keys" xml:space="preserve">
+    <value>مفاتيح تسجيل الدخول</value>
+  </data>
+  <data name="Site readiness" xml:space="preserve">
+    <value>جاهزية الموقع</value>
+  </data>
+  <data name="Something went wrong" xml:space="preserve">
+    <value>حدث خطأ ما</value>
+  </data>
+  <data name="Staff sign-in" xml:space="preserve">
+    <value>دخول الطاقم الطبي</value>
+  </data>
+  <data name="Thank you. We have received your message and will contact you soon." xml:space="preserve">
+    <value>شكرًا لكم. تم استلام رسالتكم وسنتواصل معكم قريبًا.</value>
+  </data>
+  <data name="The connection was interrupted. Refresh and check the contact list before submitting again." xml:space="preserve">
+    <value>انقطع الاتصال. حدّث الصفحة وراجع قائمة جهات الاتصال قبل الإرسال مرة أخرى.</value>
+  </data>
+  <data name="The request could not be completed. Please try again." xml:space="preserve">
+    <value>تعذّر إتمام الطلب. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="The value '{0}' is not valid." xml:space="preserve">
+    <value>القيمة «{0}» غير صالحة.</value>
+  </data>
+  <data name="The value is not valid." xml:space="preserve">
+    <value>القيمة غير صالحة.</value>
+  </data>
+  <data name="This phone belongs to an existing patient." xml:space="preserve">
+    <value>هذا الهاتف مسجّل لمريض موجود.</value>
+  </data>
+  <data name="Total Deducted" xml:space="preserve">
+    <value>إجمالي الخصم</value>
+  </data>
+  <data name="Type at least 2 characters." xml:space="preserve">
+    <value>اكتب حرفين على الأقل.</value>
+  </data>
+  <data name="Update Password" xml:space="preserve">
+    <value>تحديث كلمة المرور</value>
+  </data>
+  <data name="Use this patient" xml:space="preserve">
+    <value>استخدام هذا المريض</value>
+  </data>
+  <data name="View all time" xml:space="preserve">
+    <value>عرض كل الفترات</value>
+  </data>
+  <data name="Visit our Instagram" xml:space="preserve">
+    <value>زيارة حساب إنستغرام</value>
+  </data>
+  <data name="Visit types" xml:space="preserve">
+    <value>أنواع الزيارات</value>
+  </data>
+  <data name="We offer specialised medical care by experienced doctors, for better health for you and your family." xml:space="preserve">
+    <value>نقدم أحدث الخدمات الطبية المتخصصة تحت إشراف نخبة من الأطباء لضمان صحة أفضل لك ولعائلتك.</value>
+  </data>
+  <data name="We welcome your questions and comments and will reply as soon as we can." xml:space="preserve">
+    <value>يسعدنا استقبال استفساراتكم وملاحظاتكم وسنقوم بالرد عليكم في أقرب وقت.</value>
+  </data>
+  <data name="Where this patient came from (Vezeeta, Instagram, Marketing…). Used to calculate the first-visit deduction." xml:space="preserve">
+    <value>من أين جاء المريض (فيزيتا، إنستغرام، تسويق…). يُستخدم لحساب خصم الزيارة الأولى.</value>
+  </data>
+  <data name="You don't have permission to view this page." xml:space="preserve">
+    <value>ليس لديك صلاحية لعرض هذه الصفحة.</value>
+  </data>
+  <data name="Your care is our priority" xml:space="preserve">
+    <value>رعايتكم هي أولويتنا</value>
+  </data>
+  <data name="Your password was reset by an administrator. Choose a new password to continue." xml:space="preserve">
+    <value>أعاد المسؤول تعيين كلمة مرورك. اختر كلمة مرور جديدة للمتابعة.</value>
+  </data>
+  <data name="{0} problem(s) to fix and {1} warning(s) to review." xml:space="preserve">
+    <value>{0} مشكلة للإصلاح و{1} تحذير للمراجعة.</value>
+  </data>
+  <data name="{0} problem(s) to fix." xml:space="preserve">
+    <value>{0} مشكلة للإصلاح.</value>
+  </data>
+  <data name="{0} warning(s) to review." xml:space="preserve">
+    <value>{0} تحذير للمراجعة.</value>
+  </data>
+  <data name="{0} welcomes you" xml:space="preserve">
+    <value>{0} ترحب بكم</value>
+  </data>
+  <data name="{0} — home page" xml:space="preserve">
+    <value>{0} — الصفحة الرئيسية</value>
+  </data>
 </root>

@@ -1,20 +1,22 @@
 @model SafyaClinic.Application.DTOs.Payment.PaymentLineDetailReportDto
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
+@* M7b: in English and Arabic. *@
 
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-        <div class="fw-semibold fs-5">@Model.GroupLabel</div>
+        <div class="fw-semibold fs-5" dir="auto">@Model.GroupLabel</div>
         <div class="text-muted small">
-            @(Model.From.HasValue ? Model.From.Value.ToString("dd MMM yyyy") : "Earliest record")
+            @(Model.From.HasValue ? Model.From.Value.ToString("dd MMM yyyy") : T["Earliest record"].Value)
             &ndash;
-            @(Model.To.HasValue ? Model.To.Value.ToString("dd MMM yyyy") : "Today")
+            @(Model.To.HasValue ? Model.To.Value.ToString("dd MMM yyyy") : T["Today"].Value)
         </div>
     </div>
     <div class="text-end">
-        <div class="small text-muted">Total Paid</div>
+        <div class="small text-muted">@T["Total paid"]</div>
         <div class="fw-bold text-success">@Model.TotalAmountPaid.ToMoney()</div>
     </div>
     <div class="text-end">
-        <div class="small text-muted">Total Deducted</div>
+        <div class="small text-muted">@T["Total Deducted"]</div>
         <div class="fw-bold text-warning">@Model.TotalDeducted.ToMoney()</div>
     </div>
 </div>
@@ -24,20 +26,16 @@
     @if (Model.TotalPaymentsAllTime > 0)
     {
         <div class="alert alert-info">
-            <i class="bi bi-info-circle me-1"></i>
-            No payments for <strong>@Model.GroupLabel</strong> fall in the selected date range, but this group
-            has <strong>@Model.TotalPaymentsAllTime</strong> payment(s) on record overall, dated between
-            <strong>@Model.EarliestPaymentDate?.ToString("dd MMM yyyy")</strong> and
-            <strong>@Model.LatestPaymentDate?.ToString("dd MMM yyyy")</strong>.
-            Try widening the date range, or
+            <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+            @T["No payments for {0} fall in the selected date range, but this group has {1} payment(s) on record overall, dated between {2} and {3}.", Model.GroupLabel, Model.TotalPaymentsAllTime, Model.EarliestPaymentDate?.ToString("dd MMM yyyy") ?? "—", Model.LatestPaymentDate?.ToString("dd MMM yyyy") ?? "—"]
             <button type="button" class="btn btn-link btn-sm p-0 align-baseline" onclick="window.paymentDrilldown && window.paymentDrilldown.viewAllTime()">
-                view all time
-            </button>.
+                @T["View all time"]
+            </button>
         </div>
     }
     else
     {
-        <div class="text-center text-muted py-4">No payments found for this group at all.</div>
+        <div class="text-center text-muted py-4">@T["No payments found for this group at all."]</div>
     }
 }
 else
@@ -46,21 +44,21 @@ else
         <table class="table table-sm table-hover mb-0">
             <thead class="table-light" style="position:sticky; top:0;">
                 <tr>
-                    <th>Patient</th>
-                    <th>Date</th>
-                    <th>Method</th>
-                    <th>Reference</th>
-                    <th class="text-end">Amount Paid</th>
-                    <th class="text-end">Deducted</th>
+                    <th scope="col">@T["Patient"]</th>
+                    <th scope="col">@T["Date"]</th>
+                    <th scope="col">@T["Method"]</th>
+                    <th scope="col">@T["Reference"]</th>
+                    <th scope="col" class="text-end">@T["Amount paid"]</th>
+                    <th scope="col" class="text-end">@T["Deducted"]</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach (var line in Model.Lines)
                 {
                     <tr>
-                        <td>@line.PatientName</td>
+                        <td dir="auto">@line.PatientName</td>
                         <td>@line.PaymentDate.ToString("dd MMM yyyy")</td>
-                        <td>@line.PaymentMethod</td>
+                        <td>@T[Labels.Humanize(line.PaymentMethod)]</td>
                         <td class="text-muted">@(string.IsNullOrWhiteSpace(line.ReferenceNumber) ? "—" : line.ReferenceNumber)</td>
                         <td class="text-end fw-semibold">@line.AmountPaid.ToMoney()</td>
                         <td class="text-end text-warning">@(line.DeductedAmount > 0 ? line.DeductedAmount.ToMoney() : "—")</td>

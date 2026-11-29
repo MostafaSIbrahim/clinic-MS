@@ -1,13 +1,15 @@
 @model CreatePatientRequest
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
 @using SafyaClinic.Application.DTOs.Settings
 @{
-    ViewData["Title"] = "Register Patient";
+    // M7b: in English and Arabic. Rules unchanged.
+    ViewData["Title"] = T["Register patient"].Value;
     var sources = ViewBag.Sources as IEnumerable<PatientSourceDto> ?? Enumerable.Empty<PatientSourceDto>();
     bool isPopup = ViewBag.Popup == true;
 }
 
 <div class="page-toolbar">
-    <h1 class="mb-0"><i class="bi bi-person-plus me-2"></i>Register New Patient</h1>
+    <h1 class="mb-0"><i class="bi bi-person-plus me-2" aria-hidden="true"></i>@T["Register New Patient"]</h1>
 </div>
 
 <div class="card">
@@ -21,146 +23,146 @@
             @if (ViewBag.DuplicateOfPatientId is int existingId)
             {
                 <div class="alert alert-info d-flex flex-wrap align-items-center gap-2" role="status">
-                    <span>This phone belongs to an existing patient.</span>
+                    <span>@T["This phone belongs to an existing patient."]</span>
                     @if (isPopup)
                     {
-                        <a class="btn btn-sm btn-primary" asp-action="UseExisting" asp-route-id="@existingId">Use this patient</a>
+                        <a class="btn btn-sm btn-primary" asp-action="UseExisting" asp-route-id="@existingId">@T["Use this patient"]</a>
                     }
                     else
                     {
-                        <a class="btn btn-sm btn-primary" asp-action="Details" asp-route-id="@existingId">Open patient #@existingId</a>
+                        <a class="btn btn-sm btn-primary" asp-action="Details" asp-route-id="@existingId">@T["Open patient #{0}", existingId]</a>
                     }
                 </div>
             }
 
             <div class="row g-3">
                 <div class="col-12 col-md-6">
-                    <label asp-for="FirstName" class="form-label">First Name *</label>
+                    <label asp-for="FirstName" class="form-label">@T["First Name"] *</label>
                     <input asp-for="FirstName" class="form-control" required />
                 </div>
                 <div class="col-12 col-md-6">
-                    <label asp-for="LastName" class="form-label">Last Name *</label>
+                    <label asp-for="LastName" class="form-label">@T["Last Name"] *</label>
                     <input asp-for="LastName" class="form-control" required />
                 </div>
 
                 <div class="col-12 col-md-6">
-                    <label asp-for="PatientSourceId" class="form-label">Patient Source</label>
+                    <label asp-for="PatientSourceId" class="form-label">@T["Patient source"]</label>
                     <select asp-for="PatientSourceId" class="form-select">
-                        <option value="">— Select Source —</option>
+                        <option value="">— @T["Select Source"] —</option>
                         @foreach (var s in sources)
                         {
                             <option value="@s.Id">@s.Name (@s.DefaultDeductionPercentage.ToString("0.##")%)</option>
                         }
                     </select>
-                    <small class="text-muted">Where this patient came from (Vezeeta, Instagram, Marketing…). Used to calculate the first-visit deduction.</small>
+                    <small class="text-muted">@T["Where this patient came from (Vezeeta, Instagram, Marketing…). Used to calculate the first-visit deduction."]</small>
                 </div>
 
                 <div class="col-12 col-md-4">
-                    <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
+                    <label asp-for="DateOfBirth" class="form-label">@T["Date of birth"]</label>
                     <input asp-for="DateOfBirth" type="date" class="form-control" />
                 </div>
                 <div class="col-12 col-md-4">
-                    <label asp-for="Gender" class="form-label">Gender</label>
+                    <label asp-for="Gender" class="form-label">@T["Gender"]</label>
                     <select asp-for="Gender" class="form-select">
-                        <option value="">— Select —</option>
-                        <option value="Male">Male</option>
-                        <option value="Female">Female</option>
+                        <option value="">— @T["Select"] —</option>
+                        <option value="Male">@T["Male"]</option>
+                        <option value="Female">@T["Female"]</option>
                     </select>
                 </div>
                 <div class="col-12 col-md-4">
-                    <label asp-for="BloodType" class="form-label">Blood Type</label>
+                    <label asp-for="BloodType" class="form-label">@T["Blood type"]</label>
                     <select asp-for="BloodType" class="form-select">
-                        <option value="">— Select —</option>
-                        @foreach (var bt in new[] { "APositive","ANegative","BPositive","BNegative","ABPositive","ABNegative","OPositive","ONegative" })
+                        <option value="">— @T["Select"] —</option>
+                        @foreach (var (bt, shown) in new[] { ("APositive", "A+"), ("ANegative", "A−"), ("BPositive", "B+"), ("BNegative", "B−"), ("ABPositive", "AB+"), ("ABNegative", "AB−"), ("OPositive", "O+"), ("ONegative", "O−") })
                         {
-                            <option value="@bt">@bt</option>
+                            <option value="@bt" dir="ltr">@shown</option>
                         }
                     </select>
                 </div>
 
                 <div class="col-12 col-md-4">
-                    <label asp-for="NationalId" class="form-label">National ID</label>
+                    <label asp-for="NationalId" class="form-label">@T["National ID"]</label>
                     <input asp-for="NationalId" class="form-control" />
                 </div>
                 <div class="col-12 col-md-4">
-                    <label asp-for="HeightCm" class="form-label">Height (cm)</label>
+                    <label asp-for="HeightCm" class="form-label">@T["Height (cm)"]</label>
                     <input asp-for="HeightCm" type="number" step="0.1" class="form-control" />
                 </div>
                 <div class="col-12 col-md-4">
-                    <label asp-for="Weight" class="form-label">Weight (KG)</label>
+                    <label asp-for="Weight" class="form-label">@T["Weight (kg)"]</label>
                     <input asp-for="Weight" type="number" step="0.1" class="form-control" />
                 </div>
 
                 <div class="col-12">
-                    <label asp-for="Allergies" class="form-label">Allergies</label>
+                    <label asp-for="Allergies" class="form-label">@T["Allergies"]</label>
                     <textarea asp-for="Allergies" class="form-control" rows="2"></textarea>
                 </div>
                 <div class="col-12">
-                    <label asp-for="ChronicDiseases" class="form-label">Chronic Diseases</label>
+                    <label asp-for="ChronicDiseases" class="form-label">@T["Chronic diseases"]</label>
                     <textarea asp-for="ChronicDiseases" class="form-control" rows="2"></textarea>
                 </div>
                 <div class="col-12">
-                    <label asp-for="Notes" class="form-label">Notes</label>
+                    <label asp-for="Notes" class="form-label">@T["Notes"]</label>
                     <textarea asp-for="Notes" class="form-control" rows="2"></textarea>
                 </div>
             </div>
 
             <hr class="my-4" />
 
-            <h6 class="text-muted text-uppercase small mb-3">Phone Number</h6>
+            <h2 class="h6 text-muted text-uppercase small mb-3">@T["Phone Number"]</h2>
             <div class="row g-2 mb-4">
                 <div class="col-12 col-md-6">
-                    <label for="Phones_0_PhoneNumber" class="form-label">Phone Number *</label>
+                    <label for="Phones_0_PhoneNumber" class="form-label">@T["Phone Number"] *</label>
                     <input type="tel" id="Phones_0_PhoneNumber" name="Phones[0].PhoneNumber" class="form-control"
-                           placeholder="e.g. 01xxxxxxxxx" required inputmode="tel" autocomplete="tel" />
+                           placeholder="01xxxxxxxxx" dir="ltr" required inputmode="tel" autocomplete="tel" />
                 </div>
                 <div class="col-12 col-md-4">
-                    <label for="Phones_0_PhoneType" class="form-label">Phone Type</label>
+                    <label for="Phones_0_PhoneType" class="form-label">@T["Phone Type"]</label>
                     <select id="Phones_0_PhoneType" name="Phones[0].PhoneType" class="form-select">
-                        <option value="Mobile">Mobile</option>
-                        <option value="Home">Home</option>
-                        <option value="Work">Work</option>
+                        <option value="Mobile">@T["Mobile"]</option>
+                        <option value="Home">@T["Home"]</option>
+                        <option value="Work">@T["Work"]</option>
                     </select>
                 </div>
                 <div class="col-12 col-md-2 d-flex align-items-center">
                     <div class="form-check">
                         <input type="checkbox" id="Phones_0_IsPrimary" name="Phones[0].IsPrimary" value="true" class="form-check-input" checked />
-                        <label for="Phones_0_IsPrimary" class="form-check-label small">Primary</label>
+                        <label for="Phones_0_IsPrimary" class="form-check-label small">@T["Primary"]</label>
                     </div>
                 </div>
             </div>
 
-            <h6 class="text-muted text-uppercase small mb-3">Address</h6>
+            <h2 class="h6 text-muted text-uppercase small mb-3">@T["Address"]</h2>
             <div class="row g-2 mb-4">
                 <div class="col-12 col-md-3">
-                    <label for="Addresses_0_Street" class="form-label">Street</label>
-                    <input type="text" id="Addresses_0_Street" name="Addresses[0].Street" class="form-control" placeholder="Street" />
+                    <label for="Addresses_0_Street" class="form-label">@T["Street"]</label>
+                    <input type="text" id="Addresses_0_Street" name="Addresses[0].Street" class="form-control" />
                 </div>
                 <div class="col-12 col-md-3">
-                    <label for="Addresses_0_City" class="form-label">City</label>
-                    <input type="text" id="Addresses_0_City" name="Addresses[0].City" class="form-control" placeholder="City" />
+                    <label for="Addresses_0_City" class="form-label">@T["City"]</label>
+                    <input type="text" id="Addresses_0_City" name="Addresses[0].City" class="form-control" />
                 </div>
                 <div class="col-12 col-md-3">
-                    <label for="Addresses_0_Governorate" class="form-label">Governorate</label>
-                    <input type="text" id="Addresses_0_Governorate" name="Addresses[0].Governorate" class="form-control" placeholder="Governorate" />
+                    <label for="Addresses_0_Governorate" class="form-label">@T["Governorate"]</label>
+                    <input type="text" id="Addresses_0_Governorate" name="Addresses[0].Governorate" class="form-control" />
                 </div>
                 <div class="col-12 col-md-3">
-                    <label for="Addresses_0_PostalCode" class="form-label">Postal Code</label>
-                    <input type="text" id="Addresses_0_PostalCode" name="Addresses[0].PostalCode" class="form-control" placeholder="Postal code" />
+                    <label for="Addresses_0_PostalCode" class="form-label">@T["Postal Code"]</label>
+                    <input type="text" id="Addresses_0_PostalCode" name="Addresses[0].PostalCode" class="form-control" />
                 </div>
             </div>
 
             <div class="form-actions d-flex gap-2">
                 <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-check-lg me-1"></i>Register Patient
+                    <i class="bi bi-check-lg me-1" aria-hidden="true"></i>@T["Register patient"]
                 </button>
                 @if (!isPopup)
                 {
-                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    <a asp-action="Index" class="btn btn-outline-secondary">@T["Cancel"]</a>
                 }
                 else
                 {
-                    <button type="button" class="btn btn-outline-secondary" onclick="window.close()">Cancel</button>
+                    <button type="button" class="btn btn-outline-secondary" onclick="window.close()">@T["Cancel"]</button>
                 }
             </div>
         </form>

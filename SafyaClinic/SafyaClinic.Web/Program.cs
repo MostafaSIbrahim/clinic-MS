@@ -45,6 +45,8 @@ builder.Services.AddControllersWithViews();
 // ── Language (F9): English by default, Arabic labels on request; Western digits always ──
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 builder.Services.Configure<RequestLocalizationOptions>(SafyaClinic.Web.Localization.AppCultures.Configure);
+// M7b: messages for values that can't be read (a word in a number field) follow the language too.
+builder.Services.AddSingleton<Microsoft.Extensions.Options.IConfigureOptions<Microsoft.AspNetCore.Mvc.MvcOptions>, SafyaClinic.Web.Localization.ValidationMessages>();
 
 // ── Infrastructure (DbContext + UnitOfWork) ──────────────────
 builder.Services.AddInfrastructure(builder.Configuration);

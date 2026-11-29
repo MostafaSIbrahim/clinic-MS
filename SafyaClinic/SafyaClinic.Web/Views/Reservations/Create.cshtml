@@ -26,7 +26,17 @@
                     <label for="patientSearchInput" class="form-label">@T["Patient (required)"]</label>
                     <input type="hidden" asp-for="PatientId" id="patientIdHidden" />
                     <div class="position-relative">
-                        <input type="text" id="patientSearchInput" class="form-control"
+                        <input type="text" id="patientSearchInput"
+                               data-text-matching="@T["Matching patients"]"
+                               data-text-select-from-results="@T["Select a patient from the search results."]"
+                               data-text-selected="@T["Selected patient #{0}: {1}"]"
+                               data-text-selected-id="@T["Selected patient #{0}"]"
+                               data-text-no-match="@T["No matching patients. Try another search or register a patient."]"
+                               data-text-too-short="@T["Type at least 2 characters."]"
+                               data-text-searching="@T["Searching…"]"
+                               data-text-unavailable="@T["Patient search is unavailable. Check your connection/sign-in, then try again."]"
+                               data-text-choose-result="@T["Choose a result with the arrow keys or click a patient."]"
+                               data-text-allow-popups="@T["Allow popups to register a patient, then try again."]" class="form-control"
                                placeholder="@T["Search by name or mobile number..."]"
                                value="@(ViewBag.SelectedPatientName ?? "")"
                                autocomplete="off" required 

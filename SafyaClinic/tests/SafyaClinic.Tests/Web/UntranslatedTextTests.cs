@@ -7,23 +7,30 @@ namespace SafyaClinic.Tests.Web;
 /// <summary>
 /// M7: screens show no English text that isn't translated. In the views listed below, every piece of visible text
 /// and every placeholder, title, aria-label, alt and confirmation text must come from the translations
-/// (<c>@T["..."]</c>), so it changes with the language. The list grows with each M7 slice until it covers every view.
+/// (<c>@T["..."]</c>), so it changes with the language. Since M7b this covers every view, apart from the few
+/// exceptions listed below.
 /// </summary>
 public class UntranslatedTextTests
 {
     private static string Views([CallerFilePath] string source = "") =>
         Path.GetFullPath(Path.Combine(Path.GetDirectoryName(source)!, "..", "..", "..", "SafyaClinic.Web", "Views"));
 
-    /// <summary>The views (folders or single files) checked so far.</summary>
-    public static readonly string[] Covered =
+    /// <summary>Views left out on purpose: the component samples page is a staff tool for checking components (M7 decision 2).</summary>
+    public static readonly string[] NotChecked = { "Components/Index.cshtml" };
+
+    /// <summary>Text that is the same in every language: names of other things, not app text.</summary>
+    public static readonly Dictionary<string, string[]> Allowed = new()
     {
-        "Reservations",                       // M7a
-        "FollowUps",                          // M7a
-        "Shared/_PaymentStatusToggle.cshtml", // M7a
+        ["Shared/_LanguageSwitch.cshtml"] = new[] { "English" },                // the language's own name
+        ["MedicalRecords/PrintPrescription.cshtml"] = new[] { "Letter" },       // a paper size, like A4 and A5
+        ["Home/Index.cshtml"] = new[] { "aria-label=\"Instagram\"", "aria-label=\"Facebook\"" },   // brand names
     };
 
     private static readonly string[] Attributes =
-        { "placeholder", "title", "aria-label", "alt", "data-confirm", "data-message", "data-on", "data-off" };
+    {
+        "placeholder", "title", "aria-label", "alt", "data-confirm", "data-message", "data-on", "data-off",
+        "label", "caption", "submit-text", "hint",   // the shared components' texts
+    };
 
     /// <summary>The untranslated texts in a view: literal text between tags, and literal text in the attributes above.</summary>
     public static IEnumerable<string> Untranslated(string view)
@@ -49,6 +56,7 @@ public class UntranslatedTextTests
         {
             var value = m.Groups[2].Value;
             if (value.Contains('@') || !Regex.IsMatch(value, "[A-Za-z]{2,}")) continue;
+            if (Regex.IsMatch(value, "^[0-9x]+$")) continue;   // a phone number pattern such as 01xxxxxxxxx
             yield return $"{m.Groups[1].Value}=\"{value}\"";
         }
     }
@@ -58,19 +66,19 @@ public class UntranslatedTextTests
         text.Contains(';') || text.Contains('=') || text.Contains("??") || text.Contains("&&")
         || Regex.IsMatch(text, @"[A-Za-z]\.[A-Z]");
 
-    public static IEnumerable<object[]> CoveredViews() =>
-        Covered.SelectMany(entry => entry.EndsWith(".cshtml")
-                ? new[] { entry }
-                : Directory.GetFiles(Path.Combine(Views(), entry), "*.cshtml")
-                    .Select(f => Path.GetRelativePath(Views(), f).Replace('\\', '/')))
+    public static IEnumerable<object[]> AllViews() =>
+        Directory.GetFiles(Views(), "*.cshtml", SearchOption.AllDirectories)
+            .Select(f => Path.GetRelativePath(Views(), f).Replace('\\', '/'))
+            .Where(v => !NotChecked.Contains(v))
             .OrderBy(v => v, StringComparer.Ordinal)
             .Select(v => new object[] { v });
 
     [Theory]
-    [MemberData(nameof(CoveredViews))]
-    public void Covered_views_have_no_untranslated_text(string view)
+    [MemberData(nameof(AllViews))]
+    public void Views_have_no_untranslated_text(string view)
     {
-        var found = Untranslated(File.ReadAllText(Path.Combine(Views(), view))).ToList();
+        var allowed = Allowed.TryGetValue(view, out var a) ? a : Array.Empty<string>();
+        var found = Untranslated(File.ReadAllText(Path.Combine(Views(), view))).Where(t => !allowed.Contains(t)).ToList();
         Assert.True(found.Count == 0, $"{view} has untranslated text: {string.Join(" | ", found)}");
     }
 
