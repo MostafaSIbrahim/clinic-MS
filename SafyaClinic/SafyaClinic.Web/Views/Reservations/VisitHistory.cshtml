@@ -1,0 +1,145 @@
+@model VisitHistoryDto
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
+@inject SafyaClinic.Application.Settings.IClinicProfileService ClinicProfile
+@using System.Globalization
+@using SafyaClinic.Application.Billing
+@using SafyaClinic.Application.Common
+@using SafyaClinic.Web.Components
+@{
+    // M6b: the patient's visit history on the shared print layout (M6a), bilingual whatever the language of the
+    // person printing. Dates are clinic dates; each visit's payment state follows the Payments tab and the payment
+    // dashboard (VisitPaymentState). Amounts are shown only to people who may see payments.
+    Layout = "_PrintLayout";
+    var bi = new Bilingual(T);
+    var inv = CultureInfo.InvariantCulture;
+    var patient = (PatientDto)ViewBag.Patient;
+    bool showAmounts = ViewBag.ShowAmounts is true;
+    ViewData["Title"] = $"Visit history — {patient.FullName}";
+    ViewData["PrintPaper"] = "A4";
+
+    var phone = patient.Phones.FirstOrDefault(p => p.IsPrimary)?.PhoneNumber ?? patient.Phones.FirstOrDefault()?.PhoneNumber;
+    var clinic = await ClinicProfile.GetAsync();
+    var printed = Clock.Now.ToString("dd MMM yyyy, HH:mm", inv);
+    string Day(DateTime? d) => d?.ToString("dd MMM yyyy", inv) ?? "";
+    var period = (Model.From, Model.To) switch
+    {
+        (null, null) => bi.Pair("All visits"),
+        ({ } f, null) => $"{bi.En("From {0}", Day(f))} / {bi.Ar("From {0}", Day(f))}",
+        (null, { } t) => $"{bi.En("Until {0}", Day(t))} / {bi.Ar("Until {0}", Day(t))}",
+        ({ } f, { } t) => $"{Day(f)} – {Day(t)}",
+    };
+
+    string PaymentLabel(VisitPayment p) => p switch
+    {
+        VisitPayment.Paid => "Paid",
+        VisitPayment.WrittenOff => "Written off",
+        VisitPayment.BalanceDue => "Balance due",
+        VisitPayment.NotDueYet => "Not due yet",
+        VisitPayment.Free => "Free",
+        _ => "Not charged",
+    };
+    decimal? PaymentAmount(VisitHistoryRowDto r) => r.Payment switch
+    {
+        VisitPayment.BalanceDue => r.Due,
+        VisitPayment.WrittenOff => r.WrittenOff,
+        VisitPayment.Paid => r.Collected,
+        VisitPayment.NotDueYet => r.Price,
+        _ => null,
+    };
+}
+
+@section Toolbar {
+    <form method="get" class="d-flex flex-wrap align-items-end gap-2">
+        <input type="hidden" name="patientId" value="@Model.PatientId" />
+        <div>
+            <label for="history-from" class="form-label">@T["From"]</label>
+            <input id="history-from" name="from" type="date" class="form-control form-control-sm" value="@Model.From?.ToString("yyyy-MM-dd", inv)" />
+        </div>
+        <div>
+            <label for="history-to" class="form-label">@T["To"]</label>
+            <input id="history-to" name="to" type="date" class="form-control form-control-sm" value="@Model.To?.ToString("yyyy-MM-dd", inv)" />
+        </div>
+        <button type="submit" class="btn btn-outline-primary btn-sm">@T["Apply"]</button>
+        @if (Model.From.HasValue || Model.To.HasValue)
+        {
+            <a asp-action="VisitHistory" asp-route-patientId="@Model.PatientId" class="btn btn-link btn-sm">@T["All visits"]</a>
+        }
+    </form>
+}
+
+@section Back {
+    <a asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId" asp-route-tab="visits" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-return-left" aria-hidden="true"></i> @T["Back to the patient"]
+    </a>
+}
+
+<header class="print-header">
+    @await Html.PartialAsync("_ClinicLogo", "clinic-logo--print")
+    <partial name="_PrintClinicDetails" model="clinic" />
+</header>
+
+<h1 class="print-title">@bi.Html("Visit history")</h1>
+
+<div class="print-rows">
+    @bi.Row("Patient", $"{patient.FullName} (#{patient.Id})")
+    @bi.Row("Phone", phone)
+    @bi.Row("Age", patient.Age?.ToString())
+    @bi.Row("Period", period)
+    @bi.Row("Printed", printed)
+</div>
+
+@if (Model.Rows.Count == 0)
+{
+    <p class="text-center print-muted">@bi.Html("No visits in this period.")</p>
+}
+else
+{
+    <table class="print-table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">@bi.Html("Date")</th>
+                <th scope="col">@bi.Html("Time")</th>
+                <th scope="col">@bi.Html("Visit type")</th>
+                <th scope="col">@bi.Html("Clinic")</th>
+                <th scope="col">@bi.Html("Doctor")</th>
+                <th scope="col">@bi.Html("Status")</th>
+                <th scope="col">@bi.Html("Payment")</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{ var n = Model.Rows.Count; }
+            @foreach (var r in Model.Rows)
+            {
+                var amount = showAmounts ? PaymentAmount(r) : null;
+                <tr>
+                    <td class="print-table__num">@(n--)</td>
+                    <td class="print-table__num">@r.ReservationDate.ToString("dd MMM yyyy", inv)</td>
+                    <td class="print-table__num">@DateTime.Today.Add(r.ReservationTime).ToString("HH:mm", inv)</td>
+                    <td dir="auto">@r.TreatmentTypeName</td>
+                    <td dir="auto">@r.ClinicName</td>
+                    <td dir="auto">@r.DoctorName</td>
+                    <td>@bi.Pair(Labels.Humanize(r.StatusName))</td>
+                    <td>
+                        @bi.Pair(PaymentLabel(r.Payment))
+                        @if (amount is { } a)
+                        {
+                            <div class="print-table__amount">@a.ToMoney()</div>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="print-rows">
+        @bi.Row("Visits", Model.Rows.Count)
+        @if (showAmounts)
+        {
+            @bi.Row("Charged", Model.TotalCharged.ToMoney())
+            @bi.Row("Collected", Model.TotalCollected.ToMoney())
+            @bi.Row("Written off", Model.TotalWrittenOff.ToMoney())
+            @bi.Row("Balance due", Model.TotalDue.ToMoney())
+        }
+    </div>
+}

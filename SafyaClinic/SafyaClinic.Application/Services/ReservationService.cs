@@ -1447,65 +1447,68 @@ public class ReservationService : IReservationService
             })
             .FirstOrDefaultAsync();
     }
-      //--------------------------------------//
-    public async Task<ServiceResult<List<ReservationDto>>> GetPatientReservationHistoryAsync(int patientId)
+    // M6b: the visit history printout. Each visit with its collected and written-off amounts, classified by the
+    // same rules as the Payments tab and the payment dashboard (VisitPaymentState). Dates are clinic dates.
+    public async Task<ServiceResult<VisitHistoryDto>> GetVisitHistoryAsync(int patientId, DateTime? from = null, DateTime? to = null)
     {
-        try
+        if (from.HasValue && to.HasValue && from.Value.Date > to.Value.Date)
+            return ServiceResult<VisitHistoryDto>.Failure("The start date must be on or before the end date.");
+
+        var query = _uow.Reservations.Query().Where(r => r.PatientId == patientId);
+        if (from.HasValue) query = query.Where(r => r.ReservationDate >= from.Value.Date);
+        if (to.HasValue) query = query.Where(r => r.ReservationDate < to.Value.Date.AddDays(1));
+
+        var visits = await query
+            .OrderByDescending(r => r.ReservationDate)
+            .ThenByDescending(r => r.ReservationTime)
+            .ThenByDescending(r => r.Id)
+            .Select(r => new
+            {
+                r.Id,
+                r.ReservationDate,
+                r.ReservationTime,
+                TreatmentTypeName = r.TreatmentType != null ? r.TreatmentType.TypeName : "",
+                ClinicName = r.Clinic != null ? r.Clinic.Name : "",
+                DoctorName = r.Doctor != null ? r.Doctor.FullName : "",
+                StatusName = r.Status != null ? r.Status.StatusName : "",
+                r.QueueStatus,
+                r.TotalAmount,
+                Collected = r.Payments.Where(p => p.Status == PaymentStatusEnum.Active).Sum(p => (decimal?)p.Amount) ?? 0m,
+                WrittenOff = r.Payments.Where(p => p.Status == PaymentStatusEnum.WrittenOff).Sum(p => (decimal?)p.Amount) ?? 0m,
+            })
+            .ToListAsync();
+
+        var rows = visits.Select(v =>
         {
-            var reservations = await _uow.Reservations.Query()
-                .Where(r => r.PatientId == patientId)
-                .OrderByDescending(r => r.ReservationDate)
-                .ThenByDescending(r => r.ReservationTime)
-                .ThenByDescending(r => r.Id)
-                .Select(r => new ReservationDto
-                {
-                    Id = r.Id,
-                    PatientId = r.PatientId,
-                    DoctorId = r.DoctorId,
-                    ClinicId = r.ClinicId,
-                    StatusId = r.StatusId,
-                    TreatmentTypeId = r.TreatmentTypeId,
+            var state = VisitPaymentState.Classify(v.StatusName, v.QueueStatus, v.TotalAmount, v.Collected, v.WrittenOff);
+            return new VisitHistoryRowDto
+            {
+                ReservationId = v.Id,
+                ReservationDate = v.ReservationDate,
+                ReservationTime = v.ReservationTime,
+                TreatmentTypeName = v.TreatmentTypeName,
+                ClinicName = v.ClinicName,
+                DoctorName = v.DoctorName,
+                StatusName = v.StatusName,
+                QueueStatus = v.QueueStatus,
+                Price = v.TotalAmount,
+                Collected = v.Collected,
+                WrittenOff = v.WrittenOff,
+                Payment = state,
+                Due = state == VisitPayment.BalanceDue ? Coverage.Due(v.TotalAmount, v.Collected + v.WrittenOff) : 0m,
+            };
+        }).ToList();
 
-                    ReservationDate = r.ReservationDate,
-                    ReservationTime = r.ReservationTime,
-                    Category = r.Category.ToString(),
-                    IsPaid = r.IsPaid,
-
-                    PatientName = r.Patient != null
-                        ? $"{r.Patient.FirstName} {r.Patient.LastName}"
-                        : "",
-
-                    DoctorName = r.Doctor != null
-                        ? r.Doctor.FullName
-                        : "",
-
-                    ClinicName = r.Clinic != null
-                        ? r.Clinic.Name
-                        : "",
-
-                    StatusName = r.Status != null
-                        ? r.Status.StatusName
-                        : "Unknown",
-
-                    StatusColor = r.Status != null
-                        ? r.Status.ColorCode
-                        : "#6c757d",
-
-                    TreatmentTypeName = r.TreatmentType != null
-                        ? r.TreatmentType.TypeName
-                        : "",
-                    QueueStatus = r.QueueStatus,
-                    CheckedInAtUtc = r.CheckedInAtUtc,
-                    ConsultationStartedAtUtc = r.ConsultationStartedAtUtc
-                })
-                .ToListAsync();
-
-            return ServiceResult<List<ReservationDto>>.Success(reservations);
-        }
-        catch (Exception ex)
+        return ServiceResult<VisitHistoryDto>.Success(new VisitHistoryDto
         {
-            return ServiceResult<List<ReservationDto>>.Failure(
-                $"حدث خطأ أثناء جلب سجل الحجوزات: {ex.Message}");
-        }
+            PatientId = patientId,
+            From = from?.Date,
+            To = to?.Date,
+            Rows = rows,
+            TotalCharged = rows.Where(r => r.StatusName is not ("Cancelled" or "NoShow")).Sum(r => r.Price ?? 0m),
+            TotalCollected = rows.Sum(r => r.Collected),
+            TotalWrittenOff = rows.Sum(r => r.WrittenOff),
+            TotalDue = rows.Sum(r => r.Due),
+        });
     }
 }

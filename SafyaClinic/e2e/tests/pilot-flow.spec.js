@@ -257,6 +257,17 @@ test('pilot visit: book, check in, consult, prescribe, complete, collect, write 
         await expect(spage.locator('main').getByRole('link', { name: /Write off$/ })).toHaveCount(0);   // nothing left to write off
     });
 
+    await test.step('Supervisor prints the visit history: the visit shows as written off', async () => {
+        // M6b: the bilingual visit history printout; its payment state follows the Payments tab.
+        await spage.goto(`/Reservations/VisitHistory?patientId=${patientId}`);
+        await expect(spage.locator('h1')).toContainText('Visit history');
+        await expect(spage.locator('.print-table')).toContainText('Written off');
+        await checkA11y(spage, 'Visit history');
+        // The old address lands on it.
+        await spage.goto(`/Reservations/PatientReservationHistoryReport?patientId=${patientId}`);
+        await expect(spage).toHaveURL(/\/Reservations\/VisitHistory/);
+    });
+
     for (const s of [reception, doctor, supervisor]) await s.context.close();
 });
 

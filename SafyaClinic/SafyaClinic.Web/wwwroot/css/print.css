@@ -171,6 +171,7 @@ body.print-page:lang(ar),
 /* Cells: text at the left of the cell, numbers centred. */
 .print-table td { text-align: left; }
 .print-table td.print-table__num { text-align: center; white-space: nowrap; }
+.print-table__amount { font-weight: 700; white-space: nowrap; }
 .print-table__note td { border-bottom-style: dashed; color: var(--print-muted); font-style: italic; }
 
 /* Prescription parts. */

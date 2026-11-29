@@ -87,3 +87,35 @@ public class ReservationFilterRequest
     public DateTime? DateTo { get; init; }
     public bool? IsPaid { get; init; }
 }
+/// <summary>M6b: one visit on the visit history printout.</summary>
+public class VisitHistoryRowDto
+{
+    public int ReservationId { get; init; }
+    public DateTime ReservationDate { get; init; }
+    public TimeSpan ReservationTime { get; init; }
+    public string TreatmentTypeName { get; init; } = string.Empty;
+    public string ClinicName { get; init; } = string.Empty;
+    public string DoctorName { get; init; } = string.Empty;
+    public string StatusName { get; init; } = string.Empty;
+    public PatientQueueStatus QueueStatus { get; init; }
+    public decimal? Price { get; init; }
+    public decimal Collected { get; init; }
+    public decimal WrittenOff { get; init; }
+    public SafyaClinic.Application.Billing.VisitPayment Payment { get; init; }
+    /// <summary>What's still owed: shown only when the payment state is BalanceDue.</summary>
+    public decimal Due { get; init; }
+}
+
+/// <summary>M6b: a patient's visits in a period, newest first, with totals.</summary>
+public class VisitHistoryDto
+{
+    public int PatientId { get; init; }
+    public DateTime? From { get; init; }
+    public DateTime? To { get; init; }
+    public List<VisitHistoryRowDto> Rows { get; init; } = new();
+    /// <summary>The prices of visits that weren't cancelled or no-shows.</summary>
+    public decimal TotalCharged { get; init; }
+    public decimal TotalCollected { get; init; }
+    public decimal TotalWrittenOff { get; init; }
+    public decimal TotalDue { get; init; }
+}
