@@ -170,7 +170,7 @@ public class AppointmentsController : BaseController
             Success(result.Message);
             return RedirectToAction(nameof(Index), new { date = date.ToString("yyyy-MM-dd"), clinicId });
         }
-        Error(string.Join(" ", result.Errors));
+        Error(string.Join(" ", result.Errors.Select(Translate)));
         return RedirectToAction(nameof(Move), new { id, date = date.ToString("yyyy-MM-dd"), clinicId });
     }
 

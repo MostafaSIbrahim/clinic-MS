@@ -1,5 +1,5 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
-@* F7c: messages from the last action, shown as toasts in a live region.
+@* F7c: messages from the last action, shown as toasts in a live region. M7c: in the person's language.
    Success and info close by themselves; errors and warnings stay until closed. *@
 @{
     var messages = new List<(string Text, string Kind, string Icon, bool Urgent)>();
@@ -16,7 +16,7 @@
              data-bs-delay="6000">
             <div class="d-flex align-items-start gap-2 p-3">
                 <i class="bi @m.Icon app-toast-icon" aria-hidden="true"></i>
-                <div class="flex-grow-1">@m.Text</div>
+                <div class="flex-grow-1">@SafyaClinic.Web.Localization.MessageTranslator.Translate(T, m.Text)</div>
                 <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="@T["Close message"]"></button>
             </div>
         </div>

@@ -70,7 +70,7 @@ public class UsersController : BaseController
 
         if (problems.Count > 0)
         {
-            Warning("User created, but some groups were not added: " + string.Join(" ", problems));
+            Warning(Translate("User created, but some groups were not added:") + " " + string.Join(" ", problems.Select(Translate)));   // M7c
             return RedirectToAction(nameof(Index));
         }
         return RedirectWithSuccess("User created successfully.", nameof(Index));

@@ -4,6 +4,9 @@ using System.Security.Claims;
 using SafyaClinic.Web.Services.Files;
 using SafyaClinic.Web.Security;
 using SafyaClinic.Domain.Enums;
+using Microsoft.AspNetCore.Mvc.Filters;
+using Microsoft.Extensions.Localization;
+using SafyaClinic.Web.Localization;
 
 namespace SafyaClinic.Web.Controllers
 {
@@ -21,6 +24,33 @@ namespace SafyaClinic.Web.Controllers
         // F4c: clinicians see their own day on the dashboard (clinician type, not roles).
         protected bool IsClinician =>
             User.FindFirstValue(AuthClaims.ClinicianType) is { } type && type != nameof(ClinicianType.None);
+        // ── Messages in the person's language (M7c) ─────────────
+
+        /// <summary>The shared English/Arabic texts.</summary>
+        protected IStringLocalizer<SharedResource> Texts =>
+            HttpContext.RequestServices.GetRequiredService<IStringLocalizer<SharedResource>>();
+
+        /// <summary>A message from a service, in the person's language (see <see cref="MessageTranslator"/>).</summary>
+        protected string Translate(string message) => Texts.Translate(message);
+
+        /// <summary>
+        /// M7c: every form error (from a service, a check or a value that couldn't be read) is shown in the person's
+        /// language. Toasts are translated where they're shown (_Toasts).
+        /// </summary>
+        public override void OnActionExecuted(ActionExecutedContext context)
+        {
+            base.OnActionExecuted(context);
+            foreach (var entry in ModelState.Values)
+            {
+                if (entry.Errors.Count == 0) continue;
+                var translated = entry.Errors
+                    .Select(e => string.IsNullOrEmpty(e.ErrorMessage) ? e : new Microsoft.AspNetCore.Mvc.ModelBinding.ModelError(Translate(e.ErrorMessage)))
+                    .ToList();
+                entry.Errors.Clear();
+                foreach (var e in translated) entry.Errors.Add(e);
+            }
+        }
+
         // ── TempData alerts (rendered in _Layout) ────────────────
 
         protected void Success(string message) =>

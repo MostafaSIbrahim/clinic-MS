@@ -2,7 +2,7 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
 @using SafyaClinic.Web.Startup
 @{
-    // M7b: in English and Arabic. The check names are translated; their details follow in M7c with the other messages.
+    // M7b: in English and Arabic. The check names are translated, and (M7c) their details too.
     ViewData["Title"] = T["Site readiness"].Value;
     var problems = Model.Count(i => i.Level == ReadinessLevel.Problem);
     var warnings = Model.Count(i => i.Level == ReadinessLevel.Warning);
@@ -45,7 +45,7 @@
                                 break;
                         }
                     </td>
-                    <td>@item.Detail</td>
+                    <td>@SafyaClinic.Web.Localization.MessageTranslator.Translate(T, item.Detail)</td>
                 </tr>
             }
         </tbody>

@@ -3357,4 +3357,1300 @@
   <data name="{0} — home page" xml:space="preserve">
     <value>{0} — الصفحة الرئيسية</value>
   </data>
+  <data name="Enter the clinic's name in English." xml:space="preserve">
+    <value>أدخل اسم العيادة بالإنجليزية.</value>
+  </data>
+  <data name="Enter the address in English." xml:space="preserve">
+    <value>أدخل العنوان بالإنجليزية.</value>
+  </data>
+  <data name="Enter a phone number." xml:space="preserve">
+    <value>أدخل رقم هاتف.</value>
+  </data>
+  <data name="Enter a phone number using digits, spaces, dashes and an optional +." xml:space="preserve">
+    <value>أدخل رقم هاتف بالأرقام والمسافات والشرطات مع علامة + اختيارية.</value>
+  </data>
+  <data name="Enter a valid email address, or leave it empty." xml:space="preserve">
+    <value>أدخل بريدًا إلكترونيًا صحيحًا، أو اتركه فارغًا.</value>
+  </data>
+  <data name="Clinic profile saved. Prescriptions and lab slips now print these details." xml:space="preserve">
+    <value>تم حفظ بيانات العيادة. الروشتات وطلبات التحاليل تُطبع الآن بهذه البيانات.</value>
+  </data>
+  <data name="Invalid reservation." xml:space="preserve">
+    <value>حجز غير صالح.</value>
+  </data>
+  <data name="Another request is creating this reservation's medical record. Your submission was not saved. Return to the queue and select Open Consultation before trying again." xml:space="preserve">
+    <value>هناك طلب آخر ينشئ السجل الطبي لهذا الحجز. لم يُحفظ ما أرسلته. عُد إلى قائمة الانتظار واختر «فتح الكشف» قبل المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Invalid user." xml:space="preserve">
+    <value>مستخدم غير صالح.</value>
+  </data>
+  <data name="You can only create records under your own doctor account." xml:space="preserve">
+    <value>يمكنك إنشاء السجلات بحسابك كطبيب فقط.</value>
+  </data>
+  <data name="Reservation not found." xml:space="preserve">
+    <value>الحجز غير موجود.</value>
+  </data>
+  <data name="The patient and doctor must match the reservation." xml:space="preserve">
+    <value>يجب أن يطابق المريض والطبيب الحجز.</value>
+  </data>
+  <data name="You are not the assigned doctor." xml:space="preserve">
+    <value>لست الطبيب المختص.</value>
+  </data>
+  <data name="The reservation must be in consultation before creating its record." xml:space="preserve">
+    <value>يجب أن يكون الحجز في الكشف قبل إنشاء سجله.</value>
+  </data>
+  <data name="This reservation already has a medical record. Return to the queue and select Open Consultation." xml:space="preserve">
+    <value>لهذا الحجز سجل طبي بالفعل. عُد إلى قائمة الانتظار واختر «فتح الكشف».</value>
+  </data>
+  <data name="Patient not found." xml:space="preserve">
+    <value>المريض غير موجود.</value>
+  </data>
+  <data name="Doctor not found." xml:space="preserve">
+    <value>الطبيب غير موجود.</value>
+  </data>
+  <data name="Invalid category." xml:space="preserve">
+    <value>فئة غير صالحة.</value>
+  </data>
+  <data name="Medical record could not be loaded after creation." xml:space="preserve">
+    <value>تعذّر تحميل السجل الطبي بعد إنشائه.</value>
+  </data>
+  <data name="Invalid visit or record." xml:space="preserve">
+    <value>زيارة أو سجل غير صالح.</value>
+  </data>
+  <data name="Another request is saving this visit's record. Refresh the page and try again." xml:space="preserve">
+    <value>هناك طلب آخر يحفظ سجل هذه الزيارة. حدّث الصفحة وحاول مرة أخرى.</value>
+  </data>
+  <data name="Visit not found." xml:space="preserve">
+    <value>الزيارة غير موجودة.</value>
+  </data>
+  <data name="The visit must be in consultation." xml:space="preserve">
+    <value>يجب أن تكون الزيارة في الكشف.</value>
+  </data>
+  <data name="This visit already has a medical record. Refresh the page." xml:space="preserve">
+    <value>لهذه الزيارة سجل طبي بالفعل. حدّث الصفحة.</value>
+  </data>
+  <data name="Medical record not found." xml:space="preserve">
+    <value>السجل الطبي غير موجود.</value>
+  </data>
+  <data name="The record belongs to another patient." xml:space="preserve">
+    <value>السجل يخص مريضًا آخر.</value>
+  </data>
+  <data name="This record is locked. Create a new record for this visit." xml:space="preserve">
+    <value>هذا السجل مقفل. أنشئ سجلًا جديدًا لهذه الزيارة.</value>
+  </data>
+  <data name="The record is for a different kind of visit. Create a new record for this visit." xml:space="preserve">
+    <value>السجل لنوع زيارة مختلف. أنشئ سجلًا جديدًا لهذه الزيارة.</value>
+  </data>
+  <data name="This visit continues the record." xml:space="preserve">
+    <value>هذه الزيارة تكمل السجل.</value>
+  </data>
+  <data name="Record not found." xml:space="preserve">
+    <value>السجل غير موجود.</value>
+  </data>
+  <data name="Record is locked and cannot be edited." xml:space="preserve">
+    <value>السجل مقفل ولا يمكن تعديله.</value>
+  </data>
+  <data name="Record not found or locked." xml:space="preserve">
+    <value>السجل غير موجود أو مقفل.</value>
+  </data>
+  <data name="Record updated." xml:space="preserve">
+    <value>تم تحديث السجل.</value>
+  </data>
+  <data name="Record locked." xml:space="preserve">
+    <value>تم قفل السجل.</value>
+  </data>
+  <data name="Invalid record or user." xml:space="preserve">
+    <value>سجل أو مستخدم غير صالح.</value>
+  </data>
+  <data name="This follow-up is unavailable, already handled, or belongs to another doctor." xml:space="preserve">
+    <value>هذه المتابعة غير متاحة أو تمت معالجتها أو تخص طبيبًا آخر.</value>
+  </data>
+  <data name="Enter a dismissal reason." xml:space="preserve">
+    <value>أدخل سبب الاستبعاد.</value>
+  </data>
+  <data name="The dismissal reason must not exceed 500 characters." xml:space="preserve">
+    <value>يجب ألا يزيد سبب الاستبعاد عن 500 حرف.</value>
+  </data>
+  <data name="Dismissal was not applied. The follow-up may already be booked or dismissed, or you do not have access." xml:space="preserve">
+    <value>لم يُطبَّق الاستبعاد. ربما حُجزت المتابعة أو استُبعدت بالفعل، أو ليست لديك صلاحية.</value>
+  </data>
+  <data name="Follow-up dismissed." xml:space="preserve">
+    <value>تم استبعاد المتابعة.</value>
+  </data>
+  <data name="Another request is updating this follow-up. Refresh the list before trying again." xml:space="preserve">
+    <value>هناك طلب آخر يحدّث هذه المتابعة. حدّث القائمة قبل المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Record is locked." xml:space="preserve">
+    <value>السجل مقفل.</value>
+  </data>
+  <data name="Treatment not found." xml:space="preserve">
+    <value>العلاج غير موجود.</value>
+  </data>
+  <data name="Treatment not found or record is locked." xml:space="preserve">
+    <value>العلاج غير موجود أو السجل مقفل.</value>
+  </data>
+  <data name="Treatment removed." xml:space="preserve">
+    <value>تمت إزالة العلاج.</value>
+  </data>
+  <data name="Prescription could not be loaded after creation." xml:space="preserve">
+    <value>تعذّر تحميل الروشتة بعد إنشائها.</value>
+  </data>
+  <data name="Prescription not found." xml:space="preserve">
+    <value>الروشتة غير موجودة.</value>
+  </data>
+  <data name="Item not found." xml:space="preserve">
+    <value>العنصر غير موجود.</value>
+  </data>
+  <data name="Item not found or record is locked." xml:space="preserve">
+    <value>العنصر غير موجود أو السجل مقفل.</value>
+  </data>
+  <data name="Item removed." xml:space="preserve">
+    <value>تمت إزالة العنصر.</value>
+  </data>
+  <data name="Attachment added." xml:space="preserve">
+    <value>تمت إضافة المرفق.</value>
+  </data>
+  <data name="Attachment not found." xml:space="preserve">
+    <value>المرفق غير موجود.</value>
+  </data>
+  <data name="Attachment deleted." xml:space="preserve">
+    <value>تم حذف المرفق.</value>
+  </data>
+  <data name="Invalid doctor." xml:space="preserve">
+    <value>طبيب غير صالح.</value>
+  </data>
+  <data name="Invalid due-date filter." xml:space="preserve">
+    <value>فلتر تاريخ الاستحقاق غير صالح.</value>
+  </data>
+  <data name="The start date must not be after the end date." xml:space="preserve">
+    <value>يجب ألا يكون تاريخ البداية بعد تاريخ النهاية.</value>
+  </data>
+  <data name="The end date is outside the supported range." xml:space="preserve">
+    <value>تاريخ النهاية خارج النطاق المسموح.</value>
+  </data>
+  <data name="Another booking for this doctor is being saved. Try again in a moment." xml:space="preserve">
+    <value>يتم حفظ حجز آخر لهذا الطبيب. حاول مرة أخرى بعد لحظة.</value>
+  </data>
+  <data name="The booking is already at that time." xml:space="preserve">
+    <value>الحجز في هذا الوقت بالفعل.</value>
+  </data>
+  <data name="Clinic not found." xml:space="preserve">
+    <value>العيادة غير موجودة.</value>
+  </data>
+  <data name="Invalid category. Use 'InternalMedicine' or 'Nutritional'." xml:space="preserve">
+    <value>فئة غير صالحة. استخدم «باطنة» أو «تغذية».</value>
+  </data>
+  <data name="Treatment type not found." xml:space="preserve">
+    <value>نوع العلاج غير موجود.</value>
+  </data>
+  <data name="Reservation created but could not be loaded." xml:space="preserve">
+    <value>تم إنشاء الحجز لكن تعذّر تحميله.</value>
+  </data>
+  <data name="Invalid medical record or user." xml:space="preserve">
+    <value>سجل طبي أو مستخدم غير صالح.</value>
+  </data>
+  <data name="Another request is booking this follow-up. Refresh the follow-up list before trying again." xml:space="preserve">
+    <value>هناك طلب آخر يحجز هذه المتابعة. حدّث قائمة المتابعات قبل المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Follow-up not found or you do not have access." xml:space="preserve">
+    <value>المتابعة غير موجودة أو ليست لديك صلاحية.</value>
+  </data>
+  <data name="This follow-up is no longer pending. Refresh the follow-up list." xml:space="preserve">
+    <value>هذه المتابعة لم تعد معلقة. حدّث قائمة المتابعات.</value>
+  </data>
+  <data name="The patient and doctor must match the follow-up record." xml:space="preserve">
+    <value>يجب أن يطابق المريض والطبيب سجل المتابعة.</value>
+  </data>
+  <data name="A follow-up reservation cannot be booked for a past date." xml:space="preserve">
+    <value>لا يمكن حجز متابعة في تاريخ مضى.</value>
+  </data>
+  <data name="The follow-up reservation could not be loaded." xml:space="preserve">
+    <value>تعذّر تحميل حجز المتابعة.</value>
+  </data>
+  <data name="The follow-up changed while booking. No reservation was saved. Refresh the follow-up list." xml:space="preserve">
+    <value>تغيّرت المتابعة أثناء الحجز. لم يُحفظ أي حجز. حدّث قائمة المتابعات.</value>
+  </data>
+  <data name="Invalid appointment date." xml:space="preserve">
+    <value>تاريخ موعد غير صالح.</value>
+  </data>
+  <data name="Invalid clinic." xml:space="preserve">
+    <value>عيادة غير صالحة.</value>
+  </data>
+  <data name="Confirmed reservation status is not configured." xml:space="preserve">
+    <value>حالة الحجز «مؤكد» غير مُعدّة.</value>
+  </data>
+  <data name="Check-in was not applied. The reservation must be for today, Pending or Confirmed, and not already checked in. Refresh the page to see its current state." xml:space="preserve">
+    <value>لم يُسجَّل الحضور. يجب أن يكون الحجز لليوم، معلقًا أو مؤكدًا، ولم يُسجَّل حضوره بعد. حدّث الصفحة لترى حالته الحالية.</value>
+  </data>
+  <data name="Patient checked in successfully." xml:space="preserve">
+    <value>تم تسجيل حضور المريض.</value>
+  </data>
+  <data name="Invalid reservation or user." xml:space="preserve">
+    <value>حجز أو مستخدم غير صالح.</value>
+  </data>
+  <data name="Consultation could not be started. The patient must be waiting with an active reservation, and you must be the assigned doctor or an administrator. Refresh the page." xml:space="preserve">
+    <value>تعذّر بدء الكشف. يجب أن يكون المريض في الانتظار بحجز نشط، وأن تكون الطبيب المختص أو مسؤولًا. حدّث الصفحة.</value>
+  </data>
+  <data name="Consultation started." xml:space="preserve">
+    <value>بدأ الكشف.</value>
+  </data>
+  <data name="The reservation changed while saving or has been completed. Reload the reservation before editing again." xml:space="preserve">
+    <value>تغيّر الحجز أثناء الحفظ أو اكتمل. أعد تحميل الحجز قبل تعديله مرة أخرى.</value>
+  </data>
+  <data name="Reservation updated." xml:space="preserve">
+    <value>تم تحديث الحجز.</value>
+  </data>
+  <data name="Invalid status." xml:space="preserve">
+    <value>حالة غير صالحة.</value>
+  </data>
+  <data name="Another request is updating this reservation. Refresh and try again." xml:space="preserve">
+    <value>هناك طلب آخر يحدّث هذا الحجز. حدّث الصفحة وحاول مرة أخرى.</value>
+  </data>
+  <data name="Status changed, but the reservation could not be reloaded." xml:space="preserve">
+    <value>تغيّرت الحالة، لكن تعذّر إعادة تحميل الحجز.</value>
+  </data>
+  <data name="The Cancelled reservation status is not configured." xml:space="preserve">
+    <value>حالة الحجز «ملغى» غير مُعدّة.</value>
+  </data>
+  <data name="Cancellation was not applied. The reservation may be missing, already cancelled, completed, or its queue may be finished. Refresh the page." xml:space="preserve">
+    <value>لم يُطبَّق الإلغاء. ربما الحجز غير موجود أو ملغى بالفعل أو مكتمل، أو انتهى دوره. حدّث الصفحة.</value>
+  </data>
+  <data name="Reservation cancelled." xml:space="preserve">
+    <value>تم إلغاء الحجز.</value>
+  </data>
+  <data name="Reservation not found or you are not its assigned doctor." xml:space="preserve">
+    <value>الحجز غير موجود أو لست الطبيب المختص به.</value>
+  </data>
+  <data name="The reservation must be in consultation before opening this workspace." xml:space="preserve">
+    <value>يجب أن يكون الحجز في الكشف قبل فتح مساحة العمل هذه.</value>
+  </data>
+  <data name="No visit in consultation is documented in this record." xml:space="preserve">
+    <value>لا توجد زيارة في الكشف موثقة في هذا السجل.</value>
+  </data>
+  <data name="The Completed reservation status is not configured." xml:space="preserve">
+    <value>حالة الحجز «مكتمل» غير مُعدّة.</value>
+  </data>
+  <data name="Consultation was not completed. You must be the assigned doctor or an administrator, and the reservation must still be in consultation with its matching medical record. Refresh the page." xml:space="preserve">
+    <value>لم يكتمل الكشف. يجب أن تكون الطبيب المختص أو مسؤولًا، وأن يظل الحجز في الكشف مع سجله الطبي المطابق. حدّث الصفحة.</value>
+  </data>
+  <data name="Consultation was completed, but the reservation could not be reloaded." xml:space="preserve">
+    <value>اكتمل الكشف، لكن تعذّر إعادة تحميل الحجز.</value>
+  </data>
+  <data name="Enter the package name." xml:space="preserve">
+    <value>أدخل اسم الباقة.</value>
+  </data>
+  <data name="Base price must be greater than zero." xml:space="preserve">
+    <value>يجب أن يكون السعر الأساسي أكبر من صفر.</value>
+  </data>
+  <data name="Max discount must be between 0 and 100." xml:space="preserve">
+    <value>يجب أن يكون الخصم الأقصى بين 0 و100.</value>
+  </data>
+  <data name="Each package item must have either an injection or a vitamin." xml:space="preserve">
+    <value>يجب أن يكون لكل عنصر في الباقة حقنة أو فيتامين.</value>
+  </data>
+  <data name="Each package item must have either an injection or a vitamin, not both." xml:space="preserve">
+    <value>يجب أن يكون لكل عنصر في الباقة حقنة أو فيتامين، وليس الاثنين.</value>
+  </data>
+  <data name="Week number must be between 1 and 4." xml:space="preserve">
+    <value>يجب أن يكون رقم الأسبوع بين 1 و4.</value>
+  </data>
+  <data name="Each item needs a quantity above zero." xml:space="preserve">
+    <value>يحتاج كل عنصر إلى كمية أكبر من صفر.</value>
+  </data>
+  <data name="Package not found." xml:space="preserve">
+    <value>الباقة غير موجودة.</value>
+  </data>
+  <data name="Package deactivated." xml:space="preserve">
+    <value>تم إيقاف الباقة.</value>
+  </data>
+  <data name="Package not found or inactive." xml:space="preserve">
+    <value>الباقة غير موجودة أو غير نشطة.</value>
+  </data>
+  <data name="Patient already has an active nutrition enrollment." xml:space="preserve">
+    <value>للمريض اشتراك تغذية نشط بالفعل.</value>
+  </data>
+  <data name="Enrollment not found." xml:space="preserve">
+    <value>الاشتراك غير موجود.</value>
+  </data>
+  <data name="Choose a valid enrollment status." xml:space="preserve">
+    <value>اختر حالة اشتراك صالحة.</value>
+  </data>
+  <data name="No change." xml:space="preserve">
+    <value>لا يوجد تغيير.</value>
+  </data>
+  <data name="Enrollment is not active." xml:space="preserve">
+    <value>الاشتراك غير نشط.</value>
+  </data>
+  <data name="All 4 weekly follow-ups are already recorded for this enrollment." xml:space="preserve">
+    <value>المتابعات الأسبوعية الأربع مسجلة بالفعل لهذا الاشتراك.</value>
+  </data>
+  <data name="Follow-up not found." xml:space="preserve">
+    <value>المتابعة غير موجودة.</value>
+  </data>
+  <data name="Follow-up marked as completed." xml:space="preserve">
+    <value>تم تسجيل المتابعة كمكتملة.</value>
+  </data>
+  <data name="The patient has another active enrollment, so this completed one can't be reopened by deleting its last week." xml:space="preserve">
+    <value>للمريض اشتراك نشط آخر، لذا لا يمكن إعادة فتح هذا الاشتراك المكتمل بحذف أسبوعه الأخير.</value>
+  </data>
+  <data name="Injection type not found." xml:space="preserve">
+    <value>نوع الحقنة غير موجود.</value>
+  </data>
+  <data name="Injection name is required." xml:space="preserve">
+    <value>اسم الحقنة مطلوب.</value>
+  </data>
+  <data name="Unit is required." xml:space="preserve">
+    <value>الوحدة مطلوبة.</value>
+  </data>
+  <data name="An injection type with this name already exists." xml:space="preserve">
+    <value>يوجد نوع حقنة بهذا الاسم بالفعل.</value>
+  </data>
+  <data name="This injection type is used by existing nutrition packages, so it was deactivated instead of deleted." xml:space="preserve">
+    <value>نوع الحقنة مستخدم في باقات تغذية، لذا تم إيقافه بدلًا من حذفه.</value>
+  </data>
+  <data name="Injection type deleted." xml:space="preserve">
+    <value>تم حذف نوع الحقنة.</value>
+  </data>
+  <data name="Vitamin type not found." xml:space="preserve">
+    <value>نوع الفيتامين غير موجود.</value>
+  </data>
+  <data name="Vitamin name is required." xml:space="preserve">
+    <value>اسم الفيتامين مطلوب.</value>
+  </data>
+  <data name="A vitamin type with this name already exists." xml:space="preserve">
+    <value>يوجد نوع فيتامين بهذا الاسم بالفعل.</value>
+  </data>
+  <data name="This vitamin type is used by existing nutrition packages, so it was deactivated instead of deleted." xml:space="preserve">
+    <value>نوع الفيتامين مستخدم في باقات تغذية، لذا تم إيقافه بدلًا من حذفه.</value>
+  </data>
+  <data name="Vitamin type deleted." xml:space="preserve">
+    <value>تم حذف نوع الفيتامين.</value>
+  </data>
+  <data name="Choose English or Arabic." xml:space="preserve">
+    <value>اختر الإنجليزية أو العربية.</value>
+  </data>
+  <data name="User not found." xml:space="preserve">
+    <value>المستخدم غير موجود.</value>
+  </data>
+  <data name="Opening hours unchanged." xml:space="preserve">
+    <value>لم تتغير مواعيد العمل.</value>
+  </data>
+  <data name="Opening hours saved." xml:space="preserve">
+    <value>تم حفظ مواعيد العمل.</value>
+  </data>
+  <data name="A user with this phone number already exists." xml:space="preserve">
+    <value>يوجد مستخدم بهذا الرقم بالفعل.</value>
+  </data>
+  <data name="Password reset. The user must choose a new password at next sign-in." xml:space="preserve">
+    <value>تمت إعادة تعيين كلمة المرور. يجب أن يختار المستخدم كلمة مرور جديدة عند الدخول التالي.</value>
+  </data>
+  <data name="You cannot deactivate your own account." xml:space="preserve">
+    <value>لا يمكنك إيقاف حسابك.</value>
+  </data>
+  <data name="Choose a valid clinician type." xml:space="preserve">
+    <value>اختر نوع ممارس صالحًا.</value>
+  </data>
+  <data name="Clinician type unchanged." xml:space="preserve">
+    <value>لم يتغير نوع الممارس.</value>
+  </data>
+  <data name="Clinician type changed. The user will be asked to sign in again." xml:space="preserve">
+    <value>تغيّر نوع الممارس. سيُطلب من المستخدم تسجيل الدخول مرة أخرى.</value>
+  </data>
+  <data name="Analysis type not found." xml:space="preserve">
+    <value>نوع التحليل غير موجود.</value>
+  </data>
+  <data name="Select at least one analysis type." xml:space="preserve">
+    <value>اختر نوع تحليل واحدًا على الأقل.</value>
+  </data>
+  <data name="Analysis not found." xml:space="preserve">
+    <value>التحليل غير موجود.</value>
+  </data>
+  <data name="Invalid status value." xml:space="preserve">
+    <value>قيمة حالة غير صالحة.</value>
+  </data>
+  <data name="Analysis status updated." xml:space="preserve">
+    <value>تم تحديث حالة التحليل.</value>
+  </data>
+  <data name="Select exactly one reservation or nutrition enrollment." xml:space="preserve">
+    <value>اختر حجزًا واحدًا أو اشتراك تغذية واحدًا فقط.</value>
+  </data>
+  <data name="Another payment is being processed for this patient. Refresh the payment summary before trying again." xml:space="preserve">
+    <value>يتم تسجيل دفعة أخرى لهذا المريض. حدّث ملخص الدفع قبل المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Reservation not found for this patient." xml:space="preserve">
+    <value>الحجز غير موجود لهذا المريض.</value>
+  </data>
+  <data name="The payment clinic must match the reservation clinic." xml:space="preserve">
+    <value>يجب أن تطابق عيادة الدفعة عيادة الحجز.</value>
+  </data>
+  <data name="The selected reservation or nutrition enrollment has no collectible balance." xml:space="preserve">
+    <value>الحجز أو اشتراك التغذية المختار ليس عليه رصيد قابل للتحصيل.</value>
+  </data>
+  <data name="The payment amount exceeds the remaining collectible balance." xml:space="preserve">
+    <value>مبلغ الدفعة يتجاوز الرصيد المتبقي القابل للتحصيل.</value>
+  </data>
+  <data name="Invalid payment method. Valid: Cash, CreditCard, BankTransfer, Insurance, MobilePayment." xml:space="preserve">
+    <value>طريقة دفع غير صالحة. المتاح: نقدي، بطاقة ائتمان، تحويل بنكي، تأمين، دفع بالموبايل.</value>
+  </data>
+  <data name="Amount cannot be negative." xml:space="preserve">
+    <value>لا يمكن أن يكون المبلغ سالبًا.</value>
+  </data>
+  <data name="Amount must be greater than zero." xml:space="preserve">
+    <value>يجب أن يكون المبلغ أكبر من صفر.</value>
+  </data>
+  <data name="Payment not found." xml:space="preserve">
+    <value>الدفعة غير موجودة.</value>
+  </data>
+  <data name="Payment is already cancelled." xml:space="preserve">
+    <value>الدفعة ملغاة بالفعل.</value>
+  </data>
+  <data name="A write-off can't be cancelled here." xml:space="preserve">
+    <value>لا يمكن إلغاء الإعفاء من هنا.</value>
+  </data>
+  <data name="A cancellation reason is required." xml:space="preserve">
+    <value>سبب الإلغاء مطلوب.</value>
+  </data>
+  <data name="Select the visit to write off." xml:space="preserve">
+    <value>اختر الزيارة المراد الإعفاء منها.</value>
+  </data>
+  <data name="Choose a reason for the write-off." xml:space="preserve">
+    <value>اختر سبب الإعفاء.</value>
+  </data>
+  <data name="Describe the reason when it is Other." xml:space="preserve">
+    <value>اكتب السبب عند اختيار «أخرى».</value>
+  </data>
+  <data name="The amount to write off must be greater than zero." xml:space="preserve">
+    <value>يجب أن يكون مبلغ الإعفاء أكبر من صفر.</value>
+  </data>
+  <data name="This visit has no balance to write off." xml:space="preserve">
+    <value>ليس على هذه الزيارة رصيد للإعفاء منه.</value>
+  </data>
+  <data name="Only a write-off can be undone here." xml:space="preserve">
+    <value>يمكن التراجع عن الإعفاء فقط من هنا.</value>
+  </data>
+  <data name="A reason is required." xml:space="preserve">
+    <value>السبب مطلوب.</value>
+  </data>
+  <data name="Cannot change the amount of a cancelled payment." xml:space="preserve">
+    <value>لا يمكن تغيير مبلغ دفعة ملغاة.</value>
+  </data>
+  <data name="Cannot change the amount of a write-off." xml:space="preserve">
+    <value>لا يمكن تغيير مبلغ إعفاء.</value>
+  </data>
+  <data name="A reason for the amount change is required." xml:space="preserve">
+    <value>سبب تغيير المبلغ مطلوب.</value>
+  </data>
+  <data name="Nutrition enrollment not found for this patient." xml:space="preserve">
+    <value>اشتراك التغذية غير موجود لهذا المريض.</value>
+  </data>
+  <data name="Unknown group type." xml:space="preserve">
+    <value>نوع مجموعة غير معروف.</value>
+  </data>
+  <data name="'From' date must be before or equal to 'To' date." xml:space="preserve">
+    <value>يجب أن يكون تاريخ «من» قبل تاريخ «إلى» أو مساويًا له.</value>
+  </data>
+  <data name="Only active clinicians have a calendar." xml:space="preserve">
+    <value>التقويم للممارسين النشطين فقط.</value>
+  </data>
+  <data name="Calendar unchanged." xml:space="preserve">
+    <value>لم يتغير التقويم.</value>
+  </data>
+  <data name="Calendar saved." xml:space="preserve">
+    <value>تم حفظ التقويم.</value>
+  </data>
+  <data name="Choose today or a later date." xml:space="preserve">
+    <value>اختر اليوم أو تاريخًا لاحقًا.</value>
+  </data>
+  <data name="Nothing to remove." xml:space="preserve">
+    <value>لا يوجد ما يُزال.</value>
+  </data>
+  <data name="Date change removed; the weekly calendar applies again." xml:space="preserve">
+    <value>تمت إزالة تغيير التاريخ؛ يُطبَّق التقويم الأسبوعي مرة أخرى.</value>
+  </data>
+  <data name="Current password is incorrect." xml:space="preserve">
+    <value>كلمة المرور الحالية غير صحيحة.</value>
+  </data>
+  <data name="Choose a password that is different from the current one." xml:space="preserve">
+    <value>اختر كلمة مرور مختلفة عن الحالية.</value>
+  </data>
+  <data name="Password changed successfully." xml:space="preserve">
+    <value>تم تغيير كلمة المرور.</value>
+  </data>
+  <data name="Name is required." xml:space="preserve">
+    <value>الاسم مطلوب.</value>
+  </data>
+  <data name="A clinic with this name already exists." xml:space="preserve">
+    <value>توجد عيادة بهذا الاسم بالفعل.</value>
+  </data>
+  <data name="Clinic updated." xml:space="preserve">
+    <value>تم تحديث العيادة.</value>
+  </data>
+  <data name="Clinic has reservation/payment history, so it was deactivated instead of deleted." xml:space="preserve">
+    <value>للعيادة سجل حجوزات أو مدفوعات، لذا تم إيقافها بدلًا من حذفها.</value>
+  </data>
+  <data name="Clinic deleted." xml:space="preserve">
+    <value>تم حذف العيادة.</value>
+  </data>
+  <data name="Patient source not found." xml:space="preserve">
+    <value>مصدر المرضى غير موجود.</value>
+  </data>
+  <data name="Deduction percentage must be between 0 and 100." xml:space="preserve">
+    <value>يجب أن تكون نسبة الخصم بين 0 و100.</value>
+  </data>
+  <data name="Agreement not found." xml:space="preserve">
+    <value>الاتفاق غير موجود.</value>
+  </data>
+  <data name="Agreement removed." xml:space="preserve">
+    <value>تمت إزالة الاتفاق.</value>
+  </data>
+  <data name="A patient with this National ID already exists." xml:space="preserve">
+    <value>يوجد مريض بهذا الرقم القومي بالفعل.</value>
+  </data>
+  <data name="Enter the patient's phone number." xml:space="preserve">
+    <value>أدخل رقم هاتف المريض.</value>
+  </data>
+  <data name="Enter the city for the address, or leave the address empty." xml:space="preserve">
+    <value>أدخل المدينة للعنوان، أو اترك العنوان فارغًا.</value>
+  </data>
+  <data name="Invalid gender value." xml:space="preserve">
+    <value>قيمة نوع غير صالحة.</value>
+  </data>
+  <data name="Invalid blood type value." xml:space="preserve">
+    <value>قيمة فصيلة دم غير صالحة.</value>
+  </data>
+  <data name="Patient was created but could not be loaded." xml:space="preserve">
+    <value>تم إنشاء المريض لكن تعذّر تحميله.</value>
+  </data>
+  <data name="Patient created successfully." xml:space="preserve">
+    <value>تم إنشاء المريض.</value>
+  </data>
+  <data name="National ID already used by another patient." xml:space="preserve">
+    <value>الرقم القومي مستخدم لمريض آخر.</value>
+  </data>
+  <data name="Patient updated." xml:space="preserve">
+    <value>تم تحديث المريض.</value>
+  </data>
+  <data name="Medical info updated." xml:space="preserve">
+    <value>تم تحديث البيانات الطبية.</value>
+  </data>
+  <data name="The primary phone cannot be removed. Add another phone as primary first." xml:space="preserve">
+    <value>لا يمكن إزالة الهاتف الأساسي. أضف هاتفًا آخر كأساسي أولًا.</value>
+  </data>
+  <data name="Phone not found for this patient." xml:space="preserve">
+    <value>الهاتف غير موجود لهذا المريض.</value>
+  </data>
+  <data name="Phone removed." xml:space="preserve">
+    <value>تمت إزالة الهاتف.</value>
+  </data>
+  <data name="Enter the city." xml:space="preserve">
+    <value>أدخل المدينة.</value>
+  </data>
+  <data name="Address added." xml:space="preserve">
+    <value>تمت إضافة العنوان.</value>
+  </data>
+  <data name="Address not found for this patient." xml:space="preserve">
+    <value>العنوان غير موجود لهذا المريض.</value>
+  </data>
+  <data name="Address removed." xml:space="preserve">
+    <value>تمت إزالة العنوان.</value>
+  </data>
+  <data name="A source with this name already exists." xml:space="preserve">
+    <value>يوجد مصدر بهذا الاسم بالفعل.</value>
+  </data>
+  <data name="Patient source updated." xml:space="preserve">
+    <value>تم تحديث مصدر المرضى.</value>
+  </data>
+  <data name="This source is used by patients or payments, so it was made inactive instead of deleted." xml:space="preserve">
+    <value>هذا المصدر مستخدم لمرضى أو مدفوعات، لذا تم إيقافه بدلًا من حذفه.</value>
+  </data>
+  <data name="Patient source deleted." xml:space="preserve">
+    <value>تم حذف مصدر المرضى.</value>
+  </data>
+  <data name="Enter the name." xml:space="preserve">
+    <value>أدخل الاسم.</value>
+  </data>
+  <data name="The name can be at most 100 characters." xml:space="preserve">
+    <value>يمكن أن يكون الاسم 100 حرف على الأكثر.</value>
+  </data>
+  <data name="The description can be at most 500 characters." xml:space="preserve">
+    <value>يمكن أن يكون الوصف 500 حرف على الأكثر.</value>
+  </data>
+  <data name="Choose the category." xml:space="preserve">
+    <value>اختر الفئة.</value>
+  </data>
+  <data name="Enter the price." xml:space="preserve">
+    <value>أدخل السعر.</value>
+  </data>
+  <data name="The price can't be negative." xml:space="preserve">
+    <value>لا يمكن أن يكون السعر سالبًا.</value>
+  </data>
+  <data name="The price must be above zero. Only the nutrition &quot;Follow-up&quot; visit may be free." xml:space="preserve">
+    <value>يجب أن يكون السعر أكبر من صفر. زيارة «متابعة» التغذية فقط يمكن أن تكون مجانية.</value>
+  </data>
+  <data name="Enter a duration between 5 and 480 minutes." xml:space="preserve">
+    <value>أدخل مدة بين 5 و480 دقيقة.</value>
+  </data>
+  <data name="The preparation can be at most 1000 characters." xml:space="preserve">
+    <value>يمكن أن تكون التحضيرات 1000 حرف على الأكثر.</value>
+  </data>
+  <data name="Enter the unit (for example ml, mg or tablet)." xml:space="preserve">
+    <value>أدخل الوحدة (مثل مل أو مجم أو قرص).</value>
+  </data>
+  <data name="The unit can be at most 50 characters." xml:space="preserve">
+    <value>يمكن أن تكون الوحدة 50 حرفًا على الأكثر.</value>
+  </data>
+  <data name="This can be at most 100 characters." xml:space="preserve">
+    <value>يمكن أن يكون هذا 100 حرف على الأكثر.</value>
+  </data>
+  <data name="An item with this name already exists." xml:space="preserve">
+    <value>يوجد عنصر بهذا الاسم بالفعل.</value>
+  </data>
+  <data name="Package created." xml:space="preserve">
+    <value>تم إنشاء الباقة.</value>
+  </data>
+  <data name="Patient enrolled." xml:space="preserve">
+    <value>تم اشتراك المريض.</value>
+  </data>
+  <data name="Invalid enrollment." xml:space="preserve">
+    <value>اشتراك غير صالح.</value>
+  </data>
+  <data name="Could not load patients. Please try the search again." xml:space="preserve">
+    <value>تعذّر تحميل المرضى. حاول البحث مرة أخرى.</value>
+  </data>
+  <data name="Patient registered." xml:space="preserve">
+    <value>تم تسجيل المريض.</value>
+  </data>
+  <data name="Invalid patient." xml:space="preserve">
+    <value>مريض غير صالح.</value>
+  </data>
+  <data name="Phone added." xml:space="preserve">
+    <value>تمت إضافة الهاتف.</value>
+  </data>
+  <data name="Choose a free time on the appointments screen." xml:space="preserve">
+    <value>اختر وقتًا متاحًا من شاشة المواعيد.</value>
+  </data>
+  <data name="Clinic created." xml:space="preserve">
+    <value>تم إنشاء العيادة.</value>
+  </data>
+  <data name="Agreement saved." xml:space="preserve">
+    <value>تم حفظ الاتفاق.</value>
+  </data>
+  <data name="Could not load reservations. Please try the filters again." xml:space="preserve">
+    <value>تعذّر تحميل الحجوزات. حاول الفلاتر مرة أخرى.</value>
+  </data>
+  <data name="Could not load clinic filters." xml:space="preserve">
+    <value>تعذّر تحميل فلاتر العيادات.</value>
+  </data>
+  <data name="Reservation booked." xml:space="preserve">
+    <value>تم الحجز.</value>
+  </data>
+  <data name="Reservation completed, but collection eligibility could not be confirmed. Check the payment summary." xml:space="preserve">
+    <value>اكتمل الحجز، لكن تعذّر التأكد من إمكانية التحصيل. راجع ملخص الدفع.</value>
+  </data>
+  <data name="Patient source created." xml:space="preserve">
+    <value>تم إنشاء مصدر المرضى.</value>
+  </data>
+  <data name="Source not found." xml:space="preserve">
+    <value>المصدر غير موجود.</value>
+  </data>
+  <data name="Could not load analyses. Please try the search again." xml:space="preserve">
+    <value>تعذّر تحميل التحاليل. حاول البحث مرة أخرى.</value>
+  </data>
+  <data name="The reservation is unavailable for this patient's consultation." xml:space="preserve">
+    <value>الحجز غير متاح لكشف هذا المريض.</value>
+  </data>
+  <data name="Record created." xml:space="preserve">
+    <value>تم إنشاء السجل.</value>
+  </data>
+  <data name="This record is locked." xml:space="preserve">
+    <value>هذا السجل مقفل.</value>
+  </data>
+  <data name="Prescription created." xml:space="preserve">
+    <value>تم إنشاء الروشتة.</value>
+  </data>
+  <data name="Today's visit is documented in this record." xml:space="preserve">
+    <value>زيارة اليوم موثقة في هذا السجل.</value>
+  </data>
+  <data name="Consultation completed, but the remaining balance could not be checked. Review the patient's payment summary." xml:space="preserve">
+    <value>اكتمل الكشف، لكن تعذّر التحقق من الرصيد المتبقي. راجع ملخص الدفع للمريض.</value>
+  </data>
+  <data name="Consultation completed. Payment remains outstanding." xml:space="preserve">
+    <value>اكتمل الكشف. ما زال هناك مبلغ مستحق.</value>
+  </data>
+  <data name="Consultation completed." xml:space="preserve">
+    <value>اكتمل الكشف.</value>
+  </data>
+  <data name="Only collected payments have a receipt. This payment was cancelled or written off." xml:space="preserve">
+    <value>الإيصال للدفعات المحصّلة فقط. هذه الدفعة ملغاة أو معفاة.</value>
+  </data>
+  <data name="Could not load the payment report. Please try again." xml:space="preserve">
+    <value>تعذّر تحميل تقرير المدفوعات. حاول مرة أخرى.</value>
+  </data>
+  <data name="Could not load unpaid balances. Please try again." xml:space="preserve">
+    <value>تعذّر تحميل الأرصدة غير المدفوعة. حاول مرة أخرى.</value>
+  </data>
+  <data name="Session expired. Please login again." xml:space="preserve">
+    <value>انتهت الجلسة. سجّل الدخول مرة أخرى.</value>
+  </data>
+  <data name="Payment cancelled." xml:space="preserve">
+    <value>تم إلغاء الدفعة.</value>
+  </data>
+  <data name="Write-off not found." xml:space="preserve">
+    <value>الإعفاء غير موجود.</value>
+  </data>
+  <data name="Write-off undone. The amount is due again." xml:space="preserve">
+    <value>تم التراجع عن الإعفاء. أصبح المبلغ مستحقًا مرة أخرى.</value>
+  </data>
+  <data name="Payment amount updated." xml:space="preserve">
+    <value>تم تحديث مبلغ الدفعة.</value>
+  </data>
+  <data name="Could not load the doctor filter." xml:space="preserve">
+    <value>تعذّر تحميل فلتر الأطباء.</value>
+  </data>
+  <data name="Could not load treatment details." xml:space="preserve">
+    <value>تعذّر تحميل تفاصيل العلاج.</value>
+  </data>
+  <data name="Follow-up booked." xml:space="preserve">
+    <value>تم حجز المتابعة.</value>
+  </data>
+  <data name="Could not load booking options." xml:space="preserve">
+    <value>تعذّر تحميل خيارات الحجز.</value>
+  </data>
+  <data name="Invalid dismissal request." xml:space="preserve">
+    <value>طلب استبعاد غير صالح.</value>
+  </data>
+  <data name="User created successfully." xml:space="preserve">
+    <value>تم إنشاء المستخدم.</value>
+  </data>
+  <data name="Booking moved to {0} {1}." xml:space="preserve">
+    <value>تم نقل الحجز إلى {0} {1}.</value>
+  </data>
+  <data name="You can write off at most the remaining balance ({0})." xml:space="preserve">
+    <value>يمكنك الإعفاء بحد أقصى من الرصيد المتبقي ({0}).</value>
+  </data>
+  <data name="Enter a valid phone number (at least {0} digits)." xml:space="preserve">
+    <value>أدخل رقم هاتف صحيحًا ({0} أرقام على الأقل).</value>
+  </data>
+  <data name="Week {0} follow-up updated." xml:space="preserve">
+    <value>تم تحديث متابعة الأسبوع {0}.</value>
+  </data>
+  <data name="Week {0} follow-up recorded." xml:space="preserve">
+    <value>تم تسجيل متابعة الأسبوع {0}.</value>
+  </data>
+  <data name="Booked {0} on {1}." xml:space="preserve">
+    <value>تم الحجز الساعة {0} يوم {1}.</value>
+  </data>
+  <data name="{0} analysis request(s) registered." xml:space="preserve">
+    <value>تم تسجيل {0} طلب تحليل.</value>
+  </data>
+  <data name="No analyses with status '{0}' to print." xml:space="preserve">
+    <value>لا توجد تحاليل بالحالة «{0}» للطباعة.</value>
+  </data>
+  <data name="Injection type ID {0} not found." xml:space="preserve">
+    <value>نوع الحقنة رقم {0} غير موجود.</value>
+  </data>
+  <data name="Vitamin type ID {0} not found." xml:space="preserve">
+    <value>نوع الفيتامين رقم {0} غير موجود.</value>
+  </data>
+  <data name="Analysis type ID {0} not found." xml:space="preserve">
+    <value>نوع التحليل رقم {0} غير موجود.</value>
+  </data>
+  <data name="Discount cannot exceed {0}% for this package." xml:space="preserve">
+    <value>لا يمكن أن يتجاوز الخصم {0}% لهذه الباقة.</value>
+  </data>
+  <data name="This account is locked after too many failed sign-in attempts. Try again in {0} minute(s)." xml:space="preserve">
+    <value>تم قفل هذا الحساب بعد محاولات دخول فاشلة كثيرة. حاول مرة أخرى بعد {0} دقيقة.</value>
+  </data>
+  <data name="{0} written off for reservation #{1}." xml:space="preserve">
+    <value>تم الإعفاء من {0} للحجز رقم {1}.</value>
+  </data>
+  <data name="Payment of {0} collected." xml:space="preserve">
+    <value>تم تحصيل دفعة بقيمة {0}.</value>
+  </data>
+  <data name="Payment of {0} collected. First-visit source deduction of {1} ({2}%) applied." xml:space="preserve">
+    <value>تم تحصيل دفعة بقيمة {0}. تم تطبيق خصم مصدر الزيارة الأولى بقيمة {1} ({2}%).</value>
+  </data>
+  <data name="This phone number is already the primary phone of {0} (patient #{1}). Open that patient instead of registering a new one." xml:space="preserve">
+    <value>هذا الرقم هو الهاتف الأساسي لـ {0} (مريض رقم {1}). افتح هذا المريض بدلًا من تسجيل مريض جديد.</value>
+  </data>
+  <data name="{0}: at most {1} periods a day." xml:space="preserve">
+    <value>{0}: {1} فترات في اليوم على الأكثر.</value>
+  </data>
+  <data name="{0}: times must be within the day." xml:space="preserve">
+    <value>{0}: يجب أن تكون الأوقات داخل اليوم.</value>
+  </data>
+  <data name="{0}: {1} must close after it opens." xml:space="preserve">
+    <value>{0}: يجب أن يكون الإغلاق بعد الفتح في {1}.</value>
+  </data>
+  <data name="{0}: {1} is shorter than {2} minutes." xml:space="preserve">
+    <value>{0}: الفترة {1} أقصر من {2} دقيقة.</value>
+  </data>
+  <data name="{0}: {1} and {2} overlap." xml:space="preserve">
+    <value>{0}: الفترتان {1} و{2} متداخلتان.</value>
+  </data>
+  <data name="Choose a step of {0} minutes." xml:space="preserve">
+    <value>اختر خطوة من {0} دقيقة.</value>
+  </data>
+  <data name="{0}s don't belong in a {1} calendar." xml:space="preserve">
+    <value>لا مكان لـ«{0}» في تقويم «{1}».</value>
+  </data>
+  <data name="{0}: at most {1} {2}s a day." xml:space="preserve">
+    <value>{0}: {1} «{2}» في اليوم على الأكثر.</value>
+  </data>
+  <data name="{0}: {1} must end after it starts, within the day." xml:space="preserve">
+    <value>{0}: يجب أن تنتهي {1} بعد بدايتها، داخل اليوم.</value>
+  </data>
+  <data name="{0}: the break {1} must be inside a working period, and none is set that day. Add the doctor's working period (for example the clinic's hours) first." xml:space="preserve">
+    <value>{0}: يجب أن تكون الاستراحة {1} داخل فترة عمل، ولا توجد فترة عمل في ذلك اليوم. أضف فترة عمل الطبيب أولًا (مثل مواعيد العيادة).</value>
+  </data>
+  <data name="{0}: the break {1} must be inside a working period ({2})." xml:space="preserve">
+    <value>{0}: يجب أن تكون الاستراحة {1} داخل فترة عمل ({2}).</value>
+  </data>
+  <data name="{0}: the clinic is closed that day." xml:space="preserve">
+    <value>{0}: العيادة مغلقة في ذلك اليوم.</value>
+  </data>
+  <data name="{0}: {1} is outside the clinic's opening hours." xml:space="preserve">
+    <value>{0}: {1} خارج مواعيد عمل العيادة.</value>
+  </data>
+  <data name="{0}: the slot {1} is shorter than the {2}-minute step." xml:space="preserve">
+    <value>{0}: الموعد {1} أقصر من خطوة {2} دقيقة.</value>
+  </data>
+  <data name="{0}: {1} overlaps the doctor's hours at {2} ({3})." xml:space="preserve">
+    <value>{0}: {1} يتداخل مع مواعيد الطبيب في {2} ({3}).</value>
+  </data>
+  <data name="This can be at most {0} characters." xml:space="preserve">
+    <value>يمكن أن يكون هذا {0} حرفًا على الأكثر.</value>
+  </data>
+  <data name="The visit length must be between {0} and {1} minutes." xml:space="preserve">
+    <value>يجب أن تكون مدة الزيارة بين {0} و{1} دقيقة.</value>
+  </data>
+  <data name="{0} is outside the doctor's hours in this clinic on {1}.{2}" xml:space="preserve">
+    <value>{0} خارج مواعيد الطبيب في هذه العيادة يوم {1}. {2}</value>
+  </data>
+  <data name="Free times that day: {0}." xml:space="preserve">
+    <value>الأوقات المتاحة في ذلك اليوم: {0}.</value>
+  </data>
+  <data name="There are no free times that day." xml:space="preserve">
+    <value>لا توجد أوقات متاحة في ذلك اليوم.</value>
+  </data>
+  <data name="The doctor already has a booking from {0} to {1} on {2} (#{3}). Choose another time." xml:space="preserve">
+    <value>لدى الطبيب حجز من {0} إلى {1} يوم {2} (رقم {3}). اختر وقتًا آخر.</value>
+  </data>
+  <data name="This change would leave bookings outside the doctor's hours. Move or cancel them first: {0}." xml:space="preserve">
+    <value>هذا التغيير سيترك حجوزات خارج مواعيد الطبيب. انقلها أو ألغها أولًا: {0}.</value>
+  </data>
+  <data name="{0}. A hosted site should run as Production (development settings show error details)." xml:space="preserve">
+    <value>{0}. يجب أن يعمل الموقع المستضاف كـ Production (إعدادات التطوير تُظهر تفاصيل الأخطاء).</value>
+  </data>
+  <data name="Up to date (last migration {0})." xml:space="preserve">
+    <value>محدّثة (آخر ترحيل {0}).</value>
+  </data>
+  <data name="{0} migration(s) not applied." xml:space="preserve">
+    <value>{0} ترحيل لم يُطبَّق.</value>
+  </data>
+  <data name="Kept in App_Data/keys ({0} key file(s)); restarts don't sign people out." xml:space="preserve">
+    <value>محفوظة في App_Data/keys ({0} ملف مفاتيح)؛ إعادة التشغيل لا تُخرج المستخدمين.</value>
+  </data>
+  <data name="{0} active priced visit type(s). Check the prices under Settings." xml:space="preserve">
+    <value>{0} نوع زيارة نشط له سعر. راجع الأسعار في الإعدادات.</value>
+  </data>
+  <data name="{0} active administrators." xml:space="preserve">
+    <value>{0} مسؤولين نشطين.</value>
+  </data>
+  <data name="{0} active administrators. Keep full access to as few people as possible." xml:space="preserve">
+    <value>{0} مسؤولين نشطين. اجعل الصلاحيات الكاملة لأقل عدد ممكن من الأشخاص.</value>
+  </data>
+  <data name="{0} ({1}). Check it matches the clock on the wall." xml:space="preserve">
+    <value>{0} ({1}). تأكد أنه يطابق ساعة الحائط.</value>
+  </data>
+  <data name="User created, but some groups were not added:" xml:space="preserve">
+    <value>تم إنشاء المستخدم، لكن لم تُضف بعض المجموعات:</value>
+  </data>
+  <data name="Production" xml:space="preserve">
+    <value>Production</value>
+  </data>
+  <data name="This page was served over HTTPS." xml:space="preserve">
+    <value>عُرضت هذه الصفحة عبر HTTPS.</value>
+  </data>
+  <data name="This page was served without HTTPS. Patient data must only travel encrypted." xml:space="preserve">
+    <value>عُرضت هذه الصفحة بدون HTTPS. يجب أن تنتقل بيانات المرضى مشفّرة فقط.</value>
+  </data>
+  <data name="App_Data/keys can't be written. Give the site write access to App_Data." xml:space="preserve">
+    <value>لا يمكن الكتابة في App_Data/keys. امنح الموقع صلاحية الكتابة في App_Data.</value>
+  </data>
+  <data name="App_Data/uploads can be written." xml:space="preserve">
+    <value>يمكن الكتابة في App_Data/uploads.</value>
+  </data>
+  <data name="App_Data/uploads can't be written, so lab results and prescription files can't be saved." xml:space="preserve">
+    <value>لا يمكن الكتابة في App_Data/uploads، لذا لا يمكن حفظ نتائج التحاليل وملفات الروشتات.</value>
+  </data>
+  <data name="Today's log file exists in App_Data/logs." xml:space="preserve">
+    <value>ملف سجل اليوم موجود في App_Data/logs.</value>
+  </data>
+  <data name="No log file for today yet in App_Data/logs." xml:space="preserve">
+    <value>لا يوجد ملف سجل لليوم بعد في App_Data/logs.</value>
+  </data>
+  <data name="Seed:AdminPassword is still in the server settings. Remove it once the first admin has signed in." xml:space="preserve">
+    <value>ما زال Seed:AdminPassword في إعدادات الخادم. احذفه بعد أول دخول للمسؤول.</value>
+  </data>
+  <data name="Not present." xml:space="preserve">
+    <value>غير موجود.</value>
+  </data>
+  <data name="The clinic profile has missing or example values; they print on prescriptions and lab slips. Fill it in under Settings → Clinic profile." xml:space="preserve">
+    <value>بيانات العيادة ناقصة أو قيم أمثلة؛ وهي تُطبع على الروشتات وطلبات التحاليل. أكملها من الإعدادات ← بيانات العيادة.</value>
+  </data>
+  <data name="No active visit type has a price, so no visit would ever have a balance to collect." xml:space="preserve">
+    <value>لا يوجد نوع زيارة نشط له سعر، لذا لن يكون لأي زيارة رصيد للتحصيل.</value>
+  </data>
+  <data name="No active administrator." xml:space="preserve">
+    <value>لا يوجد مسؤول نشط.</value>
+  </data>
+  <data name="1 active administrator." xml:space="preserve">
+    <value>مسؤول نشط واحد.</value>
+  </data>
+  <data name="Check the entered values." xml:space="preserve">
+    <value>راجع القيم المدخلة.</value>
+  </data>
+  <data name="Select a valid phone type." xml:space="preserve">
+    <value>اختر نوع هاتف صالحًا.</value>
+  </data>
+  <data name="Enter a phone number of up to 20 characters." xml:space="preserve">
+    <value>أدخل رقم هاتف لا يزيد عن 20 حرفًا.</value>
+  </data>
+  <data name="Enter a city of up to 50 characters." xml:space="preserve">
+    <value>أدخل مدينة لا تزيد عن 50 حرفًا.</value>
+  </data>
+  <data name="Street must be 200 characters or fewer." xml:space="preserve">
+    <value>يجب ألا يزيد الشارع عن 200 حرف.</value>
+  </data>
+  <data name="Governorate must be 50 characters or fewer." xml:space="preserve">
+    <value>يجب ألا تزيد المحافظة عن 50 حرفًا.</value>
+  </data>
+  <data name="Postal code must be 10 characters or fewer." xml:space="preserve">
+    <value>يجب ألا يزيد الرمز البريدي عن 10 أحرف.</value>
+  </data>
+  <data name="Choose a patient." xml:space="preserve">
+    <value>اختر مريضًا.</value>
+  </data>
+  <data name="Choose a treatment type." xml:space="preserve">
+    <value>اختر نوع العلاج.</value>
+  </data>
+  <data name="Select a valid treatment category." xml:space="preserve">
+    <value>اختر فئة علاج صالحة.</value>
+  </data>
+  <data name="The end date must be on or after the start date." xml:space="preserve">
+    <value>يجب أن يكون تاريخ النهاية في يوم البداية أو بعده.</value>
+  </data>
+  <data name="Select a valid analysis status." xml:space="preserve">
+    <value>اختر حالة تحليل صالحة.</value>
+  </data>
+  <data name="Choose an earlier end date." xml:space="preserve">
+    <value>اختر تاريخ نهاية أقدم.</value>
+  </data>
+  <data name="Choose a start date." xml:space="preserve">
+    <value>اختر تاريخ البداية.</value>
+  </data>
+  <data name="Choose an end date." xml:space="preserve">
+    <value>اختر تاريخ النهاية.</value>
+  </data>
+  <data name="Select an available clinic." xml:space="preserve">
+    <value>اختر عيادة متاحة.</value>
+  </data>
+  <data name="Select an available treatment." xml:space="preserve">
+    <value>اختر علاجًا متاحًا.</value>
+  </data>
+  <data name="Enter a valid appointment time." xml:space="preserve">
+    <value>أدخل وقت موعد صالحًا.</value>
+  </data>
+  <data name="The treatment is no longer available." xml:space="preserve">
+    <value>العلاج لم يعد متاحًا.</value>
+  </data>
+  <data name="Choose the route from the list." xml:space="preserve">
+    <value>اختر طريقة الاستخدام من القائمة.</value>
+  </data>
+  <data name="Could not delete the attachment." xml:space="preserve">
+    <value>تعذّر حذف المرفق.</value>
+  </data>
+  <data name="Could not update the analysis status." xml:space="preserve">
+    <value>تعذّر تحديث حالة التحليل.</value>
+  </data>
+  <data name="Status updated." xml:space="preserve">
+    <value>تم تحديث الحالة.</value>
+  </data>
+  <data name="The file could not be attached." xml:space="preserve">
+    <value>تعذّر إرفاق الملف.</value>
+  </data>
+  <data name="Password changed. Sign in with your new password." xml:space="preserve">
+    <value>تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.</value>
+  </data>
+  <data name="Invalid phone number or password." xml:space="preserve">
+    <value>رقم الهاتف أو كلمة المرور غير صحيحة.</value>
+  </data>
+  <data name="The visit must end on the same day." xml:space="preserve">
+    <value>يجب أن تنتهي الزيارة في اليوم نفسه.</value>
+  </data>
+  <data name="It's already used, so it was made inactive instead of deleted. You can make it active again." xml:space="preserve">
+    <value>إنه مستخدم بالفعل، لذا تم إيقافه بدلًا من حذفه. يمكنك تفعيله مرة أخرى.</value>
+  </data>
+  <data name="Could not delete clinic." xml:space="preserve">
+    <value>تعذّر حذف العيادة.</value>
+  </data>
+  <data name="Could not remove agreement." xml:space="preserve">
+    <value>تعذّر إزالة الاتفاق.</value>
+  </data>
+  <data name="Could not save agreement." xml:space="preserve">
+    <value>تعذّر حفظ الاتفاق.</value>
+  </data>
+  <data name="Date change saved." xml:space="preserve">
+    <value>تم حفظ تغيير التاريخ.</value>
+  </data>
+  <data name="Day off saved." xml:space="preserve">
+    <value>تم حفظ يوم الإجازة.</value>
+  </data>
+  <data name="Enter that date's slots, or choose a day off." xml:space="preserve">
+    <value>أدخل مواعيد ذلك التاريخ، أو اختر يوم إجازة.</value>
+  </data>
+  <data name="Enter that date's working periods, or choose a day off." xml:space="preserve">
+    <value>أدخل فترات عمل ذلك التاريخ، أو اختر يوم إجازة.</value>
+  </data>
+  <data name="Add at least one slot, or mark the calendar as not in use." xml:space="preserve">
+    <value>أضف موعدًا واحدًا على الأقل، أو اجعل التقويم غير مستخدم.</value>
+  </data>
+  <data name="Add at least one working period, or mark the calendar as not in use." xml:space="preserve">
+    <value>أضف فترة عمل واحدة على الأقل، أو اجعل التقويم غير مستخدم.</value>
+  </data>
+  <data name="An enrollment is completed automatically when its last week's follow-up is recorded." xml:space="preserve">
+    <value>يكتمل الاشتراك تلقائيًا عند تسجيل متابعة الأسبوع الأخير.</value>
+  </data>
+  <data name="The patient already has another active enrollment. Complete or cancel it first." xml:space="preserve">
+    <value>للمريض اشتراك نشط آخر بالفعل. أكمله أو ألغه أولًا.</value>
+  </data>
+  <data name="This enrollment is completed or cancelled and can't be changed. To continue, enroll the patient again." xml:space="preserve">
+    <value>هذا الاشتراك مكتمل أو ملغى ولا يمكن تغييره. للمتابعة، اشترك للمريض مرة أخرى.</value>
+  </data>
+  <data name="This status change isn't allowed." xml:space="preserve">
+    <value>هذا التغيير في الحالة غير مسموح.</value>
+  </data>
+  <data name="Could not dismiss the follow-up." xml:space="preserve">
+    <value>تعذّر استبعاد المتابعة.</value>
+  </data>
+  <data name="Could not load the follow-up." xml:space="preserve">
+    <value>تعذّر تحميل المتابعة.</value>
+  </data>
+  <data name="Invalid follow-up." xml:space="preserve">
+    <value>متابعة غير صالحة.</value>
+  </data>
+  <data name="The item could not be deleted." xml:space="preserve">
+    <value>تعذّر حذف العنصر.</value>
+  </data>
+  <data name="Could not complete consultation." xml:space="preserve">
+    <value>تعذّر إنهاء الكشف.</value>
+  </data>
+  <data name="Could not open consultation." xml:space="preserve">
+    <value>تعذّر فتح الكشف.</value>
+  </data>
+  <data name="The visit could not be added to this record." xml:space="preserve">
+    <value>تعذّر إضافة الزيارة إلى هذا السجل.</value>
+  </data>
+  <data name="Enrollment status updated." xml:space="preserve">
+    <value>تم تحديث حالة الاشتراك.</value>
+  </data>
+  <data name="Follow-up deleted." xml:space="preserve">
+    <value>تم حذف المتابعة.</value>
+  </data>
+  <data name="Follow-ups can only be recorded while the enrollment is active." xml:space="preserve">
+    <value>لا تُسجَّل المتابعات إلا والاشتراك نشط.</value>
+  </data>
+  <data name="The enrollment status could not be changed." xml:space="preserve">
+    <value>تعذّر تغيير حالة الاشتراك.</value>
+  </data>
+  <data name="The follow-up could not be completed." xml:space="preserve">
+    <value>تعذّر إكمال المتابعة.</value>
+  </data>
+  <data name="The follow-up could not be deleted." xml:space="preserve">
+    <value>تعذّر حذف المتابعة.</value>
+  </data>
+  <data name="The package could not be deactivated." xml:space="preserve">
+    <value>تعذّر إيقاف الباقة.</value>
+  </data>
+  <data name="A drug name can be at most 200 characters." xml:space="preserve">
+    <value>يمكن أن يكون اسم الدواء 200 حرف على الأكثر.</value>
+  </data>
+  <data name="A lab result names an analysis that doesn't exist." xml:space="preserve">
+    <value>إحدى نتائج التحاليل تشير إلى تحليل غير موجود.</value>
+  </data>
+  <data name="A vitamin doesn't exist." xml:space="preserve">
+    <value>أحد الفيتامينات غير موجود.</value>
+  </data>
+  <data name="An injection doesn't exist." xml:space="preserve">
+    <value>إحدى الحقن غير موجودة.</value>
+  </data>
+  <data name="An item isn't part of this enrollment's package." xml:space="preserve">
+    <value>أحد العناصر ليس ضمن باقة هذا الاشتراك.</value>
+  </data>
+  <data name="Choose a valid diet compliance." xml:space="preserve">
+    <value>اختر مستوى التزام صالحًا بالنظام الغذائي.</value>
+  </data>
+  <data name="Choose the analysis for each lab result." xml:space="preserve">
+    <value>اختر التحليل لكل نتيجة.</value>
+  </data>
+  <data name="Each item must be one package item, injection, vitamin or drug name." xml:space="preserve">
+    <value>يجب أن يكون كل عنصر عنصر باقة أو حقنة أو فيتامين أو اسم دواء.</value>
+  </data>
+  <data name="Each package item can be recorded once per follow-up." xml:space="preserve">
+    <value>يُسجَّل كل عنصر من الباقة مرة واحدة في كل متابعة.</value>
+  </data>
+  <data name="Enrollment cancelled." xml:space="preserve">
+    <value>تم إلغاء الاشتراك.</value>
+  </data>
+  <data name="Enrollment put on hold." xml:space="preserve">
+    <value>تم إيقاف الاشتراك مؤقتًا.</value>
+  </data>
+  <data name="Enrollment resumed." xml:space="preserve">
+    <value>تم استئناف الاشتراك.</value>
+  </data>
+  <data name="Enter a quantity above zero for each item given or planned." xml:space="preserve">
+    <value>أدخل كمية أكبر من صفر لكل عنصر مُعطى أو مخطط.</value>
+  </data>
+  <data name="Enter the follow-up date." xml:space="preserve">
+    <value>أدخل تاريخ المتابعة.</value>
+  </data>
+  <data name="Follow-up deleted. The enrollment is active again." xml:space="preserve">
+    <value>تم حذف المتابعة. عاد الاشتراك نشطًا.</value>
+  </data>
+  <data name="Injection type created." xml:space="preserve">
+    <value>تم إنشاء نوع الحقنة.</value>
+  </data>
+  <data name="Injection type updated." xml:space="preserve">
+    <value>تم تحديث نوع الحقنة.</value>
+  </data>
+  <data name="Items can only be planned for the weeks still to come." xml:space="preserve">
+    <value>لا يمكن التخطيط للعناصر إلا للأسابيع القادمة.</value>
+  </data>
+  <data name="Only the latest week's follow-up can be deleted." xml:space="preserve">
+    <value>لا يمكن حذف إلا متابعة آخر أسبوع.</value>
+  </data>
+  <data name="This enrollment is cancelled; its follow-ups can't be changed." xml:space="preserve">
+    <value>هذا الاشتراك ملغى؛ لا يمكن تغيير متابعاته.</value>
+  </data>
+  <data name="Vitamin type created." xml:space="preserve">
+    <value>تم إنشاء نوع الفيتامين.</value>
+  </data>
+  <data name="Vitamin type updated." xml:space="preserve">
+    <value>تم تحديث نوع الفيتامين.</value>
+  </data>
+  <data name="The password and its confirmation do not match." xml:space="preserve">
+    <value>كلمة المرور وتأكيدها غير متطابقين.</value>
+  </data>
+  <data name="No diagnosis recorded." xml:space="preserve">
+    <value>لا يوجد تشخيص مسجّل.</value>
+  </data>
+  <data name="Phone added as the primary phone." xml:space="preserve">
+    <value>تمت إضافة الهاتف كهاتف أساسي.</value>
+  </data>
+  <data name="Could not delete source." xml:space="preserve">
+    <value>تعذّر حذف المصدر.</value>
+  </data>
+  <data name="Could not add the address." xml:space="preserve">
+    <value>تعذّر إضافة العنوان.</value>
+  </data>
+  <data name="Could not add the phone." xml:space="preserve">
+    <value>تعذّر إضافة الهاتف.</value>
+  </data>
+  <data name="Could not remove the address." xml:space="preserve">
+    <value>تعذّر إزالة العنوان.</value>
+  </data>
+  <data name="Could not remove the phone." xml:space="preserve">
+    <value>تعذّر إزالة الهاتف.</value>
+  </data>
+  <data name="Balance written off." xml:space="preserve">
+    <value>تم الإعفاء من الرصيد.</value>
+  </data>
+  <data name="Write-off undone." xml:space="preserve">
+    <value>تم التراجع عن الإعفاء.</value>
+  </data>
+  <data name="Could not load payment details." xml:space="preserve">
+    <value>تعذّر تحميل تفاصيل الدفع.</value>
+  </data>
+  <data name="Could not load the amount due." xml:space="preserve">
+    <value>تعذّر تحميل المبلغ المستحق.</value>
+  </data>
+  <data name="Could not load the balance." xml:space="preserve">
+    <value>تعذّر تحميل الرصيد.</value>
+  </data>
+  <data name="Could not add the member." xml:space="preserve">
+    <value>تعذّر إضافة العضو.</value>
+  </data>
+  <data name="Could not delete the group." xml:space="preserve">
+    <value>تعذّر حذف المجموعة.</value>
+  </data>
+  <data name="Could not remove the member." xml:space="preserve">
+    <value>تعذّر إزالة العضو.</value>
+  </data>
+  <data name="Only an administrator can set a visit to Completed here. The doctor completes it from the consultation screen." xml:space="preserve">
+    <value>لا يمكن تعيين الزيارة كمكتملة هنا إلا للمسؤول. يُنهيها الطبيب من شاشة الكشف.</value>
+  </data>
+  <data name="You cannot change the status of another doctor's reservation." xml:space="preserve">
+    <value>لا يمكنك تغيير حالة حجز طبيب آخر.</value>
+  </data>
+  <data name="Completion was not applied. The reservation must be Confirmed and its queue must be In Consultation with a recorded start time and no end time." xml:space="preserve">
+    <value>لم يُطبَّق الإكمال. يجب أن يكون الحجز مؤكدًا ودوره «في الكشف» بوقت بدء مسجّل ودون وقت انتهاء.</value>
+  </data>
+  <data name="Status was not changed. The reservation may be missing or completed, or the requested status conflicts with its queue state. Refresh the page." xml:space="preserve">
+    <value>لم تتغير الحالة. ربما الحجز غير موجود أو مكتمل، أو الحالة المطلوبة تتعارض مع حالة دوره. حدّث الصفحة.</value>
+  </data>
+  <data name="Check-in failed." xml:space="preserve">
+    <value>فشل تسجيل الحضور.</value>
+  </data>
+  <data name="Could not cancel the reservation." xml:space="preserve">
+    <value>تعذّر إلغاء الحجز.</value>
+  </data>
+  <data name="Could not load the queue." xml:space="preserve">
+    <value>تعذّر تحميل قائمة الانتظار.</value>
+  </data>
+  <data name="Could not load the visit history." xml:space="preserve">
+    <value>تعذّر تحميل سجل الزيارات.</value>
+  </data>
+  <data name="Could not start consultation." xml:space="preserve">
+    <value>تعذّر بدء الكشف.</value>
+  </data>
+  <data name="Could not update reservation status." xml:space="preserve">
+    <value>تعذّر تحديث حالة الحجز.</value>
+  </data>
+  <data name="Invalid queue filters." xml:space="preserve">
+    <value>فلاتر قائمة الانتظار غير صالحة.</value>
+  </data>
+  <data name="The patient number is not valid." xml:space="preserve">
+    <value>رقم المريض غير صالح.</value>
+  </data>
+  <data name="The patient was not found." xml:space="preserve">
+    <value>لم يتم العثور على المريض.</value>
+  </data>
+  <data name="This is the last active administrator. Add another active user to the Administrators group first." xml:space="preserve">
+    <value>هذا آخر مسؤول نشط. أضف مستخدمًا نشطًا آخر إلى مجموعة المسؤولين أولًا.</value>
+  </data>
+  <data name="User activated." xml:space="preserve">
+    <value>تم تفعيل المستخدم.</value>
+  </data>
+  <data name="User deactivated and signed out." xml:space="preserve">
+    <value>تم إيقاف المستخدم وتسجيل خروجه.</value>
+  </data>
+  <data name="User is already active." xml:space="preserve">
+    <value>المستخدم نشط بالفعل.</value>
+  </data>
+  <data name="User is already inactive." xml:space="preserve">
+    <value>المستخدم غير نشط بالفعل.</value>
+  </data>
+  <data name="Could not add the user to the group." xml:space="preserve">
+    <value>تعذّر إضافة المستخدم إلى المجموعة.</value>
+  </data>
+  <data name="Could not change the clinician type." xml:space="preserve">
+    <value>تعذّر تغيير نوع الممارس.</value>
+  </data>
+  <data name="Could not change the user's status." xml:space="preserve">
+    <value>تعذّر تغيير حالة المستخدم.</value>
+  </data>
+  <data name="Could not remove the user from the group." xml:space="preserve">
+    <value>تعذّر إزالة المستخدم من المجموعة.</value>
+  </data>
 </root>
