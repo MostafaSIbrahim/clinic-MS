@@ -37,8 +37,12 @@ body.print-page:lang(ar),
     align-items: flex-end;
     gap: var(--space-2);
     max-width: 210mm;
-    margin: 0 auto;
-    padding: var(--space-3) var(--space-2);
+    margin: var(--space-3) auto;
+    padding: var(--space-2) var(--space-3);
+    /* On the sheet's own surface, so the buttons keep their contrast against the grey page around the sheet. */
+    background: var(--color-surface);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
 }
 .print-toolbar .form-label { margin-bottom: 0; font-size: var(--font-size-sm); }
 
