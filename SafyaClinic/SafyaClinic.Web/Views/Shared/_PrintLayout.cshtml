@@ -1,0 +1,54 @@
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
+@*
+    M6a: the shared layout of printed documents. The page is in English with Arabic beside each label, whatever the
+    language of the person printing, so it is marked lang="en" and left to right; Arabic parts carry their own lang.
+    ViewData:
+      Title       the browser tab title;
+      PrintPaper  "A4" (default), "A5" or "Letter": sets the page size when printing and the sheet width on screen;
+      PrintDesign an extra class on the sheet, such as print-design-classic.
+    Sections:
+      Toolbar     controls before the Print button (paper size, design); not printed;
+      Back        links after the Print button, such as back to the patient; not printed.
+*@
+@{
+    var paper = ViewData["PrintPaper"] as string ?? "A4";
+    var (pageSize, margin) = paper switch
+    {
+        "A5" => ("A5", "10mm"),
+        "Letter" => ("letter", "12mm"),
+        _ => ("A4", "12mm"),
+    };
+    paper = pageSize == "A4" ? "A4" : paper;
+}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fonts.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/branding.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/print.css" asp-append-version="true" />
+    <style>
+        @@page { size: @pageSize; margin: @margin; }
+    </style>
+</head>
+<body class="print-page">
+    <nav class="print-toolbar no-print" aria-label="@T["Print controls"]">
+        @await RenderSectionAsync("Toolbar", required: false)
+        <button type="button" class="btn btn-primary" data-print>
+            <i class="bi bi-printer" aria-hidden="true"></i> @T["Print"]
+        </button>
+        @await RenderSectionAsync("Back", required: false)
+    </nav>
+
+    <main class="print-sheet print-sheet--@paper @ViewData["PrintDesign"]">
+        @RenderBody()
+    </main>
+
+    <script src="~/js/print-page.js" asp-append-version="true"></script>
+</body>
+</html>

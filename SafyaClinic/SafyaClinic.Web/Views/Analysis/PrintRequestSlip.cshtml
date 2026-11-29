@@ -2,121 +2,95 @@
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
 @inject SafyaClinic.Application.Settings.IClinicProfileService ClinicProfile
 @using System.Globalization
+@using SafyaClinic.Web.Components
 @{
     // M3c: the lab request slip is bilingual whatever the language of the person printing, like the prescription
     // (M3b): each heading in English with Arabic beside it; analysis names and preparation as set up. Dates are
-    // clinic time.
-    ViewData["Title"] = "Analysis Request Slip";
-    Layout = null;
+    // clinic time. M5d: clinic details from the clinic profile. M6a: on the shared print layout, A4 or A5.
+    Layout = "_PrintLayout";
+    var bi = new Bilingual(T);
     var first = Model.First();
     var patient = ViewBag.Patient as PatientDto;
     var inv = CultureInfo.InvariantCulture;
+    string paperSize = Context.Request.Query["paperSize"] == "A5" ? "A5" : "A4";
+    ViewData["Title"] = $"Lab request — {first.PatientName}";
+    ViewData["PrintPaper"] = paperSize;
 
-    string Ar(string english, params object[] args)
-    {
-        var current = CultureInfo.CurrentUICulture;
-        CultureInfo.CurrentUICulture = new CultureInfo("ar");
-        try { return T[english, args].Value; }
-        finally { CultureInfo.CurrentUICulture = current; }
-    }
-    Microsoft.AspNetCore.Html.IHtmlContent Bi(string english) =>
-        new Microsoft.AspNetCore.Html.HtmlString(
-            $"<span lang=\"en\">{System.Net.WebUtility.HtmlEncode(english)}</span> <span class=\"slip-ar\" lang=\"ar\" dir=\"rtl\">{System.Net.WebUtility.HtmlEncode(Ar(english))}</span>");
-    string GenderText(string? g) => g is null ? "—" : $"{g} / {Ar(g)}";
+    string GenderText(string? g) => g is null ? "—" : bi.Pair(g);
     var requested = Clock.ToClinicTime(DateTime.SpecifyKind(first.RequestDate, DateTimeKind.Utc)).ToString("dd MMM yyyy", inv);
-    var clinic = await ClinicProfile.GetAsync();   // M5d
+    var clinic = await ClinicProfile.GetAsync();
     var printed = Clock.Now.ToString("dd MMM yyyy, HH:mm", inv);
     var phone = patient?.Phones.FirstOrDefault(p => p.IsPrimary)?.PhoneNumber ?? patient?.Phones.FirstOrDefault()?.PhoneNumber;
 }
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Lab request — @first.PatientName</title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" asp-append-version="true" />
-    @* Branding: retain the logo when printing the standalone analysis slip. *@
-    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/css/branding.css" asp-append-version="true" />
-    <style>
-        body { padding: 30px; }
-        .slip-ar { color: #444; font-size: .9em; margin-inline-start: .35em; }
-        .slip-details dt { font-weight: 600; }
-        .print-clinic { margin-bottom: .5rem; }
-        .print-clinic__name { font-weight: 600; font-size: 1.1rem; }
-        .print-clinic__line { font-size: .875em; color: #555; }
-        .print-clinic__ar { margin-inline-start: .5em; }
-        @@media print {
-            .no-print { display: none !important; }
-            body { padding: 0; }
-        }
-    </style>
-</head>
-<body>
-    <nav class="no-print mb-3 d-flex flex-wrap gap-2" aria-label="@T["Print controls"]">
-        <button type="button" class="btn btn-primary" onclick="window.print()"><i class="bi bi-printer" aria-hidden="true"></i> @T["Print"]</button>
-        @if (first.RecordId is int visitRecordId)
+
+@section Toolbar {
+    <form method="get" class="d-flex flex-wrap align-items-end gap-2">
+        @foreach (var key in Context.Request.Query.Keys.Where(k => k != "paperSize"))
         {
-            @* P5b: lab tests requested from a visit return to that visit's Lab tab. *@
-            <a class="btn btn-success" asp-controller="MedicalRecords" asp-action="Details" asp-route-id="@visitRecordId" asp-route-tab="lab">
-                <i class="bi bi-arrow-return-left" aria-hidden="true"></i> @T["Back to the visit"]
-            </a>
+            <input type="hidden" name="@key" value="@Context.Request.Query[key]" />
         }
-        <a class="btn btn-outline-secondary" asp-controller="Patients" asp-action="Details" asp-route-id="@first.PatientId" asp-route-tab="lab">@T["Back to the patient's lab requests"]</a>
-    </nav>
-
-    <main>
-        <div class="border-bottom pb-2 mb-3">
-            @* Branding: the logo identifies the clinic; the heading identifies the document. *@
-            @await Html.PartialAsync("_ClinicLogo", "clinic-logo--print")
-            @* M5d: the clinic's name, address and phones from the clinic profile. *@
-            <partial name="_PrintClinicDetails" model="clinic" />
-            <h1 class="h4 mb-0">@Bi("Laboratory analysis request")</h1>
-            <small class="text-muted">@Bi("Printed") @printed</small>
+        <div>
+            <label for="paperSize" class="form-label">@T["Paper size"]</label>
+            <select id="paperSize" name="paperSize" class="form-select form-select-sm" data-submit-on-change>
+                <option value="A4" selected="@(paperSize == "A4")">A4</option>
+                <option value="A5" selected="@(paperSize == "A5")">A5</option>
+            </select>
         </div>
+        <noscript><button type="submit" class="btn btn-outline-secondary btn-sm">@T["Apply"]</button></noscript>
+    </form>
+}
 
-        <dl class="row slip-details">
-            <dt class="col-sm-2">@Bi("Patient")</dt>
-            <dd class="col-sm-4"><span dir="auto">@first.PatientName</span> (#@first.PatientId)</dd>
-            <dt class="col-sm-2">@Bi("Age") / @Bi("Gender")</dt>
-            <dd class="col-sm-4">@(patient?.Age?.ToString() ?? "—") / @GenderText(patient?.Gender)</dd>
+@section Back {
+    @if (first.RecordId is int visitRecordId)
+    {
+        @* P5b: lab tests requested from a visit return to that visit's Lab tab. *@
+        <a class="btn btn-success" asp-controller="MedicalRecords" asp-action="Details" asp-route-id="@visitRecordId" asp-route-tab="lab">
+            <i class="bi bi-arrow-return-left" aria-hidden="true"></i> @T["Back to the visit"]
+        </a>
+    }
+    <a class="btn btn-outline-secondary" asp-controller="Patients" asp-action="Details" asp-route-id="@first.PatientId" asp-route-tab="lab">@T["Back to the patient's lab requests"]</a>
+}
 
-            <dt class="col-sm-2">@Bi("Doctor")</dt>
-            <dd class="col-sm-4" dir="auto">@first.DoctorName</dd>
-            <dt class="col-sm-2">@Bi("Phone")</dt>
-            <dd class="col-sm-4" dir="ltr">@(phone ?? "—")</dd>
+<header class="print-header">
+    @await Html.PartialAsync("_ClinicLogo", "clinic-logo--print")
+    <partial name="_PrintClinicDetails" model="clinic" />
+</header>
 
-            <dt class="col-sm-2">@Bi("Date")</dt>
-            <dd class="col-sm-4">@requested</dd>
-            <dt class="col-sm-2">@Bi("National ID")</dt>
-            <dd class="col-sm-4" dir="ltr">@(patient?.NationalId ?? "—")</dd>
-        </dl>
+<h1 class="print-title">@bi.Html("Laboratory analysis request")</h1>
 
-        <table class="table table-bordered mt-3">
-            <thead>
-                <tr>
-                    <th scope="col">#</th>
-                    <th scope="col">@Bi("Analysis")</th>
-                    <th scope="col">@Bi("Urgent")</th>
-                    <th scope="col">@Bi("Preparation")</th>
-                </tr>
-            </thead>
-            <tbody>
-                @{ int i = 1; }
-                @foreach (var a in Model)
-                {
-                    <tr>
-                        <td>@(i++)</td>
-                        <td dir="auto">@a.AnalysisTypeName</td>
-                        <td>@(a.IsUrgent ? Bi("Yes") : new Microsoft.AspNetCore.Html.HtmlString("—"))</td>
-                        <td dir="auto">@(string.IsNullOrWhiteSpace(a.PreparationInstructions) ? "—" : a.PreparationInstructions)</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+@* M6a: each detail has its English label at the left, the value in the middle and its Arabic label at the right. *@
+<div class="print-rows">
+    @bi.Row("Patient", $"{first.PatientName} (#{first.PatientId})")
+    @bi.Row("Age", patient?.Age?.ToString())
+    @bi.Row("Gender", GenderText(patient?.Gender))
+    @bi.Row("Phone", phone)
+    @bi.Row("National ID", patient?.NationalId)
+    @bi.Row("Doctor", first.DoctorName)
+    @bi.Row("Date", requested)
+    @bi.Row("Printed", printed)
+</div>
 
-        <p class="small text-muted mt-4">@Bi("Please bring this slip to the laboratory.")</p>
-    </main>
-</body>
-</html>
+<table class="print-table print-table--ruled">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">@bi.Html("Analysis")</th>
+            <th scope="col">@bi.Html("Urgent")</th>
+            <th scope="col">@bi.Html("Preparation")</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ int i = 1; }
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td class="print-table__num">@(i++)</td>
+                <td dir="auto">@a.AnalysisTypeName</td>
+                <td class="print-table__num">@(a.IsUrgent ? bi.Pair("Yes") : "—")</td>
+                <td dir="auto">@(string.IsNullOrWhiteSpace(a.PreparationInstructions) ? "—" : a.PreparationInstructions)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p class="print-muted mt-4">@bi.Html("Please bring this slip to the laboratory.")</p>

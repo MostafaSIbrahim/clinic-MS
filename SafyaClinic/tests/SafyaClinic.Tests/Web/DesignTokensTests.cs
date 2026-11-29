@@ -26,6 +26,7 @@ public class DesignTokensTests
     [InlineData("css/site.css")]
     [InlineData("css/branding.css")]
     [InlineData("css/bootstrap-bridge.css")]
+    [InlineData("css/print.css")]
     public void Shared_styles_use_tokens_not_colour_values(string file)
     {
         var css = Read(Path.Combine(WebRoot, file));
@@ -44,5 +45,27 @@ public class DesignTokensTests
         Assert.True(At("bootstrap.min.css") < At("bootstrap-bridge.css"));
         Assert.True(At("css/tokens.css") < At("css/site.css"));
         Assert.True(At("bootstrap-bridge.css") < At("css/site.css"));
+    }
+
+    // M6a: printed documents use the shared print layout and print.css: no styles or colour values of their own.
+    [Theory]
+    [InlineData("MedicalRecords/PrintPrescription.cshtml")]
+    [InlineData("Analysis/PrintRequestSlip.cshtml")]
+    public void Printed_documents_use_the_print_layout_and_tokens(string view)
+    {
+        var page = Read(Path.GetFullPath(Path.Combine(WebRoot, "..", "Views", view)));
+
+        Assert.Contains("Layout = \"_PrintLayout\"", page);
+        Assert.DoesNotContain("<style", page);
+        Assert.DoesNotContain("style=\"", page);
+        Assert.Empty(Regex.Matches(page, @"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b(?![\w-])|rgba?\(").Select(m => m.Value));
+    }
+
+    [Fact]
+    public void Print_layout_loads_tokens_before_print_styles()
+    {
+        var layout = Read(Path.GetFullPath(Path.Combine(WebRoot, "..", "Views", "Shared", "_PrintLayout.cshtml")));
+        Assert.True(layout.IndexOf("css/tokens.css", StringComparison.Ordinal) < layout.IndexOf("css/print.css", StringComparison.Ordinal));
+        Assert.Contains("@@page", layout);
     }
 }

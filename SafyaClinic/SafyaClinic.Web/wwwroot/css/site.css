@@ -319,13 +319,6 @@ main {
 .alert-warning { border-inline-start-color: var(--warning-color); background: var(--color-warning-bg); color: var(--color-warning-fg); }
 .alert-info    { border-inline-start-color: var(--brand-teal);    background: var(--color-info-bg);    color: var(--color-info-fg); }
 
-/* ── Print styles ─────────────────────────────────────────── */
-@media print {
-    .no-print { display: none !important; }
-    body { background: white; padding: 0; }
-    .card { box-shadow: none !important; border: 1px solid var(--color-border-strong); }
-}
-
 /* ── Animations ───────────────────────────────────────────── */
 .fade-in { animation: fadeIn 0.3s ease-in; }
 
@@ -470,18 +463,6 @@ main.app-main {
     }
 }
 
-@media print {
-    #sidebar,
-    .app-topbar,
-    .app-skip-link,
-    .offcanvas-backdrop {
-        display: none !important;
-    }
-
-    main.app-main {
-        padding: 0;
-    }
-}
 /*# reusable workspace styles */
 /* Workspace headers and contextual navigation */
 
@@ -570,13 +551,6 @@ main.app-main {
     }
 }
 
-@media print {
-    .workspace-back,
-    .workspace-actions,
-    .workspace-shortcuts {
-        display: none !important;
-    }
-}
 .clinical-text {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -658,11 +632,6 @@ main.app-main {
     }
 }
 
-@media print {
-    .page-actions, .filter-panel, .form-actions {
-        display: none !important;
-    }
-}
 .wrap-anywhere {
     overflow-wrap: anywhere;
 }
@@ -1568,15 +1537,6 @@ a.app-tabs__tab {
     }
 }
 
-@media print {
-    .visit-bar__actions {
-        display: none !important;
-    }
-
-    .visit-bar {
-        position: static;
-    }
-}
 
 /* ── P7a: screen-reader-only text inside scrolling tables ───────
    .visually-hidden is position:absolute. Inside a .table-responsive with no positioned ancestor of its own,
@@ -1585,4 +1545,42 @@ a.app-tabs__tab {
 .table-responsive,
 .app-table-wrap {
     position: relative;
+}
+
+/* ── Printing a screen (M6a: one place for all print rules) ───────
+   Printed documents use print.css. These rules only tidy up an ordinary screen when it is printed:
+   the menu, top bar and action buttons are hidden. */
+@media print {
+    .no-print { display: none !important; }
+    body { background: white; padding: 0; }
+    .card { box-shadow: none !important; border: 1px solid var(--color-border-strong); }
+
+    #sidebar,
+    .app-topbar,
+    .app-skip-link,
+    .offcanvas-backdrop {
+        display: none !important;
+    }
+
+    main.app-main {
+        padding: 0;
+    }
+
+    .workspace-back,
+    .workspace-actions,
+    .workspace-shortcuts {
+        display: none !important;
+    }
+
+    .page-actions, .filter-panel, .form-actions {
+        display: none !important;
+    }
+
+    .visit-bar__actions {
+        display: none !important;
+    }
+
+    .visit-bar {
+        position: static;
+    }
 }

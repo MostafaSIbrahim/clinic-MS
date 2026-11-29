@@ -1,0 +1,222 @@
+/* ==========================================================================
+   M6a: printed documents (prescription, lab slip, visit history, payment history).
+   Used with Views/Shared/_PrintLayout.cshtml. Design tokens only: no hard-coded colours.
+   On screen the document is shown as a sheet of the chosen paper size; when printing,
+   the toolbar is hidden and the sheet fills the page set up by @page in the layout.
+   ========================================================================== */
+
+:root {
+    --print-accent: var(--color-primary);
+    --print-heading-font: var(--font-sans);
+    --print-text: var(--color-text);
+    --print-muted: var(--color-text-muted);
+    --print-rule: var(--color-border-strong);
+    --print-band: var(--color-surface-subtle);
+}
+
+/* The three prescription designs change only colour, heading type and rules. */
+.print-design-classic { --print-accent: var(--green-800); --print-heading-font: Georgia, "Times New Roman", serif; }
+.print-design-modern  { --print-accent: var(--color-primary); --print-heading-font: var(--font-sans); }
+.print-design-minimal { --print-accent: var(--neutral-900); --print-heading-font: var(--font-sans); }
+
+body.print-page {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--print-text);
+    background: var(--color-surface-sunken);
+}
+body.print-page:lang(ar),
+.print-page [lang="ar"] {
+    font-family: var(--font-arabic);
+}
+
+/* ── Toolbar (screen only) ─────────────────────────────────── */
+.print-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-2);
+    max-width: 210mm;
+    margin: var(--space-3) auto;
+    padding: var(--space-2) var(--space-3);
+    /* On the sheet's own surface, so the buttons keep their contrast against the grey page around the sheet. */
+    background: var(--color-surface);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-md);
+}
+.print-toolbar .form-label { margin-bottom: 0; font-size: var(--font-size-sm); }
+
+/* ── The sheet ─────────────────────────────────────────────── */
+.print-sheet {
+    box-sizing: border-box;
+    width: 210mm;
+    max-width: 100%;
+    margin: 0 auto var(--space-5);
+    padding: 12mm;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+}
+.print-sheet--A5     { width: 148mm; padding: 9mm; font-size: 0.92em; }
+.print-sheet--Letter { width: 8.5in; }
+
+/* ── Bilingual layout ──────────────────────────────────────────
+   English sits at the left edge and Arabic at the right edge, facing each other; a value sits between them.
+   The page is left to right (see _PrintLayout), so left and right here are the physical sides. */
+.print-bi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: 0.75em;
+    width: 100%;
+}
+.print-bi__en { text-align: left; }
+.print-bi__ar { margin-left: auto; text-align: right; }
+
+/* A labelled value: English label | value | Arabic label. */
+.print-row {
+    display: grid;
+    grid-template-columns: minmax(6rem, max-content) 1fr minmax(6rem, max-content);
+    align-items: baseline;
+    column-gap: var(--space-3);
+    padding: var(--space-1) 0;
+    border-bottom: 1px dotted var(--color-border);
+}
+.print-row__en { text-align: left; font-weight: 600; }
+.print-row__value { text-align: center; }
+.print-row__ar { text-align: right; font-weight: 600; }
+.print-rows { margin-bottom: var(--space-4); }
+.print-sheet--A5 .print-row { grid-template-columns: minmax(4.5rem, max-content) 1fr minmax(4.5rem, max-content); column-gap: var(--space-2); }
+
+.print-meta .print-row { flex: 1; border-bottom: 0; }
+
+/* ── Document header: logo, then the clinic's details (English left, Arabic right) ── */
+.print-header {
+    text-align: center;
+    border-bottom: 3px solid var(--print-accent);
+    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+.print-design-minimal .print-header { border-bottom-width: 1px; }
+.print-title {
+    margin: 0 0 var(--space-3);
+    font-family: var(--print-heading-font);
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+}
+/* A line under the header: e.g. the ℞ symbol at the left and the date at the right. */
+.print-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+    color: var(--print-muted);
+    font-size: var(--font-size-sm);
+}
+
+/* Clinic details (partial _PrintClinicDetails): each line English left, Arabic right. */
+.print-clinic { margin-top: var(--space-1); text-align: left; }
+.print-clinic__name,
+.print-clinic__line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: var(--space-3);
+}
+.print-clinic__line--centre { justify-content: center; }
+.print-clinic__ar { margin-left: auto; text-align: right; }
+.print-clinic__name {
+    font-family: var(--print-heading-font);
+    color: var(--print-accent);
+    font-size: var(--font-size-2xl);
+    font-weight: 600;
+    line-height: 1.25;
+}
+.print-clinic__line { font-size: var(--font-size-sm); color: var(--print-muted); }
+
+/* A band of key facts, such as the patient's details. */
+.print-band {
+    background: color-mix(in srgb, var(--print-accent) 8%, var(--color-surface));
+    border: 1px solid color-mix(in srgb, var(--print-accent) 25%, var(--color-surface));
+    border-radius: var(--radius-sm);
+    padding: var(--space-1) var(--space-3);
+    margin-bottom: var(--space-4);
+}
+.print-band .print-row:last-child { border-bottom: 0; }
+.print-design-minimal .print-band {
+    background: none;
+    border-width: 1px 0;
+    border-color: var(--print-rule);
+    border-radius: 0;
+}
+
+/* Tables. */
+.print-table { width: 100%; border-collapse: collapse; margin-bottom: var(--space-3); }
+.print-table th,
+.print-table td { padding: var(--space-1) var(--space-2); vertical-align: top; }
+/* Tables are set in Times New Roman (English and Arabic): 13 pt headings, 11 pt cells. */
+.print-table,
+.print-table [lang="ar"] { font-family: "Times New Roman", Times, serif; }
+.print-table td { font-size: 11pt; }
+/* Table headings: the English and the Arabic one under the other, both centred in the cell. */
+.print-table th { font-size: 13pt; text-align: center; vertical-align: bottom; }
+.print-table th .print-bi { display: block; width: auto; }
+.print-table th .print-bi__en,
+.print-table th .print-bi__ar { display: block; margin: 0; text-align: center; font-weight: 700; }
+.print-table thead th { border-bottom: 2px solid var(--print-rule); }
+.print-table tbody td { border-bottom: 1px solid var(--color-border); }
+.print-table--ruled th,
+.print-table--ruled td { border: 1px solid var(--print-rule); }
+/* Cells: text at the left of the cell, numbers centred. */
+.print-table td { text-align: left; }
+.print-table td.print-table__num { text-align: center; white-space: nowrap; }
+.print-table__note td { border-bottom-style: dashed; color: var(--print-muted); font-style: italic; }
+
+/* Prescription parts. */
+.print-rx-symbol {
+    font-family: var(--print-heading-font);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--print-accent);
+}
+.print-rx-body { min-height: 45vh; font-size: 1.05em; }
+.print-sheet--A5 .print-rx-body { min-height: 35vh; }
+.print-signature {
+    width: 220px;
+    margin: var(--space-6) 0 0 auto;
+    border-top: 1px solid var(--print-text);
+    padding-top: var(--space-1);
+    text-align: center;
+    font-size: var(--font-size-sm);
+}
+
+.print-footer {
+    display: grid;
+    gap: var(--space-1);
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--print-rule);
+    padding-top: var(--space-2);
+    color: var(--print-muted);
+    font-size: var(--font-size-sm);
+}
+.print-muted { color: var(--print-muted); }
+
+@media print {
+    body.print-page { background: none; }
+    .print-toolbar,
+    .no-print { display: none !important; }
+    .print-sheet,
+    .print-sheet--A5,
+    .print-sheet--Letter {
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+    }
+    .print-table tr,
+    .print-signature { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+}
