@@ -6,6 +6,7 @@
     // The public page for patients, with its own design. M7b: it follows the language switch like the rest of the
     // site, but opens in Arabic for a visitor who hasn't chosen a language. The clinic's name, tagline and phone
     // come from the clinic profile (M5d).
+    // M8a: its design is in css/home.css, with colours from the design tokens.
     Layout = null;
     if (!Context.Request.Cookies.ContainsKey(CookieRequestCultureProvider.DefaultCookieName))
         CultureInfo.CurrentUICulture = new CultureInfo(SafyaClinic.Web.Localization.AppCultures.Arabic);
@@ -34,157 +35,7 @@
     @* Branding: this public page has no shared layout, so include logo sizing explicitly. *@
     <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/branding.css" asp-append-version="true" />
-
-    <style>
-            :root {
-                --primary-violet: #5B21B6;
-                --primary-gradient: linear-gradient(135deg, #5B21B6 0%, #7C3AED 100%);
-                --accent-teal: #0D9488;
-                --accent-teal-hover: #0F766E;
-                --bg-light: #F8FAFC;
-                --text-dark: #1E293B;
-            }
-
-            body {
-                font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
-                background-color: var(--bg-light);
-                color: var(--text-dark);
-            }
-
-            /* Navbar Styling */
-            .navbar-custom {
-                background: rgba(255, 255, 255, 0.95);
-                backdrop-filter: blur(10px);
-                box-shadow: 0 4px 20px rgba(91, 33, 182, 0.08);
-            }
-
-            .brand-logo {
-                background: var(--primary-gradient);
-                color: white;
-                width: 42px;
-                height: 42px;
-                border-radius: 12px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-weight: bold;
-                font-size: 1.2rem;
-            }
-
-            /* Hero Section */
-            .hero-section {
-                background: linear-gradient(180deg, rgba(124, 58, 237, 0.05) 0%, rgba(248, 250, 252, 1) 100%);
-                padding: 60px 0;
-            }
-
-            /* The header stays at the top while scrolling but takes its own space (it used to
-               float over the page and hide the first line of the hero). Menu links (#services,
-               #videos, #contact) stop below the header. */
-            html {
-                scroll-padding-top: 9rem;
-            }
-
-            .hero-title {
-                color: var(--primary-violet);
-                font-weight: 800;
-                font-size: 2.8rem;
-            }
-
-            .btn-gradient {
-                background: var(--primary-gradient);
-                color: white;
-                border: none;
-                border-radius: 50px;
-                padding: 12px 30px;
-                font-weight: 600;
-                transition: all 0.3s ease;
-            }
-
-            .btn-gradient:hover {
-                transform: translateY(-2px);
-                box-shadow: 0 10px 20px rgba(124, 58, 237, 0.3);
-                color: white;
-            }
-
-            .btn-outline-teal {
-                border: 2px solid var(--accent-teal);
-                color: var(--accent-teal);
-                border-radius: 50px;
-                padding: 10px 28px;
-                font-weight: 600;
-            }
-
-            .btn-outline-teal:hover {
-                background-color: var(--accent-teal);
-                color: white;
-            }
-
-            /* Cards Styling */
-            .service-card {
-                border: none;
-                border-radius: 20px;
-                background: white;
-                box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-                transition: all 0.3s ease;
-                height: 100%;
-            }
-
-            .service-card:hover {
-                transform: translateY(-8px);
-                box-shadow: 0 15px 35px rgba(91, 33, 182, 0.12);
-            }
-
-            .service-icon {
-                width: 60px;
-                height: 60px;
-                border-radius: 16px;
-                background: rgba(124, 58, 237, 0.1);
-                color: var(--primary-violet);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-size: 1.5rem;
-                margin-bottom: 20px;
-            }
-
-            .badge-coming-soon {
-                background-color: rgba(13, 148, 136, 0.1);
-                color: var(--accent-teal);
-                font-size: 0.8rem;
-                padding: 6px 12px;
-                border-radius: 20px;
-            }
-
-            /* Social & Video Embeds */
-            .social-link {
-                width: 45px;
-                height: 45px;
-                border-radius: 50%;
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                color: white;
-                font-size: 1.2rem;
-                margin: 0 5px;
-                transition: transform 0.2s ease;
-            }
-
-            .social-link:hover { transform: scale(1.1); color: white; }
-            .bg-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
-            .bg-facebook { background: #1877F2; }
-
-            .video-container {
-                border-radius: 20px;
-                overflow: hidden;
-                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-                background: #fff;
-            }
-
-            footer {
-                background: #0F172A;
-                color: #94A3B8;
-            }
-    </style>
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
 </head>
 <body>
 
@@ -298,7 +149,7 @@
                 <div class="col-lg-7">
                     <div class="video-container p-3 text-center">
                         <!-- Instagram Embed Code -->
-                        <blockquote class="instagram-media" data-instgrm-permalink="@clinicInfo.Instagram" data-instgrm-version="14" style="background:#FFF; border:0; margin: 1px; max-width:540px; min-width:326px; padding:0; width:99.375%;"></blockquote>
+                        <blockquote class="instagram-media" data-instgrm-permalink="@clinicInfo.Instagram" data-instgrm-version="14"></blockquote>
                         <script async src="//www.instagram.com/embed.js"></script>
                     </div>
                 </div>

@@ -1599,3 +1599,76 @@ a.app-tabs__tab {
     display: inline-block;
     transform: scaleX(-1);
 }
+
+/* M8a: shared pieces that replaced the last inline styles. ---------------- */
+
+/* The sign-in page: brand background and a centred card. */
+.auth-backdrop {
+    padding: var(--space-8);
+    background: var(--gradient-sign-in);
+}
+
+.auth-card {
+    inline-size: 100%;
+    max-inline-size: 400px;
+    border-radius: var(--radius-xl);
+}
+
+/* Single-column form cards keep a readable width: 700px by default, with a narrow, compact and wide size. */
+.form-card {
+    max-inline-size: 700px;
+}
+
+.form-card--narrow {
+    max-inline-size: 400px;
+}
+
+.form-card--compact {
+    max-inline-size: 600px;
+}
+
+.form-card--wide {
+    max-inline-size: 800px;
+}
+
+/* A table that scrolls inside its box, with its header row kept in view. */
+.table-scroll {
+    max-block-size: 420px;
+    overflow: auto;
+}
+
+.table-scroll > table > thead {
+    position: sticky;
+    inset-block-start: 0;
+}
+
+/* Typeahead suggestions (medicine search, patient picker) open under their input and scroll. */
+.suggestion-list {
+    z-index: var(--z-suggestions);
+    max-block-size: 260px;
+    overflow-y: auto;
+}
+
+.suggestion-list--below {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+}
+
+/* The attachment preview: the dialog keeps its height while a file loads; pictures and PDFs fill it. */
+.attachment-preview__body {
+    min-block-size: 70vh;
+}
+
+.attachment-preview__image {
+    max-inline-size: 100%;
+    max-block-size: 75vh;
+    object-fit: contain;
+}
+
+.attachment-preview__frame {
+    display: block;
+    inline-size: 100%;
+    block-size: 75vh;
+    border: 0;
+}

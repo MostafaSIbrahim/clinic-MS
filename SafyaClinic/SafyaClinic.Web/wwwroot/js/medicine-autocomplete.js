@@ -19,12 +19,12 @@
 
         // Wrap the input so the suggestion list can be positioned under it.
         if (getComputedStyle(inputEl.parentElement).position === 'static') {
-            inputEl.parentElement.style.position = 'relative';
+            inputEl.parentElement.classList.add('position-relative');
         }
 
         const list = document.createElement('div');
-        list.className = 'list-group shadow-sm';
-        list.style.cssText = 'position:absolute;z-index:1050;top:100%;left:0;right:0;max-height:260px;overflow-y:auto;display:none;';
+        list.className = 'list-group shadow-sm suggestion-list suggestion-list--below';
+        list.style.display = 'none';
         inputEl.parentElement.appendChild(list);
         inputEl.setAttribute('autocomplete', 'off');
 

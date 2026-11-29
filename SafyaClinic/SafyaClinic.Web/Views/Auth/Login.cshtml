@@ -5,9 +5,8 @@
     ViewData["Title"] = "Login";
 }
 
-<div class="min-vh-100 d-flex align-items-center justify-content-center"
-     style="background: radial-gradient(circle at 15% 15%, #7C3AED 0%, #5B21B6 42%, #171223 100%); padding: 2rem;">
-    <div class="card shadow-lg border-0" style="width: 100%; max-width: 400px; border-radius: 20px;">
+<div class="min-vh-100 d-flex align-items-center justify-content-center auth-backdrop">
+    <div class="card shadow-lg border-0 auth-card">
         <div class="card-body p-4 p-md-5">
             <div class="d-flex justify-content-end mb-2"><partial name="_LanguageSwitch" /></div>
             <div class="text-center mb-4">
@@ -24,7 +23,6 @@
             }
             <form asp-controller="Auth" asp-action="Login" asp-route-returnUrl="@ViewBag.ReturnUrl" method="post">
                 @Html.AntiForgeryToken()
-                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" style="display:none"></div>
                 @if (!ViewData.ModelState.IsValid)
                 {
                     <div class="alert alert-danger py-2">
