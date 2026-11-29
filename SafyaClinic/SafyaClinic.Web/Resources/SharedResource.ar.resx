@@ -2655,4 +2655,19 @@
   <data name="The name, address and phones printed on prescriptions and lab slips." xml:space="preserve">
     <value>الاسم والعنوان والهواتف المطبوعة على الروشتات وطلبات التحاليل.</value>
   </data>
+  <data name="Apply" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="Dosage (per dose)" xml:space="preserve">
+    <value>الجرعة (لكل مرة)</value>
+  </data>
+  <data name="Frequency (times / day)" xml:space="preserve">
+    <value>التكرار (مرات / يوم)</value>
+  </data>
+  <data name="Duration (D / W / M)" xml:space="preserve">
+    <value>المدة (يوم / أسبوع / شهر)</value>
+  </data>
+  <data name="Route (how taken)" xml:space="preserve">
+    <value>طريقة الاستخدام</value>
+  </data>
 </root>

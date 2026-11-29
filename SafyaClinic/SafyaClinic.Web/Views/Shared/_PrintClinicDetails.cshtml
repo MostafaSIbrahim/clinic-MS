@@ -1,14 +1,15 @@
 @model SafyaClinic.Application.Settings.ClinicProfileDto
 @*
-    M5d: the clinic's details at the top of a printout, from the clinic profile. Each line shows the English and,
-    when filled in, the Arabic, whatever the language of the person printing.
+    M5d: the clinic's details at the top of a printout, from the clinic profile.
+    M6a: each line shows the English at the left and, when filled in, the Arabic at the right, facing each other;
+    the phones and email are centred between them.
 *@
 @{
     void Line(string css, string? en, string? ar)
     {
         if (string.IsNullOrWhiteSpace(en) && string.IsNullOrWhiteSpace(ar)) return;
         <div class="@css">
-            @if (!string.IsNullOrWhiteSpace(en)) { <span lang="en" dir="ltr">@en</span> }
+            <span lang="en" dir="ltr">@en</span>
             @if (!string.IsNullOrWhiteSpace(ar)) { <span class="print-clinic__ar" lang="ar" dir="rtl">@ar</span> }
         </div>
     }
@@ -21,6 +22,6 @@
     @{ Line("print-clinic__line", Model.AddressEn, Model.AddressAr); }
     @if (contacts.Count > 0)
     {
-        <div class="print-clinic__line" dir="ltr">@string.Join(" · ", contacts)</div>
+        <div class="print-clinic__line print-clinic__line--centre" dir="ltr">@string.Join(" · ", contacts)</div>
     }
 </div>

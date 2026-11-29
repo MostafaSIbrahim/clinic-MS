@@ -122,6 +122,18 @@ test('pilot visit: book, check in, consult, prescribe, complete, collect, write 
         await dpage.getByRole('button', { name: 'Save Prescription' }).click();
         await expectMovedTo(dpage, /tab=prescriptions/, 'Saving the prescription');
         await expect(dpage.getByRole('tabpanel')).toContainText('Prescription #');
+        // M6a: the printout on the shared print layout, at A4 and A5. Its toolbar is not printed.
+        const printUrl = await dpage.locator('a[href*="PrintPrescription"]').first().getAttribute('href');
+        const rx = await dpage.context().newPage();
+        await rx.goto(printUrl);
+        await expect(rx.locator('.print-sheet')).toContainText('Prescription #');
+        await checkA11y(rx, 'Prescription printout, A4');
+        await rx.goto(`${printUrl}&paperSize=A5&design=modern`);
+        await expect(rx.locator('.print-sheet--A5')).toBeVisible();
+        await checkA11y(rx, 'Prescription printout, A5');
+        await rx.emulateMedia({ media: 'print' });
+        await expect(rx.locator('.print-toolbar')).toBeHidden();
+        await rx.close();
     });
 
     await test.step('Doctor completes the visit', async () => {
