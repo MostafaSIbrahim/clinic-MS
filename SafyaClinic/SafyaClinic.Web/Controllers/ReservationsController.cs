@@ -364,33 +364,37 @@ public class ReservationsController : BaseController
             nameof(Index));
     }
 
+    // M6b: the old address of the reservation history report opens the visit history printout.
     [HttpGet]
-    public async Task<IActionResult> PatientReservationHistoryReport(int patientId)
+    public IActionResult PatientReservationHistoryReport(int patientId) =>
+        RedirectToAction(nameof(VisitHistory), new { patientId });
+
+    /// <summary>
+    /// M6b: the patient's visit history as a bilingual printout, optionally between two dates. Amounts are shown
+    /// only to people who may see payments (Payments.View); others see each visit's payment state without them.
+    /// </summary>
+    [HttpGet]
+    public async Task<IActionResult> VisitHistory(int patientId, DateTime? from = null, DateTime? to = null)
     {
         if (patientId <= 0)
-        {
-            return BadRequest("معرف المريض غير صالح.");
-        }
+            return BadRequest("The patient number is not valid.");
 
         var patientResult = await _patientService.GetPatientByIdAsync(patientId);
-        if (patientResult == null || !patientResult.IsSuccess || patientResult.Data == null)
-        {
-            return NotFound("لم يتم العثور على بيانات المريض.");
-        }
+        if (patientResult is not { IsSuccess: true, Data: not null })
+            return NotFound("The patient was not found.");
 
-        var reservationsResult =
-     await _reservationService.GetPatientReservationHistoryAsync(patientId);
-
-        if (!reservationsResult.IsSuccess || reservationsResult.Data is null)
+        var history = await _reservationService.GetVisitHistoryAsync(patientId, from, to);
+        if (!history.IsSuccess || history.Data is null)
         {
-            Error("Could not load reservation history.");
-            return RedirectToAction(
-                "Details", "Patients", new { id = patientId });
+            Error(history.Errors.FirstOrDefault() ?? "Could not load the visit history.");
+            return RedirectToAction("Details", "Patients", new { id = patientId, tab = "visits" });
         }
 
         ViewBag.Patient = patientResult.Data;
-        return View(reservationsResult.Data);
+        ViewBag.ShowAmounts = await CanAsync(Permissions.Payments.View);
+        return View(history.Data);
     }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     [RequirePermission(Permissions.Reservations.CheckIn)]

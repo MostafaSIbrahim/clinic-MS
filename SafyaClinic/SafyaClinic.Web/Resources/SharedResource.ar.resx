@@ -2670,4 +2670,43 @@
   <data name="Route (how taken)" xml:space="preserve">
     <value>طريقة الاستخدام</value>
   </data>
+  <data name="All visits" xml:space="preserve">
+    <value>كل الزيارات</value>
+  </data>
+  <data name="Back to the patient" xml:space="preserve">
+    <value>العودة إلى المريض</value>
+  </data>
+  <data name="Balance due" xml:space="preserve">
+    <value>رصيد مستحق</value>
+  </data>
+  <data name="Charged" xml:space="preserve">
+    <value>المستحق</value>
+  </data>
+  <data name="Free" xml:space="preserve">
+    <value>مجانية</value>
+  </data>
+  <data name="No visits in this period." xml:space="preserve">
+    <value>لا توجد زيارات في هذه الفترة.</value>
+  </data>
+  <data name="Not charged" xml:space="preserve">
+    <value>بدون رسوم</value>
+  </data>
+  <data name="Not due yet" xml:space="preserve">
+    <value>لم تستحق بعد</value>
+  </data>
+  <data name="Payment" xml:space="preserve">
+    <value>الدفع</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>الفترة</value>
+  </data>
+  <data name="Visit history" xml:space="preserve">
+    <value>سجل الزيارات</value>
+  </data>
+  <data name="Visit type" xml:space="preserve">
+    <value>نوع الزيارة</value>
+  </data>
+  <data name="Print visit history" xml:space="preserve">
+    <value>طباعة سجل الزيارات</value>
+  </data>
 </root>

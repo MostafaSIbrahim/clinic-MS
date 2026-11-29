@@ -155,6 +155,7 @@ Reservations.Queue GET: Admin Doctor Reception ReceptionAdmin ClinicAdmin
 Reservations.StartConsultation POST: Admin Doctor
 Reservations.Today ANY: Admin Doctor Nutritionist Reception ReceptionAdmin ClinicAdmin
 Reservations.UpdateStatus POST: Admin Doctor Nutritionist Reception ReceptionAdmin ClinicAdmin
+Reservations.VisitHistory GET: Admin Doctor Nutritionist Reception ReceptionAdmin ClinicAdmin
 Schedules.AddDate POST: signed-in
 Schedules.Edit GET: signed-in
 Schedules.Edit POST: signed-in

@@ -17,7 +17,8 @@ public interface IReservationService
 
     /// <summary>P2c: moves an upcoming booking to another free time of the same doctor (optionally another clinic).</summary>
     Task<ServiceResult> MoveReservationAsync(int reservationId, int clinicId, DateTime date, TimeSpan time, int actingUserId);
-    Task<ServiceResult<List<ReservationDto>>> GetPatientReservationHistoryAsync(int patientId);
+    /// <summary>M6b: a patient's visits (optionally between two clinic dates) with their payment state, for the visit history printout.</summary>
+    Task<ServiceResult<VisitHistoryDto>> GetVisitHistoryAsync(int patientId, DateTime? from = null, DateTime? to = null);
     Task<ServiceResult<AppointmentBoardDto>> GetAppointmentBoardAsync(
     DateTime date,
     int? doctorId = null,
