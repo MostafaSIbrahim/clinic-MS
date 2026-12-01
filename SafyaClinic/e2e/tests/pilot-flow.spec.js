@@ -124,6 +124,7 @@ test('pilot visit: book, check in, consult, prescribe, complete, collect, write 
         await expect(dpage.getByRole('tabpanel')).toContainText('Prescription #');
         // M6a: the printout on the shared print layout, at A4 and A5. Its toolbar is not printed.
         const printUrl = await dpage.locator('a[href*="PrintPrescription"]').first().getAttribute('href');
+        screens['Printout: prescription'] = printUrl;   // M8c: checked in Arabic too
         const rx = await dpage.context().newPage();
         await rx.goto(printUrl);
         await expect(rx.locator('.print-sheet')).toContainText('Prescription #');
@@ -163,6 +164,7 @@ test('pilot visit: book, check in, consult, prescribe, complete, collect, write 
         await expectMovedTo(dpage, /\/Analysis\/PrintRequestSlip/, 'Requesting the analysis');
         await expect(dpage.locator('h1')).toContainText('Laboratory analysis request');
         await checkA11y(dpage, 'Lab request slip');
+        screens['Printout: lab slip'] = new URL(dpage.url()).pathname + new URL(dpage.url()).search;
         await dpage.goto(`/Patients/Details/${patientId}?tab=lab`);
         await dpage.locator('main').getByRole('link', { name: /^Open\s+Blood Test/ }).first().click();
         await expect(dpage).toHaveURL(/\/Analysis\/Details\/\d+/);
@@ -222,6 +224,15 @@ test('pilot visit: book, check in, consult, prescribe, complete, collect, write 
         screens['Add patient source'] = '/PatientSources/Create';
         // M5d: the clinic profile.
         screens['Clinic profile'] = '/ClinicProfile';
+        // M8c: the remaining front-desk and account screens.
+        screens['Patients'] = '/Patients';
+        screens['Register patient'] = '/Patients/Create';
+        screens['Edit patient'] = `/Patients/EditBasic/${patientId}`;
+        screens['Edit medical details'] = `/Patients/EditMedical/${patientId}`;
+        screens['Reservations'] = '/Reservations';
+        screens['New reservation'] = `/Reservations/Create?patientId=${patientId}`;
+        screens['Follow-ups'] = '/FollowUps';
+        screens['Change password'] = '/Auth/ChangePassword';
         await checkA11y(page, 'Patient payments');
         // Icon fonts can add a character to a link's name, so match the end of it.
         const collect = page.locator('main').getByRole('link', { name: /Collect$/ }).first();
@@ -244,12 +255,14 @@ test('pilot visit: book, check in, consult, prescribe, complete, collect, write 
         await expect(receipt.locator('.print-receipt-amount')).toContainText('500.00 EGP');
         await expect(receipt.locator('.print-sheet--A5')).toBeVisible();
         await checkA11y(receipt, 'Payment receipt');
+        screens['Printout: receipt'] = receiptUrl;
+        screens['Printout: payment history'] = receiptUrl.replace('/Receipt', '/PrintHistory');
         // M6c: the same payment's history as a printout.
         await receipt.goto(receiptUrl.replace('/Receipt', '/PrintHistory'));
         await expect(receipt.locator('h1')).toContainText('Payment history');
         await checkA11y(receipt, 'Payment history printout');
         await receipt.close();
-        await expect(page.locator('main').getByRole('link', { name: /Write off$/ })).toHaveCount(0);   // the front desk can't write off
+        await expect(page.locator('main').getByRole('link', { name: /Write off balance$/ })).toHaveCount(0);   // the front desk can't write off
     });
 
     const supervisor = await newSession(browser, USERS.supervisor);
@@ -261,13 +274,13 @@ test('pilot visit: book, check in, consult, prescribe, complete, collect, write 
         await expect(spage.getByRole('link', { name: 'Book appointment' })).toBeVisible();
         await expect(spage.locator('main').getByRole('link', { name: new RegExp(`^${patientName}$`) })).toBeVisible();
         await spage.goto(`/Payments/PatientSummary?patientId=${patientId}`);
-        await spage.locator('main').getByRole('link', { name: /Write off$/ }).first().click();
+        await spage.locator('main').getByRole('link', { name: /Write off balance$/ }).first().click();
         await checkA11y(spage, 'Write off balance');
         await spage.locator('select[name="Reason"]').selectOption('Discount');
-        await spage.getByRole('button', { name: 'Write off', exact: true }).click();
+        await spage.getByRole('button', { name: 'Write off balance', exact: true }).click();
         await expect(spage.locator('body')).toContainText('written off for reservation');
         await expect(spage.locator('main')).toContainText('Written off');
-        await expect(spage.locator('main').getByRole('link', { name: /Write off$/ })).toHaveCount(0);   // nothing left to write off
+        await expect(spage.locator('main').getByRole('link', { name: /Write off balance$/ })).toHaveCount(0);   // nothing left to write off
     });
 
     await test.step('Supervisor prints the visit history: the visit shows as written off', async () => {
@@ -276,6 +289,7 @@ test('pilot visit: book, check in, consult, prescribe, complete, collect, write 
         await expect(spage.locator('h1')).toContainText('Visit history');
         await expect(spage.locator('.print-table')).toContainText('Written off');
         await checkA11y(spage, 'Visit history');
+        screens['Printout: visit history'] = `/Reservations/VisitHistory?patientId=${patientId}`;
         // The old address lands on it.
         await spage.goto(`/Reservations/PatientReservationHistoryReport?patientId=${patientId}`);
         await expect(spage).toHaveURL(/\/Reservations\/VisitHistory/);
@@ -369,15 +383,22 @@ test('pilot screens at 1366, 1024 and 390 px', async ({ browser }) => {
     for (const width of [1366, 1024, 390]) {
         await admin.page.setViewportSize({ width, height: width === 390 ? 844 : 768 });
         for (const [name, path] of Object.entries(visited)) {
+            if (isPrintout(name) && width !== 1366) continue;
             await admin.page.goto(path);
             // M7d: a picture of each screen in English (and in Arabic below), for the right-to-left checklist.
             if (width === 1366) await admin.page.screenshot({ path: screenshotPath(name, 'en'), fullPage: true });
-            await checkNoSidewaysScroll(admin.page, name);
+            if (!isPrintout(name)) await checkNoSidewaysScroll(admin.page, name);
             await checkA11y(admin.page, `${name} @${width}`);
         }
     }
     await admin.context.close();
 });
+
+// M8c: printouts are paper-sized sheets laid out left to right in both languages (English left, Arabic right), so
+// they get the accessibility check and a screenshot once, at full width, but no right-to-left or narrow-screen checks.
+function isPrintout(name) {
+    return name.startsWith('Printout: ');
+}
 
 // M7d: screenshots go with the test results (results/screens), named after the screen and the language.
 function screenshotPath(name, language) {
@@ -398,9 +419,14 @@ test('pilot screens in Arabic at 1366, 1024 and 390 px', async ({ browser }) => 
         for (const width of [1366, 1024, 390]) {
             await page.setViewportSize({ width, height: width === 390 ? 844 : 768 });
             for (const [name, path] of Object.entries(visited)) {
+                if (isPrintout(name) && width !== 1366) continue;
                 await page.goto(path);
-                await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
                 if (width === 1366) await page.screenshot({ path: screenshotPath(name, 'ar'), fullPage: true });
+                if (isPrintout(name)) {
+                    await checkA11y(page, `${name} (Arabic)`);
+                    continue;
+                }
+                await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
                 await checkNoSidewaysScroll(page, `${name} (Arabic)`);
                 await checkA11y(page, `${name} (Arabic) @${width}`);
             }

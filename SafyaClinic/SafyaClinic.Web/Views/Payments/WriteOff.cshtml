@@ -33,7 +33,7 @@
             <app-field asp-for="Note" label="@T["Note"].Value" type="textarea" rows="2" hint="@T["Required when the reason is Other."].Value" />
 
             <div class="form-actions">
-                <button type="submit" class="btn btn-warning">@T["Write off"]</button>
+                <button type="submit" class="btn btn-warning">@T["Write off balance"]</button>
                 <a asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId" asp-route-tab="payments" class="btn btn-outline-secondary">@T["Back to payments"]</a>
             </div>
         </form>

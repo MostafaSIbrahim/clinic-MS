@@ -362,7 +362,7 @@ public class PatientRecordService : IPatientRecordService
                 DoctorId = r.DoctorId,
                 DoctorName = r.Doctor.FullName,
                 Category = r.Category.ToString(),
-                FollowUpDate = r.FollowUpDate.Value
+                FollowUpDate = r.FollowUpDate!.Value
             })
             .FirstOrDefaultAsync();
 
@@ -907,7 +907,7 @@ public class PatientRecordService : IPatientRecordService
                 DoctorId = r.DoctorId,
                 DoctorName = r.Doctor.FullName,
 
-                FollowUpDate = r.FollowUpDate.Value,
+                FollowUpDate = r.FollowUpDate!.Value,
                 OriginalReservationId = r.ReservationId
             })
             .ToListAsync();
