@@ -1380,9 +1380,6 @@
   <data name="Up to the remaining balance. Write off part of it to leave the rest to collect." xml:space="preserve">
     <value>حتى المبلغ المتبقي. أعفِ جزءًا منه ليبقى الباقي للتحصيل.</value>
   </data>
-  <data name="Write off" xml:space="preserve">
-    <value>إعفاء</value>
-  </data>
   <data name="Write off balance" xml:space="preserve">
     <value>إعفاء من المتبقي</value>
   </data>

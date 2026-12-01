@@ -494,7 +494,7 @@ public class ReservationService : IReservationService
                 HasCollectibleBalance =
                 (r.QueueStatus == PatientQueueStatus.InConsultation ||
                  r.QueueStatus == PatientQueueStatus.Finished) &&
-                r.Status.StatusName != "Cancelled" &&
+                r.Status!.StatusName != "Cancelled" &&
                 r.Status.StatusName != "NoShow" &&
                 (r.TotalAmount ?? 0m) >
                     (r.Payments.AsQueryable()
@@ -541,7 +541,7 @@ public class ReservationService : IReservationService
                 HasCollectibleBalance =
                 (r.QueueStatus == PatientQueueStatus.InConsultation ||
                  r.QueueStatus == PatientQueueStatus.Finished) &&
-                r.Status.StatusName != "Cancelled" &&
+                r.Status!.StatusName != "Cancelled" &&
                 r.Status.StatusName != "NoShow" &&
                 (r.TotalAmount ?? 0m) >
                     (r.Payments.AsQueryable()

@@ -1,0 +1,9 @@
+<Project>
+  <!-- M8c: the build has no warnings, and a new one stops it, so it is fixed when it appears.
+       NuGet's security notices about packages (NU190x) stay warnings: they can appear at any time without a code change,
+       and they are handled by updating the package, not by failing every build. -->
+  <PropertyGroup>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1900;NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+  </PropertyGroup>
+</Project>

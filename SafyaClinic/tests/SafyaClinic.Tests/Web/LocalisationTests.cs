@@ -51,7 +51,23 @@ public class LocalisationTests
         Assert.Contains("Sign out", keys);
         Assert.Contains("Yes, continue", keys);
         Assert.Contains("Showing {0}–{1} of {2}", keys);
-        Assert.Empty(keys.Where(k => !arabic.ContainsKey(k)));
+        Assert.DoesNotContain(keys, k => !arabic.ContainsKey(k));
+    }
+
+    // M8c: the resource build treats keys that differ only in capitals as one, keeps the first and drops the
+    // rest, so the dropped text showed in English on Arabic pages ("Write Off" and "Write off").
+    [Fact]
+    public void No_two_Arabic_keys_differ_only_in_capitals()
+    {
+        var duplicates = XDocument.Load(Path.Combine(WebProject(), "Resources", "SharedResource.ar.resx"))
+            .Root!.Elements("data")
+            .Select(d => (string)d.Attribute("name")!)
+            .GroupBy(k => k, StringComparer.OrdinalIgnoreCase)
+            .Where(g => g.Count() > 1)
+            .Select(g => string.Join(" / ", g))
+            .ToList();
+
+        Assert.Empty(duplicates);
     }
 
     [Fact]
@@ -69,7 +85,7 @@ public class LocalisationTests
     {
         var arabic = Arabic();
         var words = new[] { "Search", "Clear", "Male", "Female" };
-        Assert.Empty(words.Where(w => !arabic.ContainsKey(w)));
+        Assert.DoesNotContain(words, w => !arabic.ContainsKey(w));
     }
 
     [Fact]
