@@ -49,4 +49,23 @@ public class LocalAssetsTests
     {
         Assert.True(File.Exists(Path.Combine(WebProject(), "wwwroot", path)), path);
     }
+
+    // M8b: only the third-party files the app loads are kept. Every script and style sheet under lib/ is loaded by
+    // a page; licences, source maps and fonts are kept alongside them.
+    [Fact]
+    public void Every_third_party_script_and_style_sheet_is_loaded_by_a_page()
+    {
+        var web = WebProject();
+        var pages = string.Join("\n", Directory.EnumerateFiles(Path.Combine(web, "Views"), "*.cshtml", SearchOption.AllDirectories)
+            .Select(File.ReadAllText));
+        var lib = Path.Combine(web, "wwwroot", "lib");
+
+        var unused = Directory.EnumerateFiles(lib, "*.*", SearchOption.AllDirectories)
+            .Where(f => f.EndsWith(".js", StringComparison.Ordinal) || f.EndsWith(".css", StringComparison.Ordinal))
+            .Select(f => "lib/" + Path.GetRelativePath(lib, f).Replace('\\', '/'))
+            .Where(path => !pages.Contains(path, StringComparison.Ordinal))
+            .ToList();
+
+        Assert.Empty(unused);
+    }
 }

@@ -132,12 +132,6 @@ a:hover { color: var(--brand-primary-dark); }
     flex: 0 0 auto;
 }
 
-#sidebar .brand-title {
-    color: var(--brand-ink) !important;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-}
-
 #sidebar .nav-section-label {
     font-size: 0.68rem;
     font-weight: 700;
@@ -182,10 +176,6 @@ a:hover { color: var(--brand-primary-dark); }
 }
 
 #sidebar .nav-link.active i { color: var(--color-on-primary); }
-
-#sidebar .sidebar-footer {
-    border-top: 1px solid var(--border-soft);
-}
 
 /* ── Top header ───────────────────────────────────────────── */
 header.topbar {
@@ -370,8 +360,7 @@ hr { border-color: var(--border-soft); }
 /*responsive Design*/
 /* Shared responsive application layout */
 
-.app-content,
-.min-width-0 {
+.app-content {
     min-width: 0;
 }
 
@@ -397,10 +386,6 @@ main.app-main {
     overflow-y: auto;
     overscroll-behavior: contain;
 }
-
-    #sidebar > .sidebar-footer {
-        margin-top: auto;
-    }
 
     #sidebar .nav-link {
         min-height: 44px;
@@ -632,9 +617,6 @@ main.app-main {
     }
 }
 
-.wrap-anywhere {
-    overflow-wrap: anywhere;
-}
 .payment-form-card {
     max-width: 46rem;
 }

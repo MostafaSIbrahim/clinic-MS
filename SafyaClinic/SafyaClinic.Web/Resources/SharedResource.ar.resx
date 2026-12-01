@@ -21,9 +21,6 @@
   <data name="Patients" xml:space="preserve">
     <value>المرضى</value>
   </data>
-  <data name="Appointment Board" xml:space="preserve">
-    <value>لوحة المواعيد</value>
-  </data>
   <data name="Reservations" xml:space="preserve">
     <value>الحجوزات</value>
   </data>
@@ -179,9 +176,6 @@
   </data>
   <data name="Sign in to your account" xml:space="preserve">
     <value>سجّل الدخول إلى حسابك</value>
-  </data>
-  <data name="Phone Number" xml:space="preserve">
-    <value>رقم الهاتف</value>
   </data>
   <data name="Password" xml:space="preserve">
     <value>كلمة المرور</value>
@@ -924,9 +918,6 @@
   <data name="Edit medical information" xml:space="preserve">
     <value>تعديل البيانات الطبية</value>
   </data>
-  <data name="Reservation history report" xml:space="preserve">
-    <value>تقرير سجل الحجوزات</value>
-  </data>
   <data name="Not recorded" xml:space="preserve">
     <value>غير مسجل</value>
   </data>
@@ -1244,9 +1235,6 @@
   </data>
   <data name="Chosen when collecting" xml:space="preserve">
     <value>تُختار عند التحصيل</value>
-  </data>
-  <data name="Collect Payment" xml:space="preserve">
-    <value>تحصيل الدفعة</value>
   </data>
   <data name="Collect payment" xml:space="preserve">
     <value>تحصيل دفعة</value>
@@ -1827,9 +1815,6 @@
   <data name="Injection" xml:space="preserve">
     <value>حقنة</value>
   </data>
-  <data name="Items from other weeks (given early or late)" xml:space="preserve">
-    <value>عناصر من أسابيع أخرى (أُعطيت مبكرًا أو متأخرًا)</value>
-  </data>
   <data name="Lab result {0}" xml:space="preserve">
     <value>نتيجة التحليل {0}</value>
   </data>
@@ -1869,9 +1854,6 @@
   <data name="Nothing recorded." xml:space="preserve">
     <value>لم يُسجَّل شيء.</value>
   </data>
-  <data name="Planned: {0} {1}" xml:space="preserve">
-    <value>المخطط: {0} {1}</value>
-  </data>
   <data name="Poor" xml:space="preserve">
     <value>ضعيف</value>
   </data>
@@ -1895,15 +1877,6 @@
   </data>
   <data name="Side effects" xml:space="preserve">
     <value>الآثار الجانبية</value>
-  </data>
-  <data name="The package plans nothing for week {0}." xml:space="preserve">
-    <value>لا تخطط الباقة شيئًا للأسبوع {0}.</value>
-  </data>
-  <data name="This package has no injections or vitamins." xml:space="preserve">
-    <value>لا تحتوي هذه الباقة على حقن أو فيتامينات.</value>
-  </data>
-  <data name="Tick each item given and check the quantity." xml:space="preserve">
-    <value>اختر كل عنصر أُعطي وتحقق من الكمية.</value>
   </data>
   <data name="Vitamin" xml:space="preserve">
     <value>فيتامين</value>
@@ -3693,39 +3666,6 @@
   <data name="The patient has another active enrollment, so this completed one can't be reopened by deleting its last week." xml:space="preserve">
     <value>للمريض اشتراك نشط آخر، لذا لا يمكن إعادة فتح هذا الاشتراك المكتمل بحذف أسبوعه الأخير.</value>
   </data>
-  <data name="Injection type not found." xml:space="preserve">
-    <value>نوع الحقنة غير موجود.</value>
-  </data>
-  <data name="Injection name is required." xml:space="preserve">
-    <value>اسم الحقنة مطلوب.</value>
-  </data>
-  <data name="Unit is required." xml:space="preserve">
-    <value>الوحدة مطلوبة.</value>
-  </data>
-  <data name="An injection type with this name already exists." xml:space="preserve">
-    <value>يوجد نوع حقنة بهذا الاسم بالفعل.</value>
-  </data>
-  <data name="This injection type is used by existing nutrition packages, so it was deactivated instead of deleted." xml:space="preserve">
-    <value>نوع الحقنة مستخدم في باقات تغذية، لذا تم إيقافه بدلًا من حذفه.</value>
-  </data>
-  <data name="Injection type deleted." xml:space="preserve">
-    <value>تم حذف نوع الحقنة.</value>
-  </data>
-  <data name="Vitamin type not found." xml:space="preserve">
-    <value>نوع الفيتامين غير موجود.</value>
-  </data>
-  <data name="Vitamin name is required." xml:space="preserve">
-    <value>اسم الفيتامين مطلوب.</value>
-  </data>
-  <data name="A vitamin type with this name already exists." xml:space="preserve">
-    <value>يوجد نوع فيتامين بهذا الاسم بالفعل.</value>
-  </data>
-  <data name="This vitamin type is used by existing nutrition packages, so it was deactivated instead of deleted." xml:space="preserve">
-    <value>نوع الفيتامين مستخدم في باقات تغذية، لذا تم إيقافه بدلًا من حذفه.</value>
-  </data>
-  <data name="Vitamin type deleted." xml:space="preserve">
-    <value>تم حذف نوع الفيتامين.</value>
-  </data>
   <data name="Choose English or Arabic." xml:space="preserve">
     <value>اختر الإنجليزية أو العربية.</value>
   </data>
@@ -4518,12 +4458,6 @@
   <data name="Follow-up deleted. The enrollment is active again." xml:space="preserve">
     <value>تم حذف المتابعة. عاد الاشتراك نشطًا.</value>
   </data>
-  <data name="Injection type created." xml:space="preserve">
-    <value>تم إنشاء نوع الحقنة.</value>
-  </data>
-  <data name="Injection type updated." xml:space="preserve">
-    <value>تم تحديث نوع الحقنة.</value>
-  </data>
   <data name="Items can only be planned for the weeks still to come." xml:space="preserve">
     <value>لا يمكن التخطيط للعناصر إلا للأسابيع القادمة.</value>
   </data>
@@ -4532,12 +4466,6 @@
   </data>
   <data name="This enrollment is cancelled; its follow-ups can't be changed." xml:space="preserve">
     <value>هذا الاشتراك ملغى؛ لا يمكن تغيير متابعاته.</value>
-  </data>
-  <data name="Vitamin type created." xml:space="preserve">
-    <value>تم إنشاء نوع الفيتامين.</value>
-  </data>
-  <data name="Vitamin type updated." xml:space="preserve">
-    <value>تم تحديث نوع الفيتامين.</value>
   </data>
   <data name="The password and its confirmation do not match." xml:space="preserve">
     <value>كلمة المرور وتأكيدها غير متطابقين.</value>

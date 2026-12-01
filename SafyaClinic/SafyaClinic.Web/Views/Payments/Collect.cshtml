@@ -46,7 +46,7 @@
             <app-field asp-for="Notes" label="@T["Notes"].Value" type="textarea" rows="2" />
 
             <div class="form-actions">
-                <button type="submit" class="btn btn-success">@T["Collect Payment"]</button>
+                <button type="submit" class="btn btn-success">@T["Collect payment"]</button>
                 <a asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId" asp-route-tab="payments" class="btn btn-outline-secondary">@T["Back to payments"]</a>
                 @* P6b: not paying? Excuse the balance instead, with a reason. *@
                 @if (Model.ReservationId.HasValue && await Can.HasAsync(Permissions.Payments.WriteOff))
