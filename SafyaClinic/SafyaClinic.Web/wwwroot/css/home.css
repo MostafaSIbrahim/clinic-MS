@@ -1,0 +1,150 @@
+/* ==========================================================================
+   Safya Clinic — public home page (M8a)
+   The page's own design, moved out of the view. Colours come from the design
+   tokens (tokens.css loads first); the look is unchanged except that the teal
+   is now the brand accent and the footer uses the brand's dark surface.
+   ========================================================================== */
+
+body {
+    font-family: var(--font-arabic);
+    background-color: var(--color-bg-page);
+    color: var(--color-text);
+}
+
+/* The header stays at the top while scrolling but takes its own space. Menu links (#services, #videos,
+   #contact) stop below the header. */
+html {
+    scroll-padding-top: 9rem;
+}
+
+/* Navbar */
+.navbar-custom {
+    background: color-mix(in srgb, var(--color-surface) 95%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+/* Hero */
+.hero-section {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-brand-bright) 5%, transparent) 0%, var(--color-bg-page) 100%);
+    padding: 60px 0;
+}
+
+.hero-title {
+    color: var(--color-primary);
+    font-weight: 800;
+    font-size: 2.8rem;
+}
+
+/* Buttons */
+.btn-gradient {
+    background: var(--gradient-brand);
+    color: var(--color-on-primary);
+    border: none;
+    border-radius: var(--radius-pill);
+    padding: 12px 30px;
+    font-weight: var(--font-weight-semibold);
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px color-mix(in srgb, var(--color-brand-bright) 30%, transparent);
+    color: var(--color-on-primary);
+}
+
+.btn-outline-teal {
+    border: 2px solid var(--color-accent);
+    color: var(--color-accent);
+    border-radius: var(--radius-pill);
+    padding: 10px 28px;
+    font-weight: var(--font-weight-semibold);
+}
+
+.btn-outline-teal:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+/* Cards */
+.service-card {
+    border: none;
+    border-radius: var(--radius-xl);
+    background: var(--color-surface);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--color-text) 3%, transparent);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+
+.service-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--color-brand-bright) 10%, transparent);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.badge-coming-soon {
+    background-color: var(--color-accent-subtle);
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: var(--radius-xl);
+}
+
+/* Social links */
+.social-link {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-inverse);
+    font-size: 1.2rem;
+    margin: 0 5px;
+    transition: transform 0.2s ease;
+}
+
+.social-link:hover {
+    transform: scale(1.1);
+    color: var(--color-text-inverse);
+}
+
+.bg-instagram { background: var(--social-instagram); }
+.bg-facebook { background: var(--social-facebook); }
+
+/* Instagram post */
+.video-container {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--color-text) 10%, transparent);
+    background: var(--color-surface);
+}
+
+.video-container .instagram-media {
+    background: var(--color-surface);
+    border: 0;
+    margin: 1px;
+    max-width: 540px;
+    min-width: 326px;
+    padding: 0;
+    width: 99.375%;
+}
+
+/* Footer */
+footer {
+    background: var(--color-surface-inverse);
+    color: var(--color-text-inverse-muted);
+}

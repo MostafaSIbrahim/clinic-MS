@@ -27,17 +27,9 @@ public interface INutritionService
     /// <summary>M4d: the follow-up form's lines: this week, the coming weeks' plan, and the item lists.</summary>
     Task<ServiceResult<FollowUpFormDto>> GetFollowUpFormAsync(int enrollmentId, int? followUpId, RecordFollowUpDto? posted = null);
 
-    // ── Injection Type catalog (feature 5) ────────────────────
+    // ── Injection Type catalog (feature 5); editing is in the catalogue editor (M5a) ──
     Task<ServiceResult<IEnumerable<InjectionTypeDto>>> GetInjectionTypesAsync(bool includeInactive = false);
-    Task<ServiceResult<InjectionTypeDto>> GetInjectionTypeByIdAsync(int id);
-    Task<ServiceResult<InjectionTypeDto>> CreateInjectionTypeAsync(CreateInjectionTypeDto request);
-    Task<ServiceResult<InjectionTypeDto>> UpdateInjectionTypeAsync(int id, UpdateInjectionTypeDto request);
-    Task<ServiceResult> DeleteInjectionTypeAsync(int id);
 
-    // ── Vitamin Type catalog (feature 6) ───────────────────────
+    // ── Vitamin Type catalog (feature 6); editing is in the catalogue editor (M5a) ──
     Task<ServiceResult<IEnumerable<VitaminTypeDto>>> GetVitaminTypesAsync(bool includeInactive = false);
-    Task<ServiceResult<VitaminTypeDto>> GetVitaminTypeByIdAsync(int id);
-    Task<ServiceResult<VitaminTypeDto>> CreateVitaminTypeAsync(CreateVitaminTypeDto request);
-    Task<ServiceResult<VitaminTypeDto>> UpdateVitaminTypeAsync(int id, UpdateVitaminTypeDto request);
-    Task<ServiceResult> DeleteVitaminTypeAsync(int id);
 }

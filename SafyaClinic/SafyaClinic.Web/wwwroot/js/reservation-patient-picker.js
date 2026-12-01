@@ -10,8 +10,7 @@
         .replace(/\{(\d)\}/g, (_, i) => values[Number(i)] ?? '');
     const list = document.createElement('div');
     list.id = 'patientSearchResults';
-    list.className = 'list-group shadow-sm position-absolute w-100';
-    list.style.cssText = 'z-index:1050;max-height:260px;overflow-y:auto';
+    list.className = 'list-group shadow-sm position-absolute w-100 suggestion-list';
     list.setAttribute('role', 'listbox');
     list.setAttribute('aria-label', text('textMatching', 'Matching patients'));
     list.hidden = true;

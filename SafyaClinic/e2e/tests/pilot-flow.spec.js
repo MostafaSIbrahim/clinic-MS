@@ -234,7 +234,7 @@ test('pilot visit: book, check in, consult, prescribe, complete, collect, write 
         await collect.click();
         await checkA11y(page, 'Collect payment');
         await page.locator('input[name="Amount"]').fill('500');
-        await page.getByRole('button', { name: 'Collect Payment' }).click();
+        await page.getByRole('button', { name: 'Collect payment' }).click();
         await expect(page.locator('body')).toContainText('Payment of');
         // M6c: the Payments tab offers the receipt of the payment just collected: a bilingual A5 printout.
         const receiptUrl = await page.locator('main').getByRole('link', { name: /Print receipt/ }).getAttribute('href');

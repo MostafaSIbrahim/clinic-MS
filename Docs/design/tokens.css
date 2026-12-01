@@ -13,10 +13,12 @@
   --violet-100: #EDE9FE;
   --violet-200: #DDD6FE;
   --violet-300: #C4B5FD;
+  --violet-500: #7C3AED;  /* gradients and glows only (M8a) */
   --violet-600: #6D28D9;
   --violet-700: #5B21B6;  /* brand primary — 8.98:1 on white */
   --violet-800: #4C1D95;
   --violet-900: #3B0F7A;
+  --violet-950: #171223;  /* sign-in background only (M8a) */
 
   --teal-50:  #ECFEFF;
   --teal-100: #CFFAFE;
@@ -70,6 +72,8 @@
   --color-text-subtle:      var(--neutral-700);
   --color-text-disabled:    var(--neutral-500);  /* disabled only; exempt from 4.5:1 */
   --color-text-inverse:     var(--neutral-0);
+  --color-text-inverse-muted: var(--neutral-300); /* on --color-surface-inverse */
+  --color-surface-inverse:  var(--neutral-900);  /* public page footer */
 
   --color-primary:          var(--violet-700);
   --color-primary-hover:    var(--violet-800);
@@ -106,6 +110,10 @@
   --color-info-fg:          var(--teal-800);
   --color-info-bg:          var(--teal-100);
   --color-info-border:      var(--teal-200);
+
+  --color-brand-bright:     var(--violet-500);   /* gradient ends and glows, never text */
+  --gradient-brand:         linear-gradient(135deg, var(--violet-700) 0%, var(--violet-500) 100%);
+  --gradient-sign-in:       radial-gradient(circle at 15% 15%, var(--violet-500) 0%, var(--violet-700) 42%, var(--violet-950) 100%);
 
   --color-focus-ring:       var(--violet-700);
   --color-backdrop:         rgba(28, 21, 48, 0.48);
@@ -212,6 +220,11 @@
   /* ---- 11. Z-index scale --------------------------------------------- */
   --z-base: 0;  --z-sticky: 100;  --z-sidebar: 200;  --z-header: 300;
   --z-dropdown: 400;  --z-modal-backdrop: 500;  --z-modal: 510;  --z-toast: 600;
+  --z-suggestions: 1050;  /* typeahead lists: above Bootstrap's own dropdowns and sticky bars */
+
+  /* ---- 12. Third-party brand colours (public page social links only, M8a) */
+  --social-facebook:  #1877F2;
+  --social-instagram: linear-gradient(45deg, #F09433 0%, #E6683C 25%, #DC2743 50%, #CC2366 75%, #BC1888 100%);
 }
 
 @media (max-width: 1199.98px) { :root { --page-gutter: 20px; } }
