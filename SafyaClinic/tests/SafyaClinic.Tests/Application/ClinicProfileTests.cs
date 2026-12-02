@@ -73,6 +73,9 @@ public class ClinicProfileTests
     [InlineData(nameof(ClinicProfileForm.Phone), "call us")]
     [InlineData(nameof(ClinicProfileForm.SecondPhone), "abc")]
     [InlineData(nameof(ClinicProfileForm.Email), "not-an-email")]
+    [InlineData(nameof(ClinicProfileForm.WhatsAppNumber), "0100")]
+    [InlineData(nameof(ClinicProfileForm.WhatsAppNumber), "whatsapp me")]
+    [InlineData(nameof(ClinicProfileForm.InstagramAccount), "dr clinic!")]
     public async Task Invalid_forms_are_refused(string field, string value)
     {
         await using var db = NewContext();
@@ -89,5 +92,63 @@ public class ClinicProfileTests
     {
         var form = new ClinicProfileForm { NameEn = "Safya", AddressEn = "Nasr City", Phone = "02 2401 0000" };
         Assert.Empty(ClinicProfileService.Check(form));
+    }
+
+    // H1: the home page's contact form sends to the WhatsApp number and the Instagram account.
+    [Theory]
+    [InlineData("01012345678", "201012345678")]
+    [InlineData("0101 234 5678", "201012345678")]
+    [InlineData("+20 101 234 5678", "201012345678")]
+    [InlineData("00201012345678", "201012345678")]
+    [InlineData("+44 7700 900123", "447700900123")]
+    [InlineData("0100", null)]
+    [InlineData("02 2401 0000", null)]
+    [InlineData("", null)]
+    public void The_WhatsApp_number_becomes_the_international_number(string typed, string? expected)
+    {
+        Assert.Equal(expected, ClinicContactLinks.WhatsAppDigits(typed));
+    }
+
+    [Theory]
+    [InlineData("dr.clinic", "dr.clinic")]
+    [InlineData(" @dr.clinic ", "dr.clinic")]
+    [InlineData("https://www.instagram.com/dr.clinic?utm_source=qr", "dr.clinic")]
+    [InlineData("instagram.com/dr.clinic/", "dr.clinic")]
+    [InlineData("dr clinic!", null)]
+    [InlineData("", null)]
+    public void The_Instagram_account_is_read_from_a_name_or_a_link(string typed, string? expected)
+    {
+        Assert.Equal(expected, ClinicContactLinks.InstagramAccount(typed));
+    }
+
+    [Fact]
+    public async Task Saving_the_WhatsApp_number_and_Instagram_account_gives_the_home_page_links()
+    {
+        await using var db = NewContext();
+        var form = Valid();
+        form.WhatsAppNumber = " 0101 234 5678 ";
+        form.InstagramAccount = "https://www.instagram.com/dr.clinic?utm_source=qr";
+        Assert.True((await Service(db).SaveAsync(form, userId: 1)).IsSuccess);
+
+        var row = await db.ClinicProfiles.AsNoTracking().SingleAsync();
+        Assert.Equal("0101 234 5678", row.WhatsAppNumber);   // kept as typed, trimmed
+        Assert.Equal("dr.clinic", row.InstagramAccount);      // the account name only
+
+        var p = await Service(db).GetAsync();
+        Assert.Equal("https://wa.me/201012345678", p.WhatsAppLink);
+        Assert.Equal("https://www.instagram.com/dr.clinic/", p.InstagramProfileUrl);
+        Assert.Equal("https://ig.me/m/dr.clinic", p.InstagramMessageUrl);
+    }
+
+    [Fact]
+    public async Task Without_a_WhatsApp_number_or_Instagram_account_there_are_no_links()
+    {
+        await using var db = NewContext();
+        Assert.True((await Service(db).SaveAsync(Valid(), userId: 1)).IsSuccess);
+
+        var p = await Service(db).GetAsync();
+        Assert.Null(p.WhatsAppLink);
+        Assert.Null(p.InstagramProfileUrl);
+        Assert.Null(p.InstagramMessageUrl);
     }
 }

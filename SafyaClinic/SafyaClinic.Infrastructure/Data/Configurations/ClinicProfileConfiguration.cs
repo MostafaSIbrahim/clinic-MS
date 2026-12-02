@@ -21,6 +21,8 @@ namespace SafyaClinic.Infrastructure.Data.Configurations
             builder.Property(p => p.SecondPhone).HasMaxLength(30);
             builder.Property(p => p.Email).HasMaxLength(150);
             builder.Property(p => p.LicenceLine).HasMaxLength(200);
+            builder.Property(p => p.WhatsAppNumber).HasMaxLength(30);
+            builder.Property(p => p.InstagramAccount).HasMaxLength(30);
         }
     }
 }

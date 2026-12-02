@@ -25,7 +25,7 @@ public class ClinicProfileController : BaseController
         {
             NameEn = p.NameEn, NameAr = p.NameAr, TaglineEn = p.TaglineEn, TaglineAr = p.TaglineAr,
             AddressEn = p.AddressEn, AddressAr = p.AddressAr, Phone = p.Phone, SecondPhone = p.SecondPhone,
-            Email = p.Email, LicenceLine = p.LicenceLine,
+            Email = p.Email, LicenceLine = p.LicenceLine, WhatsAppNumber = p.WhatsAppNumber, InstagramAccount = p.InstagramAccount,
         });
     }
 

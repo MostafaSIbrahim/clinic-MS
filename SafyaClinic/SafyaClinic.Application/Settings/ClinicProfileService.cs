@@ -17,6 +17,8 @@ public sealed class ClinicInfoOptions
     public string? Address { get; set; }
     public string? Phone { get; set; }
     public string? Email { get; set; }
+    public string? WhatsApp { get; set; }    // H1
+    public string? Instagram { get; set; }   // H1
 }
 
 /// <summary>M5d: the clinic's details for printouts. <see cref="IsSaved"/> is false while they still come from ClinicInfo.</summary>
@@ -32,11 +34,52 @@ public sealed class ClinicProfileDto
     public string? SecondPhone { get; init; }
     public string? Email { get; init; }
     public string? LicenceLine { get; init; }
+    public string? WhatsAppNumber { get; init; }
+    public string? InstagramAccount { get; init; }
     public bool IsSaved { get; init; }
     public DateTime? UpdatedAt { get; init; }
 
     /// <summary>The phone numbers that are filled in, for one line on a printout.</summary>
     public IEnumerable<string> Phones => new[] { Phone, SecondPhone }.Where(p => !string.IsNullOrWhiteSpace(p)).Select(p => p!);
+
+    /// <summary>H1: the chat link for the WhatsApp number (wa.me takes the international number, digits only).</summary>
+    public string? WhatsAppLink => ClinicContactLinks.WhatsAppDigits(WhatsAppNumber) is { } digits ? $"https://wa.me/{digits}" : null;
+
+    /// <summary>H1: the clinic's Instagram profile page.</summary>
+    public string? InstagramProfileUrl => InstagramAccount is { } a ? $"https://www.instagram.com/{a}/" : null;
+
+    /// <summary>H1: opens a direct message to the clinic's Instagram account.</summary>
+    public string? InstagramMessageUrl => InstagramAccount is { } a ? $"https://ig.me/m/{a}" : null;
+}
+
+/// <summary>H1: reading the WhatsApp number and Instagram account as people type them.</summary>
+public static class ClinicContactLinks
+{
+    private static readonly Regex Handle = new(@"^[A-Za-z0-9._]{1,30}$", RegexOptions.Compiled);
+    private static readonly Regex ProfileLink = new(@"^(?:https?://)?(?:www\.)?instagram\.com/([^/?#]+)", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+
+    /// <summary>
+    /// The number as wa.me needs it: the international number in digits. A local Egyptian mobile number
+    /// (01xxxxxxxxx) gets the country code 20; 00 or + in front is dropped. Null if it isn't a usable number.
+    /// </summary>
+    public static string? WhatsAppDigits(string? number)
+    {
+        if (string.IsNullOrWhiteSpace(number)) return null;
+        var digits = new string(number.Where(char.IsAsciiDigit).ToArray());
+        if (digits.StartsWith("00", StringComparison.Ordinal)) digits = digits[2..];
+        else if (digits.Length == 11 && digits.StartsWith("01", StringComparison.Ordinal)) digits = "2" + digits;
+        return digits.Length is >= 8 and <= 15 && digits[0] != '0' ? digits : null;
+    }
+
+    /// <summary>The account name from "dr.clinic", "@dr.clinic" or a profile link. Null if it isn't a valid account name.</summary>
+    public static string? InstagramAccount(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return null;
+        var v = value.Trim();
+        if (ProfileLink.Match(v) is { Success: true } link) v = link.Groups[1].Value;
+        v = v.TrimStart('@');
+        return Handle.IsMatch(v) ? v : null;
+    }
 }
 
 /// <summary>The clinic profile form.</summary>
@@ -52,6 +95,8 @@ public sealed class ClinicProfileForm
     public string? SecondPhone { get; set; }
     public string? Email { get; set; }
     public string? LicenceLine { get; set; }
+    public string? WhatsAppNumber { get; set; }
+    public string? InstagramAccount { get; set; }
 }
 
 public interface IClinicProfileService
@@ -85,13 +130,16 @@ public sealed class ClinicProfileService : IClinicProfileService
                 AddressEn = Clean(_defaults.Address),
                 Phone = Clean(_defaults.Phone),
                 Email = Clean(_defaults.Email),
+                WhatsAppNumber = Clean(_defaults.WhatsApp),
+                InstagramAccount = ClinicContactLinks.InstagramAccount(_defaults.Instagram),
                 IsSaved = false,
             };
         return new ClinicProfileDto
         {
             NameEn = p.NameEn, NameAr = p.NameAr, TaglineEn = p.TaglineEn, TaglineAr = p.TaglineAr,
             AddressEn = p.AddressEn, AddressAr = p.AddressAr, Phone = p.Phone, SecondPhone = p.SecondPhone,
-            Email = p.Email, LicenceLine = p.LicenceLine, IsSaved = true, UpdatedAt = p.UpdatedAt ?? p.CreatedAt,
+            Email = p.Email, LicenceLine = p.LicenceLine, WhatsAppNumber = p.WhatsAppNumber, InstagramAccount = p.InstagramAccount,
+            IsSaved = true, UpdatedAt = p.UpdatedAt ?? p.CreatedAt,
         };
     }
 
@@ -122,6 +170,10 @@ public sealed class ClinicProfileService : IClinicProfileService
                 problems[field] = "Enter a phone number using digits, spaces, dashes and an optional +.";
         if (Clean(f.Email) is { } email && (email.Length > 150 || !EmailPattern.IsMatch(email)))
             problems[nameof(f.Email)] = "Enter a valid email address, or leave it empty.";
+        if (Clean(f.WhatsAppNumber) is { } whatsApp && (!PhonePattern.IsMatch(whatsApp) || ClinicContactLinks.WhatsAppDigits(whatsApp) is null))
+            problems[nameof(f.WhatsAppNumber)] = "Enter the WhatsApp number as a mobile number, for example 01xxxxxxxxx or +20 1xx xxx xxxx.";
+        if (Clean(f.InstagramAccount) is { } instagram && ClinicContactLinks.InstagramAccount(instagram) is null)
+            problems[nameof(f.InstagramAccount)] = "Enter the Instagram account name (letters, digits, dots and underscores) or the profile link.";
         return problems;
     }
 
@@ -143,6 +195,8 @@ public sealed class ClinicProfileService : IClinicProfileService
         p.SecondPhone = Clean(f.SecondPhone);
         p.Email = Clean(f.Email);
         p.LicenceLine = Clean(f.LicenceLine);
+        p.WhatsAppNumber = Clean(f.WhatsAppNumber);
+        p.InstagramAccount = ClinicContactLinks.InstagramAccount(f.InstagramAccount);
 
         if (isNew) await _uow.ClinicProfiles.AddAsync(p);
         else
@@ -151,7 +205,7 @@ public sealed class ClinicProfileService : IClinicProfileService
             _uow.ClinicProfiles.Update(p);
         }
         await _audit.RecordAsync(AuditActions.ClinicProfileSaved, nameof(ClinicProfile), isNew ? null : p.Id,
-            new { p.NameEn, p.NameAr, p.AddressEn, p.Phone, p.Email }, userId);
+            new { p.NameEn, p.NameAr, p.AddressEn, p.Phone, p.Email, p.WhatsAppNumber, p.InstagramAccount }, userId);
         await _uow.SaveChangesAsync();
         return ServiceResult.Success("Clinic profile saved. Prescriptions and lab slips now print these details.");
     }
