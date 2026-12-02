@@ -89,7 +89,8 @@ public class AuthController : BaseController
     public async Task<IActionResult> Logout()
     {
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-        return RedirectToAction("Login");
+        // H2: signing out ends on the public home page, like a visitor arriving.
+        return RedirectToAction("Index", "Home");
     }
 
     [HttpGet]
