@@ -49,6 +49,13 @@
                     <i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>@T["Sign In"]
                 </button>
             </form>
+
+            @* H2: a way back for visitors who opened Staff sign-in from the home page. *@
+            <div class="text-center mt-4">
+                <a asp-controller="Home" asp-action="Index" class="link-secondary">
+                    <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>@T["Back to the home page"]
+                </a>
+            </div>
         </div>
     </div>
 </div>
