@@ -18,5 +18,7 @@ namespace SafyaClinic.Domain.Entities.Settings
         public string? SecondPhone { get; set; }
         public string? Email { get; set; }
         public string? LicenceLine { get; set; }   // e.g. a licence or registration number, printed at the foot
+        public string? WhatsAppNumber { get; set; }     // H1: the home page's contact form sends to this number
+        public string? InstagramAccount { get; set; }   // H1: account name only (e.g. dr.clinic), without @ or link
     }
 }

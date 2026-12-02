@@ -7,6 +7,7 @@
     // site, but opens in Arabic for a visitor who hasn't chosen a language. The clinic's name, tagline and phone
     // come from the clinic profile (M5d).
     // M8a: its design is in css/home.css, with colours from the design tokens.
+    // H1: the contact form opens the message in WhatsApp or Instagram (js/home-contact.js).
     Layout = null;
     if (!Context.Request.Cookies.ContainsKey(CookieRequestCultureProvider.DefaultCookieName))
         CultureInfo.CurrentUICulture = new CultureInfo(SafyaClinic.Web.Localization.AppCultures.Arabic);
@@ -15,11 +16,11 @@
     var profile = await ClinicProfile.GetAsync();
     var clinicName = isArabic && !string.IsNullOrWhiteSpace(profile.NameAr) ? profile.NameAr! : profile.NameEn;
     var tagline = isArabic && !string.IsNullOrWhiteSpace(profile.TaglineAr) ? profile.TaglineAr : profile.TaglineEn;
-    var clinicInfo = new
-    {
-        Instagram = "https://www.instagram.com/dr.enaselharouny?utm_source=qr",
-        Facebook = "https://www.facebook.com/SafyaClinic"
-    };
+    // H1: the Instagram account and the WhatsApp number come from the clinic profile too; each part is shown only
+    // when it is filled in.
+    var instagram = profile.InstagramProfileUrl;
+    const string facebook = "https://www.facebook.com/SafyaClinic";
+    var canMessage = profile.WhatsAppLink is not null || profile.InstagramMessageUrl is not null;
 }
 
 <!DOCTYPE html>
@@ -52,7 +53,10 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-center gap-3">
                     <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="#services">@T["Our services"]</a></li>
-                    <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="#videos">@T["Medical content"]</a></li>
+                    @if (instagram is not null)
+                    {
+                        <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="#videos">@T["Medical content"]</a></li>
+                    }
                     <li class="nav-item"><a class="nav-link text-dark fw-semibold" href="#contact">@T["Contact us"]</a></li>
                     <!-- Portal Login for Staff & Admin -->
                     <li class="nav-item ms-lg-3">
@@ -123,6 +127,8 @@
     </section>
 
     <!-- Social Media & Videos Section -->
+    @if (instagram is not null)
+    {
     <section id="videos" class="py-5 bg-white">
         <div class="container py-4">
             <div class="row align-items-center g-5">
@@ -131,16 +137,16 @@
                     <p class="text-muted mb-4">@T["Every day we share health videos, medical tips and answers to the most common questions."]</p>
 
                     <div class="d-flex align-items-center gap-3 mb-4">
-                        <a href="@clinicInfo.Instagram" target="_blank" rel="noopener" class="social-link bg-instagram" aria-label="Instagram">
+                        <a href="@instagram" target="_blank" rel="noopener" class="social-link bg-instagram" aria-label="Instagram">
                             <i aria-hidden="true" class="bi bi-instagram"></i>
                         </a>
-                        <a href="@clinicInfo.Facebook" target="_blank" rel="noopener" class="social-link bg-facebook" aria-label="Facebook">
+                        <a href="@facebook" target="_blank" rel="noopener" class="social-link bg-facebook" aria-label="Facebook">
                             <i aria-hidden="true" class="bi bi-facebook"></i>
                         </a>
-                        <span class="fw-bold" dir="ltr">@@dr.enaselharouny</span>
+                        <span class="fw-bold" dir="ltr">@@@profile.InstagramAccount</span>
                     </div>
 
-                    <a href="@clinicInfo.Instagram" target="_blank" rel="noopener" class="btn btn-outline-teal">
+                    <a href="@instagram" target="_blank" rel="noopener" class="btn btn-outline-teal">
                         @T["Visit our Instagram"] <i aria-hidden="true" class="bi @(isArabic ? "bi-arrow-left" : "bi-arrow-right") ms-2"></i>
                     </a>
                 </div>
@@ -149,13 +155,14 @@
                 <div class="col-lg-7">
                     <div class="video-container p-3 text-center">
                         <!-- Instagram Embed Code -->
-                        <blockquote class="instagram-media" data-instgrm-permalink="@clinicInfo.Instagram" data-instgrm-version="14"></blockquote>
+                        <blockquote class="instagram-media" data-instgrm-permalink="@instagram" data-instgrm-version="14"></blockquote>
                         <script async src="//www.instagram.com/embed.js"></script>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+    }
 
     <!-- Contact & Message Center Section -->
     <section id="contact" class="py-5">
@@ -167,25 +174,54 @@
                             <h2 class="h3 fw-bold">@T["Messages and contact"]</h2>
                             <p class="text-muted">@T["We welcome your questions and comments and will reply as soon as we can."]</p>
                         </div>
-                        <form id="contactForm" data-sent="@T["Thank you. We have received your message and will contact you soon."]" onsubmit="event.preventDefault(); alert(this.dataset.sent);">
+                        @* H1: the message opens in WhatsApp (already written, to the clinic's number) or Instagram (copied, then
+                           the clinic's chat opens), and the patient presses Send there. A web page can't send it for them. *@
+                        @if (canMessage)
+                        {
+                        <form id="contactForm" class="home-contact" novalidate
+                              data-whatsapp="@profile.WhatsAppLink" data-instagram="@profile.InstagramMessageUrl"
+                              data-label-name="@T["Full name"]" data-label-phone="@T["Phone number"]"
+                              data-text-whatsapp="@T["WhatsApp opens with your message. Press Send there."]"
+                              data-text-copied="@T["Your message is copied. Paste it in the Instagram chat and press Send."]"
+                              data-text-copy-failed="@T["Copy your message, then paste it in the Instagram chat and press Send."]">
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label for="contactName" class="form-label fw-semibold">@T["Full name"]</label>
-                                    <input id="contactName" type="text" class="form-control rounded-3" required autocomplete="name">
+                                    <input id="contactName" name="name" type="text" class="form-control rounded-3" required maxlength="100" autocomplete="name">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="contactPhone" class="form-label fw-semibold">@T["Phone / WhatsApp number"]</label>
-                                    <input id="contactPhone" type="tel" class="form-control rounded-3" required placeholder="01xxxxxxxxx" dir="ltr" autocomplete="tel">
+                                    <input id="contactPhone" name="phone" type="tel" class="form-control rounded-3" required maxlength="20" placeholder="01xxxxxxxxx" dir="ltr" autocomplete="tel">
                                 </div>
                                 <div class="col-12">
                                     <label for="contactMessage" class="form-label fw-semibold">@T["Message"]</label>
-                                    <textarea id="contactMessage" class="form-control rounded-3" rows="4" required></textarea>
+                                    <textarea id="contactMessage" name="message" class="form-control rounded-3" rows="4" required maxlength="1000"></textarea>
                                 </div>
                                 <div class="col-12 text-center mt-4">
-                                    <button type="submit" class="btn btn-gradient px-5">@T["Send message"]</button>
+                                    <p class="text-muted small mb-3">@T["Your message opens in WhatsApp or Instagram, ready to send to the clinic."]</p>
+                                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                                        @if (profile.WhatsAppLink is not null)
+                                        {
+                                            <button type="button" class="btn btn-gradient px-4" data-send="whatsapp">
+                                                <i aria-hidden="true" class="bi bi-whatsapp me-2"></i>@T["Send on WhatsApp"]
+                                            </button>
+                                        }
+                                        @if (profile.InstagramMessageUrl is not null)
+                                        {
+                                            <button type="button" class="btn btn-outline-teal px-4" data-send="instagram">
+                                                <i aria-hidden="true" class="bi bi-instagram me-2"></i>@T["Send on Instagram"]
+                                            </button>
+                                        }
+                                    </div>
+                                    <p class="home-contact__status small mt-3 mb-0" role="status" aria-live="polite"></p>
                                 </div>
                             </div>
                         </form>
+                        }
+                        else if (profile.Phones.Any())
+                        {
+                            <p class="text-center mb-0">@T["Call us"]: <span dir="ltr">@string.Join(" · ", profile.Phones)</span></p>
+                        }
                     </div>
                 </div>
             </div>
@@ -200,5 +236,6 @@
     </footer>
 
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
+    <script src="~/js/home-contact.js" asp-append-version="true"></script>
 </body>
 </html>

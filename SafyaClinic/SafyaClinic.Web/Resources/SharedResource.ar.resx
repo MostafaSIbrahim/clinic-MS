@@ -3240,9 +3240,6 @@
   <data name="Selected patient #{0}: {1}" xml:space="preserve">
     <value>المريض المختار رقم {0}: {1}</value>
   </data>
-  <data name="Send message" xml:space="preserve">
-    <value>إرسال الرسالة</value>
-  </data>
   <data name="Sign-in keys" xml:space="preserve">
     <value>مفاتيح تسجيل الدخول</value>
   </data>
@@ -3254,9 +3251,6 @@
   </data>
   <data name="Staff sign-in" xml:space="preserve">
     <value>دخول الطاقم الطبي</value>
-  </data>
-  <data name="Thank you. We have received your message and will contact you soon." xml:space="preserve">
-    <value>شكرًا لكم. تم استلام رسالتكم وسنتواصل معكم قريبًا.</value>
   </data>
   <data name="The connection was interrupted. Refresh and check the contact list before submitting again." xml:space="preserve">
     <value>انقطع الاتصال. حدّث الصفحة وراجع قائمة جهات الاتصال قبل الإرسال مرة أخرى.</value>
@@ -4577,5 +4571,47 @@
   </data>
   <data name="Could not remove the user from the group." xml:space="preserve">
     <value>تعذّر إزالة المستخدم من المجموعة.</value>
+  </data>
+  <data name="Home page messages" xml:space="preserve">
+    <value>رسائل الصفحة الرئيسية</value>
+  </data>
+  <data name="WhatsApp number" xml:space="preserve">
+    <value>رقم واتساب</value>
+  </data>
+  <data name="Instagram account" xml:space="preserve">
+    <value>حساب إنستجرام</value>
+  </data>
+  <data name="Patients' messages from the home page open in WhatsApp, addressed to this number." xml:space="preserve">
+    <value>رسائل المرضى من الصفحة الرئيسية تُفتح في واتساب موجّهة إلى هذا الرقم.</value>
+  </data>
+  <data name="The account name or the profile link. The home page links to it and opens a message to it." xml:space="preserve">
+    <value>اسم الحساب أو رابط الصفحة. تضع الصفحة الرئيسية رابطًا إليه وتفتح رسالة إليه.</value>
+  </data>
+  <data name="Enter the WhatsApp number as a mobile number, for example 01xxxxxxxxx or +20 1xx xxx xxxx." xml:space="preserve">
+    <value>أدخل رقم واتساب كرقم محمول، مثل 01xxxxxxxxx أو ‎+20 1xx xxx xxxx.</value>
+  </data>
+  <data name="Enter the Instagram account name (letters, digits, dots and underscores) or the profile link." xml:space="preserve">
+    <value>أدخل اسم حساب إنستجرام (حروف وأرقام ونقاط وشرطات سفلية) أو رابط الصفحة.</value>
+  </data>
+  <data name="WhatsApp opens with your message. Press Send there." xml:space="preserve">
+    <value>سيفتح واتساب ومعه رسالتك. اضغط إرسال هناك.</value>
+  </data>
+  <data name="Your message is copied. Paste it in the Instagram chat and press Send." xml:space="preserve">
+    <value>تم نسخ رسالتك. الصقها في محادثة إنستجرام ثم اضغط إرسال.</value>
+  </data>
+  <data name="Copy your message, then paste it in the Instagram chat and press Send." xml:space="preserve">
+    <value>انسخ رسالتك، ثم الصقها في محادثة إنستجرام واضغط إرسال.</value>
+  </data>
+  <data name="Your message opens in WhatsApp or Instagram, ready to send to the clinic." xml:space="preserve">
+    <value>تُفتح رسالتك في واتساب أو إنستجرام جاهزة للإرسال إلى العيادة.</value>
+  </data>
+  <data name="Send on WhatsApp" xml:space="preserve">
+    <value>إرسال عبر واتساب</value>
+  </data>
+  <data name="Send on Instagram" xml:space="preserve">
+    <value>إرسال عبر إنستجرام</value>
+  </data>
+  <data name="Call us" xml:space="preserve">
+    <value>اتصل بنا</value>
   </data>
 </root>

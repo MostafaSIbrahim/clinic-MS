@@ -44,6 +44,14 @@
         </div>
     </app-card>
 
+    @* H1: where the home page's contact form sends patients' messages. *@
+    <app-card title="@T["Home page messages"].Value" level="2" icon="bi-chat-dots">
+        <div class="row">
+            <div class="col-md-6"><app-field asp-for="WhatsAppNumber" label="@T["WhatsApp number"].Value" type="tel" hint="@T["Patients' messages from the home page open in WhatsApp, addressed to this number."].Value" /></div>
+            <div class="col-md-6"><app-field asp-for="InstagramAccount" label="@T["Instagram account"].Value" hint="@T["The account name or the profile link. The home page links to it and opens a message to it."].Value" /></div>
+        </div>
+    </app-card>
+
     <div class="form-actions">
         <button type="submit" class="btn btn-primary">@T["Save profile"]</button>
         <a asp-controller="Clinics" asp-action="Index" class="btn btn-outline-secondary">@T["Cancel"]</a>
