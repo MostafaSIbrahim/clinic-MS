@@ -10,6 +10,19 @@
     var cancelled = enrollment?.Status == "Cancelled";
     var isLatest = enrollment == null || enrollment.WeeklyFollowUps.Max(f => (int?)f.WeekNumber) == Model.WeekNumber;
     string N(decimal? v, string unitKey) => v is decimal d ? T[unitKey, d.ToString("0.##", inv)].Value : "—";
+
+    // N1b: the weight at each week of this enrollment, up to this week.
+    var weighed = (enrollment?.WeeklyFollowUps ?? new List<WeeklyFollowUpDto> { Model })
+        .Where(f => f.WeekNumber <= Model.WeekNumber && f.WeightKg != null)
+        .OrderBy(f => f.WeekNumber).ToList();
+    var chart = SafyaClinic.Web.Components.WeightChart.Build(
+        weighed.Select(f => new SafyaClinic.Web.Components.WeightPoint(T["Week {0}", f.WeekNumber].Value, f.WeightKg!.Value)));
+    var weightView = new SafyaClinic.Web.Components.WeightChartView(chart, "followup-weight-chart",
+        T["Weight progress"].Value,
+        chart.HasChart ? T["Weight from {0} kg to {1} kg across {2} weighings.", SafyaClinic.Web.Components.WeightChart.Kg(chart.First), SafyaClinic.Web.Components.WeightChart.Kg(chart.Last), chart.Points.Count].Value : "",
+        chart.HasChart ? T["{0} kg since week {1}", chart.Change, weighed[0].WeekNumber].Value : "",
+        T["Week"].Value,
+        T["The chart appears after two weekly weights."].Value);
 }
 <div class="page-toolbar">
     <div>
@@ -68,6 +81,10 @@
                 <dt class="col-6">@T["Waist"]</dt><dd class="col-6">@N(Model.WaistCircumferenceCm, "{0} cm")</dd>
                 <dt class="col-6">@T["Blood pressure"]</dt><dd class="col-6" dir="ltr">@(Model.BloodPressure ?? "—")</dd>
             </dl>
+        </app-card>
+
+        <app-card id="followup-weight" title="@T["Weight progress"].Value" level="2" icon="bi-graph-down">
+            <partial name="_WeightChart" model="weightView" />
         </app-card>
 
         <app-card id="followup-notes" title="@T["Clinical notes"].Value" level="2" icon="bi-journal-text">

@@ -4,9 +4,9 @@
 @{
     // M4b: record or edit a weekly follow-up. Edit saves to the same week (it added a new week before).
     // Lab results are chosen from the analysis list. Shared fields, the patient header, English and Arabic.
-    // M4d: "Given this week" starts from the patient's plan (or the package), planned items ticked; items can be
-    // added from the injection and vitamin lists or typed by name; the plan for the coming weeks is edited here
-    // and pre-fills those weeks' forms. The rows are built by followup-items.js.
+    // M4d: "Given this week" starts from the package, this week's items ticked; items can be added from the
+    // injection and vitamin lists or typed by name. N1b: the plan for the coming weeks is no longer entered here.
+    // The rows are built by followup-items.js.
     var isEdit = ViewBag.IsEdit == true;
     var followUpId = ViewBag.FollowUpId as int?;
     var week = ViewBag.WeekNumber as int? ?? 1;
@@ -33,8 +33,7 @@
         drugName = T["Drug name"].Value, givenLabel = T["Given"].Value, quantityGiven = T["Quantity given"].Value,
         quantity = T["Quantity"].Value, unit = T["Unit"].Value, notes = T["Notes"].Value, remove = T["Remove"].Value,
         choose = T["Choose an item"].Value, otherDrug = T["Other drug (type the name)"].Value, add = T["Add"].Value,
-        addThisWeek = T["Add an item given this week"].Value, addToWeek = T["Add an item to week {0}", "{0}"].Value,
-        week = T["Week {0}", "{0}"].Value,
+        addThisWeek = T["Add an item given this week"].Value,
     };
     var labOptions = analyses.Select(a => new { value = a.Id.ToString(), label = a.TypeName }).ToList();
 }
@@ -82,17 +81,9 @@
     </app-card>
 
     <app-card id="followup-items" title="@T["Given this week"].Value" level="2" icon="bi-capsule">
-        <p class="text-muted small">@T["Planned items start ticked. Untick what wasn't given, and check the quantity."]</p>
+        <p class="text-muted small">@T["This week's items start ticked. Untick what wasn't given, and check the quantity."]</p>
         <div id="given-rows"></div>
     </app-card>
-
-    @if (form.PlanWeeks.Any())
-    {
-        <app-card id="followup-plan" title="@T["Plan for the coming weeks"].Value" level="2" icon="bi-calendar-week">
-            <p class="text-muted small">@T["This patient's plan only; the package doesn't change. Each week's form starts from it."]</p>
-            <div id="plan-weeks"></div>
-        </app-card>
-    }
 
     <app-card id="followup-labs" title="@T["Lab results"].Value" level="2" icon="bi-clipboard2-pulse">
         <app-field asp-for="LabResultsSummary" label="@T["Lab results summary"].Value" type="textarea" rows="2" />

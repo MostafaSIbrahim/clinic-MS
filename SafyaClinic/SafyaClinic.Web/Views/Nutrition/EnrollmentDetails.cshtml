@@ -107,13 +107,16 @@
 </div>
 
 <app-card id="enrollment-weeks" title="@T["Weekly follow-ups"].Value" level="2" icon="bi-calendar-check">
+    @* N1b: only the weeks recorded so far; the weeks still to come and their plan aren't listed. *@
+    @if (byWeek.Count == 0)
+    {
+        <p class="text-muted mb-0">@T["No weeks recorded yet."]</p>
+    }
     <ol class="enrollment-weeks list-unstyled mb-0">
-        @for (var week = 1; week <= Weeks; week++)
+        @foreach (var (week, f) in byWeek.OrderBy(kv => kv.Key).Select(kv => (kv.Key, kv.Value)))
         {
             <li class="enrollment-week">
                 <div class="enrollment-week__title">@T["Week {0}", week]</div>
-                @if (byWeek.TryGetValue(week, out var f))
-                {
                     <div class="small text-muted">@D(f.FollowUpDate)</div>
                     @if (f.WeightKg != null)
                     {
@@ -142,24 +145,6 @@
                             }
                         }
                     </div>
-                }
-                else
-                {
-                    <div class="small text-muted">@T["Not recorded yet"]</div>
-                    @* M4d: what is planned for this week, from the patient's plan. *@
-                    var planned = Model.PlannedItems.Where(p => p.WeekNumber == week).ToList();
-                    if (planned.Any())
-                    {
-                        <div class="small mt-1">@T["Planned:"]</div>
-                        <ul class="list-unstyled small mb-0">
-                            @foreach (var p in planned)
-                            {
-                                <li><span dir="auto">@p.Name</span> · @p.Quantity.ToString("0.##", inv) @p.Unit
-                                    @if (p.OutsidePackage) { <span class="text-muted">(@T["Outside the package"])</span> }</li>
-                            }
-                        </ul>
-                    }
-                }
             </li>
         }
     </ol>

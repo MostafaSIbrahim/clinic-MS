@@ -338,20 +338,8 @@ public class NutritionService : INutritionService
         if (enrollment is null)
             return ServiceResult<PatientEnrollmentDto>.Failure("Enrollment not found.");
 
-        var dto = await BuildEnrollmentDtoAsync(enrollment);
-        // M4d: the patient's plan for the weeks not recorded yet.
-        var latest = enrollment.WeeklyFollowUps.Count == 0 ? 0 : enrollment.WeeklyFollowUps.Max(f => f.WeekNumber);
-        var planned = await _uow.EnrollmentPlannedItems.Query()
-            .Where(p => p.EnrollmentId == enrollmentId && p.WeekNumber > latest)
-            .OrderBy(p => p.WeekNumber).ThenBy(p => p.Id)
-            .ToListAsync();
-        if (planned.Count > 0)
-        {
-            var names = await LoadItemNamesAsync(enrollment.PackageId);
-            dto.PlannedItems = planned.Select(p => Line(names, p.WeekNumber, p.PackageItemId, p.InjectionId, p.VitaminId,
-                p.CustomName, p.Quantity, p.Unit, p.Notes, false)).ToList();
-        }
-        return ServiceResult<PatientEnrollmentDto>.Success(dto);
+        // N1b: the enrollment page no longer shows the weeks not recorded yet, or their plan.
+        return ServiceResult<PatientEnrollmentDto>.Success(await BuildEnrollmentDtoAsync(enrollment));
     }
 
     public async Task<ServiceResult<IEnumerable<PatientEnrollmentDto>>> GetPatientEnrollmentsAsync(
@@ -444,7 +432,7 @@ public class NutritionService : INutritionService
             return ServiceResult<WeeklyFollowUpDto>.Failure(
                 "All 4 weekly follow-ups are already recorded for this enrollment.");
 
-        var checkedInput = await CheckFollowUpInputAsync(enrollment, request, nextWeek + 1);
+        var checkedInput = await CheckFollowUpInputAsync(enrollment, request);
         if (checkedInput.Error is not null)
             return ServiceResult<WeeklyFollowUpDto>.Failure(checkedInput.Error);
 
@@ -461,8 +449,7 @@ public class NutritionService : INutritionService
         await _uow.WeeklyFollowUps.AddAsync(followUp);
         await _uow.SaveChangesAsync();
 
-        await AddFollowUpItemsAsync(followUp.Id, request, recordedBy);
-        await SavePlanAsync(enrollmentId, request, nextWeek + 1, recordedBy);   // M4d
+        await AddFollowUpItemsAsync(followUp.Id, request, recordedBy);   // N1b: no plan for the coming weeks is saved
         await _uow.SaveChangesAsync();
 
         // Auto-complete the enrollment when its last week is recorded.
@@ -478,12 +465,12 @@ public class NutritionService : INutritionService
     }
 
     /// <summary>
-    /// Checks a follow-up form (M4b), including items outside the package and the plan for the coming weeks
-    /// (M4d). Each given or planned line names exactly one item: a package item of this enrollment, an injection
-    /// type, a vitamin type, or a drug typed by name, with a quantity above zero. Lab results name a known analysis.
+    /// Checks a follow-up form (M4b), including items outside the package (M4d). Each given line names exactly one
+    /// item: a package item of this enrollment, an injection type, a vitamin type, or a drug typed by name, with a
+    /// quantity above zero. Lab results name a known analysis.
     /// </summary>
     private async Task<(string? Error, DietCompliance? Diet)> CheckFollowUpInputAsync(
-        PatientNutritionEnrollment enrollment, RecordFollowUpDto request, int firstPlanWeek)
+        PatientNutritionEnrollment enrollment, RecordFollowUpDto request)
     {
         if (request.FollowUpDate == default)
             return ("Enter the follow-up date.", null);
@@ -498,7 +485,6 @@ public class NutritionService : INutritionService
 
         var given = request.AdministeredItems.Where(i => i.Given).ToList();
         var lines = given.Select(i => (PackageItemId: i.PackageItemId, InjectionId: i.InjectionId, VitaminId: i.VitaminId, CustomName: i.CustomName, Quantity: i.ActualQuantity))
-            .Concat(request.PlannedItems.Select(p => (PackageItemId: p.PackageItemId, InjectionId: p.InjectionId, VitaminId: p.VitaminId, CustomName: p.CustomName, Quantity: p.Quantity)))
             .ToList();
         foreach (var (packageItemId, injectionId, vitaminId, customName, quantity) in lines)
         {
@@ -509,7 +495,7 @@ public class NutritionService : INutritionService
             if (customName is { Length: > 200 })
                 return ("A drug name can be at most 200 characters.", null);
             if (quantity is null || quantity <= 0)
-                return ("Enter a quantity above zero for each item given or planned.", null);
+                return ("Enter a quantity above zero for each item given.", null);
         }
 
         var givenPackageIds = given.Where(i => i.PackageItemId.HasValue).Select(i => i.PackageItemId!.Value).ToList();
@@ -530,9 +516,6 @@ public class NutritionService : INutritionService
         var vitaminIds = lines.Where(l => l.VitaminId.HasValue).Select(l => l.VitaminId!.Value).Distinct().ToList();
         if (vitaminIds.Count > 0 && await _uow.VitaminTypes.Query().CountAsync(v => vitaminIds.Contains(v.Id)) != vitaminIds.Count)
             return ("A vitamin doesn't exist.", null);
-
-        if (request.PlannedItems.Any(p => p.WeekNumber < firstPlanWeek || p.WeekNumber > FollowUpWeeks))
-            return ("Items can only be planned for the weeks still to come.", null);
 
         var analysisIds = request.LabResults
             .Where(l => l.AnalysisTypeId.HasValue)
@@ -605,31 +588,6 @@ public class NutritionService : INutritionService
             .ToList());
     }
 
-    /// <summary>
-    /// M4d: replaces the patient's plan for weeks <paramref name="firstPlanWeek"/>–4 with the form's lines. Weeks
-    /// already recorded keep their plan as history. The package itself never changes.
-    /// </summary>
-    private async Task SavePlanAsync(int enrollmentId, RecordFollowUpDto request, int firstPlanWeek, int userId)
-    {
-        if (firstPlanWeek > FollowUpWeeks) return;
-        _uow.EnrollmentPlannedItems.DeleteRange(await _uow.EnrollmentPlannedItems
-            .FindAsync(p => p.EnrollmentId == enrollmentId && p.WeekNumber >= firstPlanWeek));
-        await _uow.EnrollmentPlannedItems.AddRangeAsync(request.PlannedItems.Select(p => new EnrollmentPlannedItem
-        {
-            EnrollmentId = enrollmentId,
-            WeekNumber = p.WeekNumber,
-            PackageItemId = p.PackageItemId,
-            InjectionId = p.InjectionId,
-            VitaminId = p.VitaminId,
-            CustomName = CleanName(p.CustomName),
-            Quantity = p.Quantity!.Value,
-            Unit = CleanName(p.Unit),
-            Notes = p.Notes?.Trim(),
-            CreatedAt = DateTime.UtcNow,
-            CreatedBy = userId,
-        }).ToList());
-    }
-
     /// <summary>Names and units for package items, injections and vitamins, for display.</summary>
     private sealed record ItemNames(
         Dictionary<int, (string Name, string Kind, string? Unit, int Week, decimal Quantity, string? Notes)> Package,
@@ -689,9 +647,9 @@ public class NutritionService : INutritionService
     }
 
     /// <summary>
-    /// M4d: what the follow-up form shows. This week's lines start from the patient's plan once one exists,
-    /// otherwise from the package, and planned lines start ticked; editing shows what was given. The coming
-    /// weeks start from the plan, or the package. After a refused save, the posted lines are shown again.
+    /// M4d: what the follow-up form shows. This week's lines start from the package, ticked; editing shows what was
+    /// given. After a refused save, the posted lines are shown again. N1b: the coming weeks are no longer planned
+    /// here; a plan saved earlier for this week (M4d) is still used for it, once.
     /// </summary>
     public async Task<ServiceResult<FollowUpFormDto>> GetFollowUpFormAsync(int enrollmentId, int? followUpId, RecordFollowUpDto? posted = null)
     {
@@ -699,8 +657,6 @@ public class NutritionService : INutritionService
         if (enrollment is null) return ServiceResult<FollowUpFormDto>.Failure("Enrollment not found.");
 
         var names = await LoadItemNamesAsync(enrollment.PackageId);
-        var plan = await _uow.EnrollmentPlannedItems.Query().Where(p => p.EnrollmentId == enrollmentId).ToListAsync();
-        var hasPlan = plan.Count > 0;
         var latest = await _uow.WeeklyFollowUps.GetMaxWeekNumberAsync(enrollmentId) ?? 0;
 
         WeeklyFollowUp? followUp = null;
@@ -720,22 +676,17 @@ public class NutritionService : INutritionService
             Injections = names.Injections.Select(i => new CatalogueChoiceDto(i.Key, i.Value.Name, i.Value.Unit)).OrderBy(c => c.Name).ToList(),
             Vitamins = names.Vitamins.Select(v => new CatalogueChoiceDto(v.Key, v.Value.Name, v.Value.Unit)).OrderBy(c => c.Name).ToList(),
         };
-        for (var w = Math.Max(latest, week) + 1; w <= FollowUpWeeks; w++) form.PlanWeeks.Add(w);
 
         if (posted is not null)
         {
             form.Lines = posted.AdministeredItems.Select(a => Line(names, week, a.PackageItemId, a.InjectionId, a.VitaminId,
                 a.CustomName, a.ActualQuantity ?? 0m, a.Unit, a.Notes, a.Given)).ToList();
-            form.Plan = posted.PlannedItems.Select(p => Line(names, p.WeekNumber, p.PackageItemId, p.InjectionId, p.VitaminId,
-                p.CustomName, p.Quantity ?? 0m, p.Unit, p.Notes, false)).ToList();
             return ServiceResult<FollowUpFormDto>.Success(form);
         }
 
         IEnumerable<FollowUpLineDto> PackageWeek(int w, bool given) => names.Package.Where(p => p.Value.Week == w)
             .OrderBy(p => p.Key)
             .Select(p => Line(names, w, p.Key, null, null, null, p.Value.Quantity, null, p.Value.Notes, given));
-        IEnumerable<FollowUpLineDto> PlanWeek(int w, bool given) => plan.Where(p => p.WeekNumber == w).OrderBy(p => p.Id)
-            .Select(p => Line(names, w, p.PackageItemId, p.InjectionId, p.VitaminId, p.CustomName, p.Quantity, p.Unit, p.Notes, given));
 
         if (followUp is not null)
         {
@@ -745,16 +696,17 @@ public class NutritionService : INutritionService
         }
         else
         {
-            // Planned items start ticked (decision 2): the plan is what's expected this week.
-            form.Lines.AddRange(hasPlan ? PlanWeek(week, true) : PackageWeek(week, true));
+            // This week's items start ticked (M4d decision 2). A plan saved earlier for this week is used instead.
+            var planned = await _uow.EnrollmentPlannedItems.Query()
+                .Where(p => p.EnrollmentId == enrollmentId && p.WeekNumber == week).OrderBy(p => p.Id).ToListAsync();
+            form.Lines.AddRange(planned.Count > 0
+                ? planned.Select(p => Line(names, week, p.PackageItemId, p.InjectionId, p.VitaminId, p.CustomName, p.Quantity, p.Unit, p.Notes, true))
+                : PackageWeek(week, true));
         }
         // The package's other items, unticked, for something given early or late.
         var shown = form.Lines.Where(l => l.PackageItemId.HasValue).Select(l => l.PackageItemId!.Value).ToHashSet();
         form.Lines.AddRange(names.Package.Where(p => !shown.Contains(p.Key)).OrderBy(p => p.Value.Week).ThenBy(p => p.Key)
             .Select(p => Line(names, week, p.Key, null, null, null, p.Value.Quantity, null, p.Value.Notes, false)));
-
-        foreach (var w in form.PlanWeeks)
-            form.Plan.AddRange(hasPlan ? PlanWeek(w, false) : PackageWeek(w, false));
 
         return ServiceResult<FollowUpFormDto>.Success(form);
     }
@@ -800,8 +752,7 @@ public class NutritionService : INutritionService
         if (enrollment.Status == EnrollmentStatus.Cancelled)
             return ServiceResult<WeeklyFollowUpDto>.Failure(CancelledFollowUpMessage);
 
-        var firstPlanWeek = Math.Max(await _uow.WeeklyFollowUps.GetMaxWeekNumberAsync(followUp.EnrollmentId) ?? 0, followUp.WeekNumber) + 1;
-        var checkedInput = await CheckFollowUpInputAsync(enrollment, request, firstPlanWeek);
+        var checkedInput = await CheckFollowUpInputAsync(enrollment, request);
         if (checkedInput.Error is not null)
             return ServiceResult<WeeklyFollowUpDto>.Failure(checkedInput.Error);
 
@@ -812,7 +763,6 @@ public class NutritionService : INutritionService
         _uow.WeeklyAdministeredItems.DeleteRange(await _uow.WeeklyAdministeredItems.FindAsync(a => a.FollowUpId == followUpId));
         _uow.WeeklyFollowUpLabResults.DeleteRange(await _uow.WeeklyFollowUpLabResults.FindAsync(l => l.FollowUpId == followUpId));
         await AddFollowUpItemsAsync(followUpId, request, updatedBy);
-        await SavePlanAsync(followUp.EnrollmentId, request, firstPlanWeek, updatedBy);   // M4d
         await _audit.RecordAsync(AuditActions.FollowUpEdited, "WeeklyFollowUp", followUpId,
             new { enrollmentId = followUp.EnrollmentId, week = followUp.WeekNumber });
         await _uow.SaveChangesAsync();

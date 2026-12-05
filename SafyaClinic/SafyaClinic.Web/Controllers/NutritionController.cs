@@ -216,7 +216,7 @@ namespace SafyaClinic.Web.Controllers
         }
 
         /// <summary>
-        /// The enrollment, the form's lines (M4d: this week, the plan for the coming weeks, and the item lists)
+        /// The enrollment, the form's lines (M4d: this week and the item lists; N1b: no plan for the coming weeks)
         /// and the analysis list. After a refused save, <paramref name="posted"/> is shown again.
         /// </summary>
         private async Task<bool> LoadFollowUpFormAsync(int enrollmentId, int? followUpId, RecordFollowUpDto? posted = null)

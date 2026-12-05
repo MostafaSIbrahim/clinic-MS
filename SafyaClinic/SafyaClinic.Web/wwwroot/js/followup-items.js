@@ -1,10 +1,10 @@
-// M4d: the items on the weekly follow-up form: what was given this week (ticked from the patient's plan or the
-// package, plus anything added from the injection and vitamin lists or typed by name) and the plan for the
-// coming weeks. Rows are built here from the server's lines so the first view, a refused save and a kept draft
+// M4d: the items on the weekly follow-up form: what was given this week (ticked from the package, plus anything
+// added from the injection and vitamin lists or typed by name). N1b: the coming weeks are no longer planned
+// here. Rows are built here from the server's lines so the first view, a refused save and a kept draft
 // (form-draft.js) all use the same code. The server checks everything again.
 (function (global) {
     'use strict';
-    let data, text, givenIndex = 0, planIndex = 0;
+    let data, text, givenIndex = 0;
     const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
     const num = v => (v === null || v === undefined || v === '' ? '' : Number(v).toFixed(2));
 
@@ -31,7 +31,7 @@
         return parts.filter(Boolean).map(esc).join(' · ');
     }
 
-    // One row. prefix: AdministeredItems or PlannedItems. index: its number in the form.
+    // One row of AdministeredItems. index: its number in the form.
     function row(prefix, index, line, week, removable) {
         const info = lookup(line);
         const id = n => `${prefix === 'AdministeredItems' ? 'given' : 'plan'}-${index}-${n}`;
@@ -75,14 +75,6 @@
         givenIndex = Math.max(givenIndex, i + 1);
     }
 
-    function addPlanned(line, index) {
-        const i = index ?? planIndex;
-        const block = document.querySelector(`#plan-weeks [data-week="${line.weekNumber}"] .plan-rows`);
-        if (!block) return;
-        block.insertAdjacentHTML('beforeend', row('PlannedItems', i, line, Number(line.weekNumber), true));
-        planIndex = Math.max(planIndex, i + 1);
-    }
-
     // The server reads [0], [1]… and stops at a gap, so rows are renumbered (in page order) after a removal.
     function renumber(prefix) {
         const rows = document.querySelectorAll(`.followup-item[data-prefix="${prefix}"]`);
@@ -96,7 +88,7 @@
                 if (el.htmlFor) el.htmlFor = el.htmlFor.replace(new RegExp('^' + short + '-\\d+-'), short + '-' + n + '-');
             });
         });
-        if (prefix === 'AdministeredItems') givenIndex = rows.length; else planIndex = rows.length;
+        givenIndex = rows.length;
     }
 
     function chooser(id, label) {
@@ -129,27 +121,13 @@
         data.lines.forEach(l => addGiven(l, l.outsidePackage));
         given.insertAdjacentHTML('afterend', chooser('add-given', text.addThisWeek));
 
-        const weeks = document.getElementById('plan-weeks');
-        if (weeks) {
-            data.planWeeks.forEach(function (w) {
-                weeks.insertAdjacentHTML('beforeend', `
-                    <details class="plan-week" data-week="${w}" ${w === data.planWeeks[0] ? 'open' : ''}>
-                        <summary>${esc(text.week.replace('{0}', w))}</summary>
-                        <div class="plan-rows"></div>
-                        ${chooser('add-plan-' + w, text.addToWeek.replace('{0}', w))}
-                    </details>`);
-            });
-            data.plan.forEach(l => addPlanned(l));
-        }
-
         document.addEventListener('click', function (e) {
             const add = e.target.closest('[data-add-for]');
             if (add) {
                 const select = document.getElementById(add.dataset.addFor);
                 if (!select.value) { select.focus(); return; }
                 const line = fromChoice(select.value);
-                if (add.dataset.addFor === 'add-given') addGiven(line, true);
-                else { line.weekNumber = Number(add.dataset.addFor.replace('add-plan-', '')); addPlanned(line); }
+                addGiven(line, true);
                 select.value = '';
                 const form = select.closest('form');
                 if (form) form.dispatchEvent(new Event('input', { bubbles: true }));
@@ -168,14 +146,13 @@
     }
 
     // form-draft.js: before kept values are put back, rebuild the rows they belong to. Added rows of this week
-    // are recreated at their own numbers; the plan is rebuilt entirely from the kept values.
+    // are recreated at their own numbers.
     function prepare(names, values) {
         const lineFrom = (prefix, i) => ({
             packageItemId: values[`${prefix}[${i}].PackageItemId`] || null,
             injectionId: values[`${prefix}[${i}].InjectionId`] || null,
             vitaminId: values[`${prefix}[${i}].VitaminId`] || null,
             customName: values[`${prefix}[${i}].CustomName`] || null,
-            weekNumber: values[`${prefix}[${i}].WeekNumber`],
             given: values[`${prefix}[${i}].Given`] === 'true',
         });
         const indices = prefix => [...new Set(names.map(n => (new RegExp('^' + prefix + '\\[(\\d+)\\]\\.')).exec(n))
@@ -183,13 +160,6 @@
 
         const existing = document.querySelectorAll('.followup-item[data-prefix="AdministeredItems"]').length;
         indices('AdministeredItems').filter(i => i >= existing).forEach(i => addGiven(lineFrom('AdministeredItems', i), true, i));
-
-        const planned = indices('PlannedItems');
-        if (planned.length && document.getElementById('plan-weeks')) {
-            document.querySelectorAll('#plan-weeks .plan-rows').forEach(b => { b.innerHTML = ''; });
-            planIndex = 0;
-            planned.forEach(i => addPlanned(lineFrom('PlannedItems', i), i));
-        }
     }
 
     global.FollowUpItems = { init: init, prepare: prepare };

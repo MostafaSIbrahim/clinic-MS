@@ -343,10 +343,8 @@ test('nutrition: package, enroll, record and edit a week', async ({ browser }) =
         await apage.locator('main').getByRole('link', { name: /Record week 1$/ }).click();
         await checkA11y(apage, 'Record week 1 follow-up');
         await apage.locator('input[name="WeightKg"]').fill('80');
-        await expect(apage.locator('#given-0-given')).toBeChecked();   // M4d: this week's planned item starts ticked
-        // M4d: plan an item outside the package for week 2 (the first injection in the list).
-        await apage.locator('#add-plan-2').selectOption({ index: 1 });
-        await apage.locator('[data-add-for="add-plan-2"]').click();
+        await expect(apage.locator('#given-0-given')).toBeChecked();   // M4d: this week's item starts ticked
+        await expect(apage.locator('#followup-plan')).toHaveCount(0);   // N1b: no plan for the coming weeks
         await apage.getByRole('button', { name: 'Save follow-up' }).click();
         await expectMovedTo(apage, /\/Nutrition\/EnrollmentDetails\/\d+/, 'Recording week 1');
         await expect(apage.locator('main').getByRole('link', { name: /Record week 2$/ })).toBeVisible();
@@ -364,13 +362,29 @@ test('nutrition: package, enroll, record and edit a week', async ({ browser }) =
         await expect(apage.locator('#followup-measurements')).toContainText('78 kg');
         await apage.goto(screens['Enrollment']);
         await expect(apage.locator('main').getByRole('link', { name: /Record week 2$/ })).toBeVisible();   // still only week 1
-        await expect(apage.locator('#enrollment-weeks')).toContainText('Outside the package');      // M4d: the plan for week 2
+        await expect(apage.locator('#enrollment-weeks .enrollment-week')).toHaveCount(1);   // N1b: only recorded weeks
 
-        // M4d: week 2's form starts from the plan, with the planned item outside the package ticked.
+        // N1b: week 1 alone has no chart yet; week 2 adds the second weight and the chart appears.
+        await apage.goto(screens['Weekly follow-up']);
+        await expect(apage.locator('#followup-weight')).toContainText('The chart appears after two weekly weights.');
+        await apage.goto(screens['Enrollment']);
         await apage.locator('main').getByRole('link', { name: /Record week 2$/ }).click();
-        await expect(apage.locator('#given-rows .followup-item', { hasText: 'Outside the package' }).locator('input[type="checkbox"]')).toBeChecked();
-        screens['Record a week from the plan'] = new URL(apage.url()).pathname + new URL(apage.url()).search;
-        await checkA11y(apage, 'Record week 2 follow-up (from the plan)');
+        screens['Record week 2'] = new URL(apage.url()).pathname + new URL(apage.url()).search;
+        await checkA11y(apage, 'Record week 2 follow-up');
+        await apage.locator('input[name="WeightKg"]').fill('77');
+        await apage.getByRole('button', { name: 'Save follow-up' }).click();
+        await expectMovedTo(apage, /\/Nutrition\/EnrollmentDetails\/\d+/, 'Recording week 2');
+        await apage.locator('main').getByRole('link', { name: /^Open\s+Week 2/ }).click();
+        await expectMovedTo(apage, /\/Nutrition\/FollowUpDetails\/\d+/, 'Opening week 2');
+        screens['Weekly follow-up with weight chart'] = new URL(apage.url()).pathname;
+        await expect(apage.locator('#followup-weight-chart svg[role="img"]')).toBeVisible();
+        await expect(apage.locator('#followup-weight-chart')).toContainText('\u22121 kg since week 1');   // 78 kg to 77 kg
+        await checkA11y(apage, 'Weekly follow-up with weight chart');
+
+        await apage.goto(`/Patients/Details/${patientId}?tab=nutrition`);
+        await expect(apage.locator('#nutrition-weight-chart svg[role="img"]')).toBeVisible();
+        screens['Nutrition tab with weight chart'] = `/Patients/Details/${patientId}?tab=nutrition`;
+        await checkA11y(apage, 'Nutrition tab with weight chart');
     });
 
     // N1a: the package is edited after week 1. The item given in week 1 keeps its week and item; the price changes.

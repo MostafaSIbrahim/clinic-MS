@@ -1710,9 +1710,6 @@
   <data name="Maximum discount: {0}%" xml:space="preserve">
     <value>أقصى خصم: {0}٪</value>
   </data>
-  <data name="Not recorded yet" xml:space="preserve">
-    <value>لم تُسجَّل بعد</value>
-  </data>
   <data name="Package price" xml:space="preserve">
     <value>سعر الباقة</value>
   </data>
@@ -1992,9 +1989,6 @@
   <data name="Add an item given this week" xml:space="preserve">
     <value>إضافة عنصر أُعطي هذا الأسبوع</value>
   </data>
-  <data name="Add an item to week {0}" xml:space="preserve">
-    <value>إضافة عنصر إلى الأسبوع {0}</value>
-  </data>
   <data name="Drug name" xml:space="preserve">
     <value>اسم الدواء</value>
   </data>
@@ -2010,20 +2004,8 @@
   <data name="Outside the package" xml:space="preserve">
     <value>خارج الباقة</value>
   </data>
-  <data name="Plan for the coming weeks" xml:space="preserve">
-    <value>خطة الأسابيع القادمة</value>
-  </data>
   <data name="Planned for week {0}" xml:space="preserve">
     <value>مخطط للأسبوع {0}</value>
-  </data>
-  <data name="Planned items start ticked. Untick what wasn't given, and check the quantity." xml:space="preserve">
-    <value>العناصر المخططة محددة مسبقًا. أزل التحديد عمّا لم يُعطَ، وتحقق من الكمية.</value>
-  </data>
-  <data name="Planned:" xml:space="preserve">
-    <value>المخطط:</value>
-  </data>
-  <data name="This patient's plan only; the package doesn't change. Each week's form starts from it." xml:space="preserve">
-    <value>هذه خطة هذا المريض فقط؛ لا تتغير الباقة. يبدأ نموذج كل أسبوع منها.</value>
   </data>
   <data name="Active (offered in the lists)" xml:space="preserve">
     <value>نشط (يظهر في القوائم)</value>
@@ -4434,17 +4416,11 @@
   <data name="Enrollment resumed." xml:space="preserve">
     <value>تم استئناف الاشتراك.</value>
   </data>
-  <data name="Enter a quantity above zero for each item given or planned." xml:space="preserve">
-    <value>أدخل كمية أكبر من صفر لكل عنصر مُعطى أو مخطط.</value>
-  </data>
   <data name="Enter the follow-up date." xml:space="preserve">
     <value>أدخل تاريخ المتابعة.</value>
   </data>
   <data name="Follow-up deleted. The enrollment is active again." xml:space="preserve">
     <value>تم حذف المتابعة. عاد الاشتراك نشطًا.</value>
-  </data>
-  <data name="Items can only be planned for the weeks still to come." xml:space="preserve">
-    <value>لا يمكن التخطيط للعناصر إلا للأسابيع القادمة.</value>
   </data>
   <data name="Only the latest week's follow-up can be deleted." xml:space="preserve">
     <value>لا يمكن حذف إلا متابعة آخر أسبوع.</value>
@@ -4637,5 +4613,32 @@
   </data>
   <data name="Create, edit and deactivate nutrition packages" xml:space="preserve">
     <value>إنشاء باقات التغذية وتعديلها وإيقافها</value>
+  </data>
+  <data name="Weight progress" xml:space="preserve">
+    <value>تطور الوزن</value>
+  </data>
+  <data name="Weight from {0} kg to {1} kg across {2} weighings." xml:space="preserve">
+    <value>الوزن من {0} كجم إلى {1} كجم عبر {2} قياسات.</value>
+  </data>
+  <data name="{0} kg since week {1}" xml:space="preserve">
+    <value>{0} كجم منذ الأسبوع {1}</value>
+  </data>
+  <data name="{0} kg since {1}" xml:space="preserve">
+    <value>{0} كجم منذ {1}</value>
+  </data>
+  <data name="The chart appears after two weekly weights." xml:space="preserve">
+    <value>يظهر الرسم البياني بعد تسجيل وزنين أسبوعيين.</value>
+  </data>
+  <data name="Dashed lines mark the start of each enrollment." xml:space="preserve">
+    <value>تشير الخطوط المتقطعة إلى بداية كل اشتراك.</value>
+  </data>
+  <data name="No weeks recorded yet." xml:space="preserve">
+    <value>لم يُسجَّل أي أسبوع بعد.</value>
+  </data>
+  <data name="This week's items start ticked. Untick what wasn't given, and check the quantity." xml:space="preserve">
+    <value>أصناف هذا الأسبوع محددة مسبقًا. ألغِ تحديد ما لم يُصرف، وتحقق من الكمية.</value>
+  </data>
+  <data name="Enter a quantity above zero for each item given." xml:space="preserve">
+    <value>أدخل كمية أكبر من صفر لكل صنف صُرف.</value>
   </data>
 </root>

@@ -12,8 +12,9 @@ using Xunit;
 namespace SafyaClinic.Tests.Application;
 
 /// <summary>
-/// M4d: the patient's plan for the coming weeks pre-fills each week's form (ticked), and items outside the
-/// package (catalogue injections or vitamins, or a typed drug) can be given and planned. The package never changes.
+/// M4d: items outside the package (catalogue injections or vitamins, or a typed drug) can be given, and each
+/// week's form starts with that week's items ticked. N1b: the coming weeks are no longer planned on the form;
+/// saving a week saves no plan, and a plan saved earlier (M4d) is still used for its week. The package never changes.
 /// </summary>
 public class PlanAndExtraItemsTests
 {
@@ -52,7 +53,7 @@ public class PlanAndExtraItemsTests
     private static RecordFollowUpDto Form() => new() { FollowUpDate = new DateTime(2026, 11, 8), WeightKg = 80m };
 
     [Fact]
-    public async Task Without_a_plan_the_form_starts_from_the_package_with_this_weeks_items_ticked()
+    public async Task The_form_starts_from_the_package_with_this_weeks_items_ticked()
     {
         var w = await WorldAsync();
 
@@ -62,20 +63,15 @@ public class PlanAndExtraItemsTests
         var thisWeek = Assert.Single(form.Lines, l => l.Given);
         Assert.Equal(w.Week1Item, thisWeek.PackageItemId);
         Assert.Contains(form.Lines, l => l.PackageItemId == w.Week2Item && !l.Given && l.OtherWeek);
-        Assert.Equal(new[] { 2, 3, 4 }, form.PlanWeeks);
-        Assert.Equal(w.Week2Item, Assert.Single(form.Plan).PackageItemId);   // the package's week 2
     }
 
     [Fact]
-    public async Task The_plan_saved_with_week_1_prefills_week_2_ticked_including_items_outside_the_package()
+    public async Task Items_outside_the_package_are_recorded_and_the_next_week_starts_from_the_package()
     {
         var w = await WorldAsync();
         var week1 = Form();
         week1.AdministeredItems.Add(new RecordAdministeredItemDto { Given = true, PackageItemId = w.Week1Item, ActualQuantity = 1m });
         week1.AdministeredItems.Add(new RecordAdministeredItemDto { Given = true, CustomName = " Metformin 500 ", ActualQuantity = 1m, Unit = "tab" });
-        week1.PlannedItems.Add(new RecordPlannedItemDto { WeekNumber = 2, PackageItemId = w.Week2Item, Quantity = 3m });   // changed from 2
-        week1.PlannedItems.Add(new RecordPlannedItemDto { WeekNumber = 2, InjectionId = w.Injection, Quantity = 1m });     // outside the package
-        week1.PlannedItems.Add(new RecordPlannedItemDto { WeekNumber = 3, CustomName = "Omega 3", Quantity = 2m, Unit = "cap" });
 
         var recorded = await Service(w).RecordFollowUpAsync(w.Enrollment, week1, w.Doctor);
         Assert.True(recorded.IsSuccess, string.Join(" ", recorded.Errors));
@@ -87,63 +83,57 @@ public class PlanAndExtraItemsTests
         var shown = (await Service(w).GetFollowUpByIdAsync(recorded.Data!.Id)).Data!;
         Assert.Contains(shown.AdministeredItems, a => a.ItemName == "Metformin 500" && a.OutsidePackage);
 
+        Assert.Empty(await w.Db.EnrollmentPlannedItems.ToListAsync());   // N1b: no plan is saved
+
         var form = (await Service(w).GetFollowUpFormAsync(w.Enrollment, null)).Data!;
         Assert.Equal(2, form.Week);
-        var ticked = form.Lines.Where(l => l.Given).ToList();
-        Assert.Equal(2, ticked.Count);
-        Assert.Contains(ticked, l => l.PackageItemId == w.Week2Item && l.Quantity == 3m);
-        Assert.Contains(ticked, l => l.InjectionId == w.Injection && l.OutsidePackage && l.Name == "Lipo C");
-        Assert.Equal(new[] { 3, 4 }, form.PlanWeeks);
-        Assert.Equal("Omega 3", Assert.Single(form.Plan).CustomName);   // week 3 as planned; week 4 left empty
-
-        var enrollment = (await Service(w).GetEnrollmentByIdAsync(w.Enrollment)).Data!;
-        Assert.Equal(3, enrollment.PlannedItems.Count);                 // weeks 2 and 3, shown on the enrollment page
+        var ticked = Assert.Single(form.Lines, l => l.Given);
+        Assert.Equal((w.Week2Item, 2m), (ticked.PackageItemId, ticked.Quantity));   // the package's week 2
 
         var packageItems = await w.Db.PackageItems.AsNoTracking().Where(p => p.PackageId == w.Package).ToListAsync();
         Assert.Equal(2, packageItems.Count);                            // the package never changes
-        Assert.Equal(2m, packageItems.Single(p => p.Id == w.Week2Item).Quantity);
     }
 
     [Fact]
-    public async Task Editing_a_week_replaces_the_plan_for_the_weeks_still_to_come()
+    public async Task A_plan_saved_before_N1b_is_still_used_for_its_week_and_kept()
     {
         var w = await WorldAsync();
-        var first = Form();
-        first.PlannedItems.Add(new RecordPlannedItemDto { WeekNumber = 2, VitaminId = w.Vitamin, Quantity = 1m });
-        var id = (await Service(w).RecordFollowUpAsync(w.Enrollment, first, w.Doctor)).Data!.Id;
+        w.Db.Add(new EnrollmentPlannedItem { EnrollmentId = w.Enrollment, WeekNumber = 1, InjectionId = w.Injection, Quantity = 3m });
+        await w.Db.SaveChangesAsync();
 
-        var edit = Form();
-        edit.PlannedItems.Add(new RecordPlannedItemDto { WeekNumber = 3, CustomName = "Iron", Quantity = 1m });
-        Assert.True((await Service(w).UpdateFollowUpAsync(id, edit, w.Doctor)).IsSuccess);
+        var form = (await Service(w).GetFollowUpFormAsync(w.Enrollment, null)).Data!;
+        var ticked = Assert.Single(form.Lines, l => l.Given);
+        Assert.Equal((w.Injection, 3m, true), (ticked.InjectionId, ticked.Quantity, ticked.OutsidePackage));
 
-        var plan = await w.Db.EnrollmentPlannedItems.AsNoTracking().ToListAsync();
-        Assert.Equal("Iron", Assert.Single(plan).CustomName);
+        var week1 = Form();
+        week1.AdministeredItems.Add(new RecordAdministeredItemDto { Given = true, InjectionId = w.Injection, ActualQuantity = 3m });
+        var id = (await Service(w).RecordFollowUpAsync(w.Enrollment, week1, w.Doctor)).Data!.Id;
+        Assert.True((await Service(w).UpdateFollowUpAsync(id, Form(), w.Doctor)).IsSuccess);
+
+        Assert.Single(await w.Db.EnrollmentPlannedItems.ToListAsync());   // saving and editing leave it as it was
     }
 
-    public static TheoryData<RecordPlannedItemDto> BadPlans => new()
+    public static TheoryData<RecordAdministeredItemDto> BadItems => new()
     {
-        new RecordPlannedItemDto { WeekNumber = 2, Quantity = 1m },                                          // names nothing
-        new RecordPlannedItemDto { WeekNumber = 2, InjectionId = 1, VitaminId = 1, Quantity = 1m },          // names two
-        new RecordPlannedItemDto { WeekNumber = 2, CustomName = "Iron", Quantity = 0m },                     // no quantity
-        new RecordPlannedItemDto { WeekNumber = 1, CustomName = "Iron", Quantity = 1m },                     // this week, not a coming one
-        new RecordPlannedItemDto { WeekNumber = 5, CustomName = "Iron", Quantity = 1m },                     // past week 4
-        new RecordPlannedItemDto { WeekNumber = 2, InjectionId = 999, Quantity = 1m },                       // unknown injection
-        new RecordPlannedItemDto { WeekNumber = 2, CustomName = new string('x', 201), Quantity = 1m },       // name too long
+        new RecordAdministeredItemDto { Given = true, ActualQuantity = 1m },                                          // names nothing
+        new RecordAdministeredItemDto { Given = true, InjectionId = 1, VitaminId = 1, ActualQuantity = 1m },          // names two
+        new RecordAdministeredItemDto { Given = true, CustomName = "Iron", ActualQuantity = 0m },                     // no quantity
+        new RecordAdministeredItemDto { Given = true, InjectionId = 999, ActualQuantity = 1m },                       // unknown injection
+        new RecordAdministeredItemDto { Given = true, CustomName = new string('x', 201), ActualQuantity = 1m },       // name too long
     };
 
     [Theory]
-    [MemberData(nameof(BadPlans))]
-    public async Task An_invalid_planned_item_is_refused_and_nothing_is_saved(RecordPlannedItemDto bad)
+    [MemberData(nameof(BadItems))]
+    public async Task An_invalid_given_item_is_refused_and_nothing_is_saved(RecordAdministeredItemDto bad)
     {
         var w = await WorldAsync();
         var form = Form();
-        form.PlannedItems.Add(bad);
+        form.AdministeredItems.Add(bad);
 
         var result = await Service(w).RecordFollowUpAsync(w.Enrollment, form, w.Doctor);
 
         Assert.False(result.IsSuccess);
         Assert.Empty(await w.Db.WeeklyFollowUps.ToListAsync());
-        Assert.Empty(await w.Db.EnrollmentPlannedItems.ToListAsync());
     }
 
     [Fact]
