@@ -1,0 +1,58 @@
+@model SafyaClinic.Web.Components.WeightChartView
+@inject Microsoft.Extensions.Localization.IStringLocalizer<SafyaClinic.Web.SharedResource> T
+@using SafyaClinic.Web.Components
+@{
+    // N1b: the weight chart, drawn on the server (see Components/WeightChart.cs). Screen readers get the summary
+    // as the picture's name and a table of the values. Time runs left to right in both languages.
+    var chart = Model.Chart;
+    var step = Math.Max(1, (int)Math.Ceiling(chart.Plotted.Count / 8.0));   // at most about eight time labels
+    // SVG numbers always use a dot, whatever the page's language.
+    string F(double v) => v.ToString(System.Globalization.CultureInfo.InvariantCulture);
+}
+<div class="weight-chart" id="@Model.Id">
+    @if (!chart.HasChart)
+    {
+        <p class="text-muted small mb-0">@Model.Empty</p>
+    }
+    else
+    {
+        <p class="weight-chart__change mb-2">@Model.ChangeText</p>
+        <div class="weight-chart__frame" dir="ltr">
+            <svg class="weight-chart__svg" viewBox="0 0 @F(WeightChart.Width) @F(WeightChart.Height)" role="img" aria-labelledby="@Model.Id-summary" focusable="false">
+                <title id="@Model.Id-summary">@Model.Summary</title>
+                @foreach (var tick in chart.Ticks)
+                {
+                    @* Each SVG <text> sits inside a <g>: on its own in a code block, Razor would read <text> as its own tag. *@
+                    <g>
+                        <line class="weight-chart__grid" x1="@F(chart.PlotLeft)" x2="@F(chart.PlotRight)" y1="@F(tick.Y)" y2="@F(tick.Y)" />
+                        <text class="weight-chart__axis" x="@F(chart.PlotLeft - 8)" y="@F(tick.Y + 4)" text-anchor="end">@tick.Label</text>
+                    </g>
+                }
+                @foreach (var p in chart.Plotted.Where(p => p.StartsEnrollment))
+                {
+                    <line class="weight-chart__start" x1="@F(p.X)" x2="@F(p.X)" y1="16" y2="@F(chart.PlotBottom)" />
+                }
+                <path class="weight-chart__line" d="@chart.Path" />
+                @for (var i = 0; i < chart.Plotted.Count; i++)
+                {
+                    var p = chart.Plotted[i];
+                    var timeLabel = i % step == 0 || i == chart.Plotted.Count - 1 ? p.Label : "";
+                    <g>
+                        <circle class="weight-chart__point" cx="@F(p.X)" cy="@F(p.Y)" r="4"><title>@p.Label: @T["{0} kg", p.Kg]</title></circle>
+                        <text class="weight-chart__axis" x="@F(p.X)" y="@F(WeightChart.Height - 14)" text-anchor="middle">@timeLabel</text>
+                    </g>
+                }
+            </svg>
+        </div>
+        <table class="visually-hidden">
+            <caption>@Model.Heading</caption>
+            <thead><tr><th scope="col">@Model.TimeColumn</th><th scope="col">@T["Weight (kg)"]</th></tr></thead>
+            <tbody>
+                @foreach (var p in chart.Plotted)
+                {
+                    <tr><td>@p.Label</td><td>@p.Kg</td></tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

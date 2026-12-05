@@ -1219,15 +1219,7 @@ a.app-kpi:focus-visible {
     margin: 0;
     min-width: 0;
 }
-/* M4d: the coming weeks of the plan, and the "add an item" pickers. */
-.plan-week {
-    padding: var(--space-2) 0;
-    border-bottom: 1px solid var(--color-border);
-}
-.plan-week > summary {
-    font-weight: 600;
-    cursor: pointer;
-}
+/* M4d: the "add an item" picker. */
 .followup-adder {
     max-width: 32rem;
     margin-top: var(--space-3);
@@ -1653,4 +1645,48 @@ a.app-tabs__tab {
     inline-size: 100%;
     block-size: 75vh;
     border: 0;
+}
+
+/* N1b: the weight chart (Components/WeightChart.cs), drawn as SVG and coloured from the tokens. */
+.weight-chart__frame {
+    max-inline-size: 640px;
+}
+
+.weight-chart__svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+}
+
+.weight-chart__grid {
+    stroke: var(--color-border);
+    stroke-width: 1;
+}
+
+.weight-chart__start {
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.weight-chart__line {
+    fill: none;
+    stroke: var(--color-primary);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+}
+
+.weight-chart__point {
+    fill: var(--color-surface);
+    stroke: var(--color-primary);
+    stroke-width: 2.5;
+}
+
+.weight-chart__axis {
+    fill: var(--color-text-muted);
+    font-size: 12px;
+}
+
+.weight-chart__change {
+    font-weight: var(--font-weight-semibold);
 }

@@ -75,8 +75,7 @@ namespace SafyaClinic.Application.DTOs.Nutrition
         public string? NextWeekAdjustments { get; set; }
         public List<RecordAdministeredItemDto> AdministeredItems { get; set; } = new List<RecordAdministeredItemDto>();
         public List<RecordLabResultDto> LabResults { get; set; } = new List< RecordLabResultDto > ();
-        /// <summary>M4d: the patient's plan for the coming weeks, saved with the follow-up.</summary>
-        public List<RecordPlannedItemDto> PlannedItems { get; set; } = new List<RecordPlannedItemDto>();
+        // N1b: the plan for the coming weeks is no longer entered on the form.
     }
 
     public class RecordAdministeredItemDto
@@ -89,19 +88,6 @@ namespace SafyaClinic.Application.DTOs.Nutrition
         public string? CustomName { get; set; }
         public string? Unit { get; set; }
         public decimal? ActualQuantity { get; set; }
-        public string? Notes { get; set; }
-    }
-
-    /// <summary>M4d: one item planned for a coming week (exactly one of the four item fields).</summary>
-    public class RecordPlannedItemDto
-    {
-        public int WeekNumber { get; set; }
-        public int? PackageItemId { get; set; }
-        public int? InjectionId { get; set; }
-        public int? VitaminId { get; set; }
-        public string? CustomName { get; set; }
-        public decimal? Quantity { get; set; }
-        public string? Unit { get; set; }
         public string? Notes { get; set; }
     }
 
@@ -131,8 +117,6 @@ namespace SafyaClinic.Application.DTOs.Nutrition
         public int EnrollmentId { get; set; }
         public int Week { get; set; }
         public List<FollowUpLineDto> Lines { get; set; } = new();
-        public List<int> PlanWeeks { get; set; } = new();
-        public List<FollowUpLineDto> Plan { get; set; } = new();
         public List<FollowUpLineDto> PackageItems { get; set; } = new();   // every package item, for names
         public List<CatalogueChoiceDto> Injections { get; set; } = new();
         public List<CatalogueChoiceDto> Vitamins { get; set; } = new();
