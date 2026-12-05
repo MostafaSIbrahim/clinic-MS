@@ -10,6 +10,7 @@ public interface INutritionService
     Task<ServiceResult<NutritionPackageDto>> GetPackageByIdAsync(int packageId);
     Task<ServiceResult<IEnumerable<NutritionPackageDto>>> GetActivePackagesAsync();
     Task<ServiceResult> DeactivatePackageAsync(int packageId);
+    Task<ServiceResult<NutritionPackageDto>> UpdatePackageAsync(int packageId, CreateNutritionPackageDto request, int updatedBy);   // N1a
 
     // Enrollments
     Task<ServiceResult<PatientEnrollmentDto>> EnrollPatientAsync(CreateEnrollmentDto request, int enrolledBy);

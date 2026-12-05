@@ -1,4 +1,4 @@
-﻿using SafyaClinic.Application.Security;
+using SafyaClinic.Application.Security;
 using SafyaClinic.Domain.Enums;
 using Xunit;
 
@@ -37,9 +37,9 @@ public class PermissionCatalogueTests
         [Permissions.FollowUps.View] = "A D R RA CA",
         [Permissions.FollowUps.Manage] = "A D R RA CA",
         [Permissions.FollowUps.ViewAll] = "A R RA CA",
-        [Permissions.Nutrition.View] = "A N",
+        [Permissions.Nutrition.View] = "A D N",   // N1a
         [Permissions.Nutrition.Manage] = "A N",
-        [Permissions.Nutrition.ManagePackages] = "A",
+        [Permissions.Nutrition.ManagePackages] = "A D",   // N1a
         [Permissions.Payments.View] = "A R RA CA",
         [Permissions.Payments.Collect] = "A R RA CA",
         [Permissions.Payments.Adjust] = "A RA CA",   // P9a: not the front desk

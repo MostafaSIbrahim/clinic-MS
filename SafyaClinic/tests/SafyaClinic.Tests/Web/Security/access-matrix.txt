@@ -78,20 +78,22 @@ MedicalRecords.UploadPrescriptionAttachment POST: Admin Doctor
 MedicalRecords.ViewAttachment GET: Admin Doctor
 Medicines.Search GET: Admin Doctor Nutritionist Reception ReceptionAdmin ClinicAdmin
 Nutrition.CompleteFollowUp POST: Admin Nutritionist
-Nutrition.CreatePackage GET: Admin
-Nutrition.CreatePackage POST: Admin
-Nutrition.DeactivatePackage POST: Admin
+Nutrition.CreatePackage GET: Admin Doctor
+Nutrition.CreatePackage POST: Admin Doctor
+Nutrition.DeactivatePackage POST: Admin Doctor
 Nutrition.DeleteFollowUp POST: Admin Nutritionist
 Nutrition.EditFollowUp GET: Admin Nutritionist
 Nutrition.EditFollowUp POST: Admin Nutritionist
+Nutrition.EditPackage GET: Admin Doctor
+Nutrition.EditPackage POST: Admin Doctor
 Nutrition.Enroll GET: Admin Nutritionist
 Nutrition.Enroll POST: Admin Nutritionist
-Nutrition.EnrollmentDetails ANY: Admin Nutritionist
-Nutrition.FollowUpDetails ANY: Admin Nutritionist
+Nutrition.EnrollmentDetails ANY: Admin Doctor Nutritionist
+Nutrition.FollowUpDetails ANY: Admin Doctor Nutritionist
 Nutrition.InjectionTypes ANY: Admin
-Nutrition.PackageDetails ANY: Admin Nutritionist
-Nutrition.Packages ANY: Admin Nutritionist
-Nutrition.PatientEnrollments ANY: Admin Nutritionist
+Nutrition.PackageDetails ANY: Admin Doctor Nutritionist
+Nutrition.Packages ANY: Admin Doctor Nutritionist
+Nutrition.PatientEnrollments ANY: Admin Doctor Nutritionist
 Nutrition.RecordFollowUp GET: Admin Nutritionist
 Nutrition.RecordFollowUp POST: Admin Nutritionist
 Nutrition.UpdateEnrollmentStatus POST: Admin Nutritionist

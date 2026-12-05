@@ -41,6 +41,7 @@ else
                 <th scope="col" class="app-table__num">@T["Price"]</th>
                 <th scope="col" class="app-table__num">@T["Maximum discount"]</th>
                 <th scope="col">@T["Items"]</th>
+                <th scope="col" class="app-table__num">@T["Patients"]</th>
                 <th scope="col" class="app-table__actions"><span class="visually-hidden">@T["Actions"]</span></th>
             </tr>
         </thead>
@@ -58,6 +59,7 @@ else
                     <td data-label="@T["Price"]" class="app-table__num">@p.BasePrice.ToMoney()</td>
                     <td data-label="@T["Maximum discount"]" class="app-table__num">@p.MaxDiscountPercent.ToString("0.##", inv)%</td>
                     <td data-label="@T["Items"]">@T["{0} item(s) over {1} weeks", p.Items.Count, p.DurationWeeks]</td>
+                    <td data-label="@T["Patients"]" class="app-table__num">@p.EnrolledCount</td>
                     <td class="app-table__actions">
                         <a asp-action="PackageDetails" asp-route-id="@p.Id" class="btn btn-sm btn-outline-primary">@T["Open"]<span class="visually-hidden"> @p.PackageName</span></a>
                     </td>

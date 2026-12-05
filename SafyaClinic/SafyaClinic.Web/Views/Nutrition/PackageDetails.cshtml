@@ -19,6 +19,11 @@
         }
     </div>
     <div class="page-actions">
+        @if (canManage)
+        {
+            @* N1a *@
+            <a asp-action="EditPackage" asp-route-id="@Model.Id" class="btn btn-primary"><i class="bi bi-pencil" aria-hidden="true"></i> @T["Edit"]</a>
+        }
         @if (canManage && Model.IsActive)
         {
             <form asp-action="DeactivatePackage" asp-route-id="@Model.Id" method="post" class="d-inline"
@@ -30,6 +35,12 @@
         <a asp-action="Packages" class="btn btn-outline-secondary">@T["All packages"]</a>
     </div>
 </div>
+
+@if (Model.EnrolledCount > 0)
+{
+    @* N1a: changes don't touch what enrolled patients agreed to pay. *@
+    <p class="text-muted">@T["Patients following this package: {0}. They keep the price they agreed; item changes apply to the weeks recorded from now on.", Model.EnrolledCount]</p>
+}
 
 <div class="row g-3 mb-3">
     <div class="col-sm-4">

@@ -73,6 +73,53 @@ namespace SafyaClinic.Web.Controllers
             return RedirectWithSuccess("Package created.", nameof(PackageDetails), routeValues: new { id = result.Data!.Id });
         }
 
+        // N1a: edit a package on the New package screen. Items given to or planned for a patient stay put.
+        [HttpGet]
+        [RequirePermission(Permissions.Nutrition.ManagePackages)]
+        public async Task<IActionResult> EditPackage(int id)
+        {
+            var result = await _nutritionService.GetPackageByIdAsync(id);
+            if (!result.IsSuccess || result.Data is null) { Error("Package not found."); return RedirectToAction(nameof(Packages)); }
+            var p = result.Data;
+            await LoadEditViewBagsAsync(p);
+            return View(nameof(CreatePackage), new CreateNutritionPackageDto
+            {
+                PackageName = p.PackageName,
+                Description = p.Description,
+                BasePrice = p.BasePrice,
+                MaxDiscountPercent = p.MaxDiscountPercent,
+                Items = p.Items.OrderBy(i => i.WeekNumber).ThenBy(i => i.Id).Select(i => new CreatePackageItemDto
+                {
+                    Id = i.Id, InjectionId = i.InjectionId, VitaminId = i.VitaminId,
+                    Quantity = i.Quantity, Unit = i.Unit, WeekNumber = i.WeekNumber, Notes = i.Notes,
+                }).ToList(),
+            });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequirePermission(Permissions.Nutrition.ManagePackages)]
+        public async Task<IActionResult> EditPackage(int id, CreateNutritionPackageDto model)
+        {
+            var result = ModelState.IsValid ? await _nutritionService.UpdatePackageAsync(id, model, CurrentUserId) : null;
+            if (result is { IsSuccess: true })
+                return RedirectWithSuccess("Package saved.", nameof(PackageDetails), routeValues: new { id });
+
+            if (result is not null) ApplyErrors(result);
+            var current = await _nutritionService.GetPackageByIdAsync(id);
+            if (!current.IsSuccess || current.Data is null) { Error("Package not found."); return RedirectToAction(nameof(Packages)); }
+            await LoadEditViewBagsAsync(current.Data);
+            return View(nameof(CreatePackage), model);
+        }
+
+        private async Task LoadEditViewBagsAsync(NutritionPackageDto package)
+        {
+            await LoadCatalogViewBagsAsync();
+            ViewData["PackageId"] = package.Id;
+            ViewBag.LockedItemIds = package.Items.Where(i => i.IsLocked).Select(i => i.Id).ToList();
+            ViewBag.EnrolledCount = package.EnrolledCount;
+        }
+
         private async Task LoadCatalogViewBagsAsync()
         {
             var injections = await _nutritionService.GetInjectionTypesAsync();
