@@ -12,7 +12,7 @@ public class PatientTabsTests
 
     [Theory]
     [InlineData(SystemGroups.ReceptionRole, "overview|visits|payments")]
-    [InlineData(SystemGroups.DoctorRole, "overview|visits|records|lab|timeline")]
+    [InlineData(SystemGroups.DoctorRole, "overview|visits|records|lab|nutrition|timeline")]   // N1a: nutrition
     [InlineData(SystemGroups.NutritionistRole, "overview|visits|nutrition")]
     [InlineData(SystemGroups.AdminRole, "overview|visits|records|lab|nutrition|payments|timeline")]
     [InlineData(SystemGroups.ReceptionAdminRole, "overview|visits|payments")]

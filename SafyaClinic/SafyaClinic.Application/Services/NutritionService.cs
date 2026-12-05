@@ -25,76 +25,8 @@ public class NutritionService : INutritionService
     public async Task<ServiceResult<NutritionPackageDto>> CreatePackageAsync(
         CreateNutritionPackageDto request, int createdBy)
     {
-        if (string.IsNullOrWhiteSpace(request.PackageName))
-            return ServiceResult<NutritionPackageDto>.Failure("Enter the package name.");   // M4c
-        if (request.BasePrice <= 0)
-            return ServiceResult<NutritionPackageDto>.Failure("Base price must be greater than zero.");
-        if (request.MaxDiscountPercent < 0 || request.MaxDiscountPercent > 100)
-            return ServiceResult<NutritionPackageDto>.Failure("Max discount must be between 0 and 100.");
-
-        // Validate items reference valid injection/vitamin IDs
-        // Validate package items
-        foreach (var item in request.Items)
-        {
-            if (item.InjectionId is null && item.VitaminId is null)
-                return ServiceResult<NutritionPackageDto>.Failure(
-                    "Each package item must have either an injection or a vitamin.");
-
-            if (item.InjectionId.HasValue && item.VitaminId.HasValue)
-                return ServiceResult<NutritionPackageDto>.Failure(
-                    "Each package item must have either an injection or a vitamin, not both.");
-
-            if (item.WeekNumber < 1 || item.WeekNumber > 4)
-                return ServiceResult<NutritionPackageDto>.Failure(
-                    "Week number must be between 1 and 4.");
-
-            if (item.Quantity <= 0)   // M4c
-                return ServiceResult<NutritionPackageDto>.Failure("Each item needs a quantity above zero.");
-        }
-
-        var injectionIds = request.Items
-            .Where(i => i.InjectionId.HasValue)
-            .Select(i => i.InjectionId!.Value)
-            .Distinct()
-            .ToList();
-
-        var vitaminIds = request.Items
-            .Where(i => i.VitaminId.HasValue)
-            .Select(i => i.VitaminId!.Value)
-            .Distinct()
-            .ToList();
-
-        if (injectionIds.Count > 0)
-        {
-            var existingInjectionIds = await _uow.InjectionTypes
-                .Query()
-                .Where(i => injectionIds.Contains(i.Id))
-                .Select(i => i.Id)
-                .ToListAsync();
-
-            var missingInjectionId = injectionIds
-                .FirstOrDefault(id => !existingInjectionIds.Contains(id));
-
-            if (missingInjectionId != 0)
-                return ServiceResult<NutritionPackageDto>.Failure(
-                    $"Injection type ID {missingInjectionId} not found.");
-        }
-
-        if (vitaminIds.Count > 0)
-        {
-            var existingVitaminIds = await _uow.VitaminTypes
-                .Query()
-                .Where(v => vitaminIds.Contains(v.Id))
-                .Select(v => v.Id)
-                .ToListAsync();
-
-            var missingVitaminId = vitaminIds
-                .FirstOrDefault(id => !existingVitaminIds.Contains(id));
-
-            if (missingVitaminId != 0)
-                return ServiceResult<NutritionPackageDto>.Failure(
-                    $"Vitamin type ID {missingVitaminId} not found.");
-        }
+        if (await CheckPackageAsync(request) is { } problem)
+            return ServiceResult<NutritionPackageDto>.Failure(problem);
 
         var package = new NutritionPackage
         {
@@ -133,19 +65,185 @@ public class NutritionService : INutritionService
             await BuildPackageDtoAsync(package.Id));
     }
 
+    // M4c/N1a: the checks shared by New package and Edit package. Returns the problem, or null.
+    private async Task<string?> CheckPackageAsync(CreateNutritionPackageDto request)
+    {
+        if (string.IsNullOrWhiteSpace(request.PackageName))
+            return "Enter the package name.";   // M4c
+        if (request.BasePrice <= 0)
+            return "Base price must be greater than zero.";
+        if (request.MaxDiscountPercent < 0 || request.MaxDiscountPercent > 100)
+            return "Max discount must be between 0 and 100.";
+
+        // Validate items reference valid injection/vitamin IDs
+        // Validate package items
+        foreach (var item in request.Items)
+        {
+            if (item.InjectionId is null && item.VitaminId is null)
+                return "Each package item must have either an injection or a vitamin.";
+
+            if (item.InjectionId.HasValue && item.VitaminId.HasValue)
+                return "Each package item must have either an injection or a vitamin, not both.";
+
+            if (item.WeekNumber < 1 || item.WeekNumber > 4)
+                return "Week number must be between 1 and 4.";
+
+            if (item.Quantity <= 0)   // M4c
+                return "Each item needs a quantity above zero.";
+        }
+
+        var injectionIds = request.Items
+            .Where(i => i.InjectionId.HasValue)
+            .Select(i => i.InjectionId!.Value)
+            .Distinct()
+            .ToList();
+
+        var vitaminIds = request.Items
+            .Where(i => i.VitaminId.HasValue)
+            .Select(i => i.VitaminId!.Value)
+            .Distinct()
+            .ToList();
+
+        if (injectionIds.Count > 0)
+        {
+            var existingInjectionIds = await _uow.InjectionTypes
+                .Query()
+                .Where(i => injectionIds.Contains(i.Id))
+                .Select(i => i.Id)
+                .ToListAsync();
+
+            var missingInjectionId = injectionIds
+                .FirstOrDefault(id => !existingInjectionIds.Contains(id));
+
+            if (missingInjectionId != 0)
+                return $"Injection type ID {missingInjectionId} not found.";
+        }
+
+        if (vitaminIds.Count > 0)
+        {
+            var existingVitaminIds = await _uow.VitaminTypes
+                .Query()
+                .Where(v => vitaminIds.Contains(v.Id))
+                .Select(v => v.Id)
+                .ToListAsync();
+
+            var missingVitaminId = vitaminIds
+                .FirstOrDefault(id => !existingVitaminIds.Contains(id));
+
+            if (missingVitaminId != 0)
+                return $"Vitamin type ID {missingVitaminId} not found.";
+        }
+
+        return null;
+    }
+
     public async Task<ServiceResult<NutritionPackageDto>> GetPackageByIdAsync(int packageId)
     {
         var package = await _uow.NutritionPackages.GetPackageWithItemsAsync(packageId);
         if (package is null)
             return ServiceResult<NutritionPackageDto>.Failure("Package not found.");
-        return ServiceResult<NutritionPackageDto>.Success(MapPackageDto(package));
+
+        // N1a: how many patients follow it, and which items they have been given or planned.
+        var dto = MapPackageDto(package);
+        var locked = await LockedItemIdsAsync(packageId);
+        foreach (var item in dto.Items) item.IsLocked = locked.Contains(item.Id);
+        dto.EnrolledCount = await _uow.NutritionEnrollments.CountAsync(e => e.PackageId == packageId
+            && (e.Status == EnrollmentStatus.Active || e.Status == EnrollmentStatus.OnHold));
+        return ServiceResult<NutritionPackageDto>.Success(dto);
+    }
+
+    // N1a: package items that a patient has been given or has in their plan. They stay in the package, on the
+    // same item and week, so each patient's history keeps its meaning.
+    private async Task<HashSet<int>> LockedItemIdsAsync(int packageId)
+    {
+        var given = await _uow.WeeklyAdministeredItems.Query()
+            .Where(a => a.PackageItemId != null && a.PackageItem!.PackageId == packageId)
+            .Select(a => a.PackageItemId!.Value).Distinct().ToListAsync();
+        var planned = await _uow.EnrollmentPlannedItems.Query()
+            .Where(p => p.PackageItemId != null && p.PackageItem!.PackageId == packageId)
+            .Select(p => p.PackageItemId!.Value).Distinct().ToListAsync();
+        return given.Concat(planned).ToHashSet();
+    }
+
+    // N1a: edit a package. Enrolled patients keep the price stored on their enrollment; item changes apply to
+    // weeks recorded from now on. Items already given or planned can't be removed or moved to another item or week.
+    public async Task<ServiceResult<NutritionPackageDto>> UpdatePackageAsync(int packageId, CreateNutritionPackageDto request, int updatedBy)
+    {
+        var package = await _uow.NutritionPackages.Query(asNoTracking: false).FirstOrDefaultAsync(p => p.Id == packageId);
+        if (package is null) return ServiceResult<NutritionPackageDto>.Failure("Package not found.");
+
+        if (await CheckPackageAsync(request) is { } problem)
+            return ServiceResult<NutritionPackageDto>.Failure(problem);
+
+        var items = await _uow.PackageItems.Query(asNoTracking: false).Where(i => i.PackageId == packageId).ToListAsync();
+        var byId = items.ToDictionary(i => i.Id);
+        var keptIds = request.Items.Where(i => i.Id.HasValue).Select(i => i.Id!.Value).ToList();
+        if (keptIds.Count != keptIds.Distinct().Count() || keptIds.Any(id => !byId.ContainsKey(id)))
+            return ServiceResult<NutritionPackageDto>.Failure("The package changed while you were editing it. Reload the page and try again.");
+
+        var locked = await LockedItemIdsAsync(packageId);
+        if (items.Any(i => locked.Contains(i.Id) && !keptIds.Contains(i.Id)))
+            return ServiceResult<NutritionPackageDto>.Failure("An item already given to or planned for a patient can't be removed. You can change its quantity, unit and notes.");
+        foreach (var row in request.Items.Where(r => r.Id.HasValue && locked.Contains(r.Id!.Value)))
+        {
+            var current = byId[row.Id!.Value];
+            if (current.InjectionId != row.InjectionId || current.VitaminId != row.VitaminId || current.WeekNumber != row.WeekNumber)
+                return ServiceResult<NutritionPackageDto>.Failure("An item already given to or planned for a patient stays on the same item and week. You can change its quantity, unit and notes.");
+        }
+
+        package.PackageName = request.PackageName.Trim();
+        package.Description = string.IsNullOrWhiteSpace(request.Description) ? null : request.Description.Trim();
+        package.BasePrice = request.BasePrice;
+        package.MaxDiscountPercent = request.MaxDiscountPercent;
+        package.UpdatedAt = DateTime.UtcNow;
+
+        foreach (var row in request.Items)
+        {
+            if (row.Id is { } id)
+            {
+                var item = byId[id];
+                item.InjectionId = row.InjectionId;
+                item.VitaminId = row.VitaminId;
+                item.WeekNumber = row.WeekNumber;
+                item.Quantity = row.Quantity;
+                item.Unit = row.Unit?.Trim();
+                item.Notes = row.Notes?.Trim();
+            }
+            else
+            {
+                await _uow.PackageItems.AddAsync(new PackageItem
+                {
+                    PackageId = packageId,
+                    InjectionId = row.InjectionId,
+                    VitaminId = row.VitaminId,
+                    Quantity = row.Quantity,
+                    Unit = row.Unit?.Trim(),
+                    WeekNumber = row.WeekNumber,
+                    Notes = row.Notes?.Trim(),
+                });
+            }
+        }
+        _uow.PackageItems.DeleteRange(items.Where(i => !keptIds.Contains(i.Id)).ToList());
+        await _uow.SaveChangesAsync();
+
+        await _audit.RecordAsync(AuditActions.PackageEdited, "NutritionPackage", packageId,
+            new { package.PackageName, package.BasePrice, package.MaxDiscountPercent, Items = request.Items.Count }, updatedBy);
+
+        return ServiceResult<NutritionPackageDto>.Success(await BuildPackageDtoAsync(packageId));
     }
 
     public async Task<ServiceResult<IEnumerable<NutritionPackageDto>>> GetActivePackagesAsync()
     {
         var packages = await _uow.NutritionPackages.GetActivePackagesAsync();
-        return ServiceResult<IEnumerable<NutritionPackageDto>>.Success(
-            packages.Select(MapPackageDto));
+        // N1a: how many patients follow each package (active or on hold).
+        var enrolled = await _uow.NutritionEnrollments.Query()
+            .Where(e => e.Status == EnrollmentStatus.Active || e.Status == EnrollmentStatus.OnHold)
+            .GroupBy(e => e.PackageId)
+            .Select(g => new { PackageId = g.Key, Count = g.Count() })
+            .ToDictionaryAsync(x => x.PackageId, x => x.Count);
+        var dtos = packages.Select(MapPackageDto).ToList();
+        foreach (var dto in dtos) dto.EnrolledCount = enrolled.GetValueOrDefault(dto.Id);
+        return ServiceResult<IEnumerable<NutritionPackageDto>>.Success(dtos);
     }
 
     public async Task<ServiceResult> DeactivatePackageAsync(int packageId)

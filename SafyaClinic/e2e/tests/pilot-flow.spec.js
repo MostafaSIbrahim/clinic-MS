@@ -373,6 +373,22 @@ test('nutrition: package, enroll, record and edit a week', async ({ browser }) =
         await checkA11y(apage, 'Record week 2 follow-up (from the plan)');
     });
 
+    // N1a: the package is edited after week 1. The item given in week 1 keeps its week and item; the price changes.
+    await test.step('Admin edits the package; the item given in week 1 stays locked', async () => {
+        await apage.goto(screens['Nutrition package']);
+        await apage.locator('main').getByRole('link', { name: 'Edit', exact: true }).click();
+        await expectMovedTo(apage, /\/Nutrition\/EditPackage\/\d+/, 'Opening Edit package');
+        screens['Edit package'] = new URL(apage.url()).pathname;
+        await expect(apage.locator('#pkg-0-week')).toBeDisabled();
+        await expect(apage.locator('#pkg-0-item')).toBeDisabled();
+        await expect(apage.locator('#item-rows .package-item').first()).toContainText('Given to or planned for a patient');
+        await checkA11y(apage, 'Edit package');
+        await apage.locator('input[name="BasePrice"]').fill('1100');
+        await apage.getByRole('button', { name: 'Save changes' }).click();
+        await expectMovedTo(apage, /\/Nutrition\/PackageDetails\/\d+/, 'Saving the package');
+        await expect(apage.locator('main')).toContainText('Patients following this package: 1');
+    });
+
     await admin.context.close();
 });
 

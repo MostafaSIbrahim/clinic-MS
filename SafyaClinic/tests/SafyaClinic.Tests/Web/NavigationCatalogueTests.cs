@@ -21,7 +21,7 @@ public class NavigationCatalogueTests
     [InlineData(SystemGroups.AdminRole,
         "Dashboard|Patients|Appointments|Reservations|Doctor Queues|Follow-ups|My schedule|Doctor schedules|Analysis|Nutrition|Payment Dashboard|Payment Reports|Users|Permission Groups|Settings|Patient Sources|Clinics")]
     [InlineData(SystemGroups.DoctorRole,
-        "Dashboard|Patients|Appointments|Reservations|My Queue|Follow-ups|My schedule|Analysis|Payment Reports")]
+        "Dashboard|Patients|Appointments|Reservations|My Queue|Follow-ups|My schedule|Analysis|Nutrition|Payment Reports")]   // N1a: Nutrition
     [InlineData(SystemGroups.NutritionistRole,
         "Dashboard|Patients|Appointments|Reservations|My schedule|Nutrition")]
     [InlineData(SystemGroups.ReceptionRole,

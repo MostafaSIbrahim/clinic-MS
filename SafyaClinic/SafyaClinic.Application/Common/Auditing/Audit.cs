@@ -42,6 +42,7 @@ public static class AuditActions
     public const string FollowUpEdited = "FollowUp.Edited";    // M4b
     public const string FollowUpDeleted = "FollowUp.Deleted";  // M4b
     public const string ClinicProfileSaved = "ClinicProfile.Saved";   // M5d
+    public const string PackageEdited = "Package.Edited";             // N1a
 }
 
 /// <summary>Who is acting and from where — supplied by the web layer.</summary>

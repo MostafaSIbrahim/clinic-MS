@@ -4,7 +4,14 @@
     // M4c: a new nutrition package. Shared fields, English and Arabic. Each weekly item row has visible labels
     // and one Item list (injections and vitamins grouped) instead of two lists where exactly one had to be
     // chosen. Rows entered come back if the server refuses, and typing is kept across a language switch.
-    ViewData["Title"] = T["New package"].Value;
+    // N1a: the same screen edits a package (ViewData["PackageId"]). Rows already given to or planned for a patient
+    // keep their item and week and can't be removed; their quantity, unit and notes can change.
+    var packageId = ViewData["PackageId"] as int?;
+    var editing = packageId is not null;
+    var lockedIds = ViewBag.LockedItemIds as IEnumerable<int> ?? Enumerable.Empty<int>();
+    var enrolledCount = ViewBag.EnrolledCount as int? ?? 0;
+    var draftKey = editing ? $"package-{packageId}" : "package-new";
+    ViewData["Title"] = (editing ? T["Edit package"] : T["New package"]).Value;
     var injections = ViewBag.InjectionTypes as IEnumerable<InjectionTypeDto> ?? Enumerable.Empty<InjectionTypeDto>();
     var vitamins = ViewBag.VitaminTypes as IEnumerable<VitaminTypeDto> ?? Enumerable.Empty<VitaminTypeDto>();
     var catalogue = new
@@ -17,12 +24,13 @@
         week = T["Week"].Value, weekN = T["Week {0}", "{0}"].Value, item = T["Item"].Value, choose = T["Choose an item"].Value,
         injections = T["Injections"].Value, vitamins = T["Vitamins"].Value, quantity = T["Quantity"].Value,
         unit = T["Unit"].Value, notes = T["Notes"].Value, remove = T["Remove this item"].Value, row = T["Item {0}", "{0}"].Value,
+        locked = T["Given to or planned for a patient: the item and week stay; quantity, unit and notes can change."].Value,
     };
     var restoreDraft = Context.Request.Method == "GET" ? "true" : "false";
 }
 <div class="page-toolbar">
     <div>
-        <h1>@T["New package"]</h1>
+        <h1>@(editing ? T["Edit package"] : T["New package"])</h1>
         <p class="text-muted mb-0">@T["A package runs four weekly follow-ups. Add what is given each week."]</p>
     </div>
     @if (await Can.HasAsync(Permissions.Settings.Lookups))
@@ -34,9 +42,15 @@
     }
 </div>
 
-<form asp-action="CreatePackage" method="post" class="followup-form" data-draft-key="package-new" data-draft-restore="@restoreDraft" data-draft-prepare="ensureItemRows">
+<form asp-action="@(editing ? "EditPackage" : "CreatePackage")" asp-route-id="@packageId" method="post" class="followup-form" data-draft-key="@draftKey" data-draft-restore="@restoreDraft" data-draft-prepare="ensureItemRows">
     @Html.AntiForgeryToken()
     <div asp-validation-summary="All" class="alert alert-danger py-2" role="alert" tabindex="-1"></div>
+    @if (editing && enrolledCount > 0)
+    {
+        <div class="alert alert-info" role="status">
+            @T["Patients following this package: {0}. They keep the price they agreed; item changes apply to the weeks recorded from now on.", enrolledCount]
+        </div>
+    }
 
     <app-card id="package-details" title="@T["Package"].Value" level="2" icon="bi-capsule">
         <div class="row g-3">
@@ -60,8 +74,15 @@
     </app-card>
 
     <div class="form-actions">
-        <button type="submit" class="btn btn-primary">@T["Create package"]</button>
-        <a asp-action="Packages" class="btn btn-outline-secondary" data-draft-discard="package-new">@T["Cancel"]</a>
+        <button type="submit" class="btn btn-primary">@(editing ? T["Save changes"] : T["Create package"])</button>
+        @if (editing)
+        {
+            <a asp-action="PackageDetails" asp-route-id="@packageId" class="btn btn-outline-secondary" data-draft-discard="@draftKey">@T["Cancel"]</a>
+        }
+        else
+        {
+            <a asp-action="Packages" class="btn btn-outline-secondary" data-draft-discard="package-new">@T["Cancel"]</a>
+        }
     </div>
 </form>
 
@@ -71,6 +92,7 @@
         const catalogue = @Html.Raw(Json.Serialize(catalogue));
         const itemLabels = @Html.Raw(Json.Serialize(labels));
         const enteredItems = @Html.Raw(Json.Serialize(Model.Items));
+        const lockedItems = new Set(@Html.Raw(Json.Serialize(lockedIds)));
         const escItem = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
         let itemIndex = 0;
 
@@ -89,6 +111,7 @@
             document.getElementById('item-rows').insertAdjacentHTML('beforeend', `
                 <fieldset class="package-item" data-index="${i}">
                     <legend class="visually-hidden">${escItem(itemLabels.row.replace('{0}', i + 1))}</legend>
+                    <input type="hidden" name="Items[${i}].Id" value="${item && item.id ? escItem(item.id) : ''}" />
                     <div><label class="form-label small mb-1" for="${id('week')}">${escItem(itemLabels.week)}</label>
                         <select class="form-select form-select-sm" id="${id('week')}" name="Items[${i}].WeekNumber">${weeks}</select></div>
                     <div><label class="form-label small mb-1" for="${id('item')}">${escItem(itemLabels.item)}</label>
@@ -115,6 +138,18 @@
                 row.querySelector('[name$=".Notes"]').value = item.notes || '';
             }
             syncChoice(row, false);
+            if (item && item.id && lockedItems.has(item.id)) lockRow(row);
+        }
+
+        // N1a: a row given to or planned for a patient keeps its week and item (the server checks this too).
+        function lockRow(row) {
+            const week = row.querySelector('select[name$=".WeekNumber"]');
+            week.insertAdjacentHTML('afterend', `<input type="hidden" name="${week.name}" value="${escItem(week.value)}" />`);
+            week.removeAttribute('name');
+            week.disabled = true;
+            row.querySelector('.package-item__choice').disabled = true;
+            const remove = row.querySelector('.followup-lab__remove');
+            remove.innerHTML = `<span class="package-item__locked small text-muted"><i class="bi bi-lock" aria-hidden="true"></i> ${escItem(itemLabels.locked)}</span>`;
         }
 
         function syncChoice(row, fillUnit) {

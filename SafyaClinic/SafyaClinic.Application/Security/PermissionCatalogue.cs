@@ -141,7 +141,7 @@ public static class PermissionCatalogue
 
         new(Permissions.Nutrition.View, "Nutrition", "See packages, enrollments and weekly follow-ups"),
         new(Permissions.Nutrition.Manage, "Nutrition", "Enroll patients; record, edit and delete weekly follow-ups"),
-        new(Permissions.Nutrition.ManagePackages, "Nutrition", "Create and deactivate nutrition packages"),
+        new(Permissions.Nutrition.ManagePackages, "Nutrition", "Create, edit and deactivate nutrition packages"),   // N1a: edit
 
         new(Permissions.Payments.View, "Payments", "See patient payment summaries, the payment audit and unpaid visits"),
         new(Permissions.Payments.Collect, "Payments", "Collect payments"),
@@ -183,7 +183,7 @@ public static class SystemGroups
         new(AdminRole, "Administrators", "Full access, including users and settings",
             PermissionCatalogue.All.Select(p => p.Code).ToArray()),
 
-        new(DoctorRole, "Doctors", "Consultations, medical records, lab requests and their own payment report", new[]
+        new(DoctorRole, "Doctors", "Consultations, medical records, lab requests, nutrition packages and their own payment report", new[]
         {
             Permissions.Patients.View, Permissions.Patients.Edit, Permissions.Patients.ViewTimeline, Permissions.Patients.EditMedical,
             Permissions.Reservations.View, Permissions.Reservations.Manage, Permissions.Reservations.ViewQueue, Permissions.Reservations.StartConsultation,
@@ -192,6 +192,7 @@ public static class SystemGroups
             Permissions.FollowUps.View, Permissions.FollowUps.Manage,
             Permissions.Payments.ViewReport, Permissions.Payments.ReportAnyDate,
             Permissions.Schedule.ManageOwn,
+            Permissions.Nutrition.View, Permissions.Nutrition.ManagePackages,   // N1a: doctors manage packages
         }),
 
         new(NutritionistRole, "Nutritionists", "Nutrition enrollments and weekly follow-ups", new[]

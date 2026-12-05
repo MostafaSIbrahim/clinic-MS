@@ -2301,9 +2301,6 @@
   <data name="Full access, including users and settings" xml:space="preserve">
     <value>وصول كامل، بما في ذلك المستخدمون والإعدادات</value>
   </data>
-  <data name="Consultations, medical records, lab requests and their own payment report" xml:space="preserve">
-    <value>الكشوفات والسجلات الطبية وطلبات التحاليل وتقرير مدفوعاتهم</value>
-  </data>
   <data name="Nutrition enrollments and weekly follow-ups" xml:space="preserve">
     <value>اشتراكات التغذية والمتابعات الأسبوعية</value>
   </data>
@@ -2396,9 +2393,6 @@
   </data>
   <data name="Enroll patients; record, edit and delete weekly follow-ups" xml:space="preserve">
     <value>اشتراك المرضى؛ تسجيل المتابعات الأسبوعية وتعديلها وحذفها</value>
-  </data>
-  <data name="Create and deactivate nutrition packages" xml:space="preserve">
-    <value>إنشاء باقات التغذية وإيقافها</value>
   </data>
   <data name="See patient payment summaries, the payment audit and unpaid visits" xml:space="preserve">
     <value>عرض ملخصات مدفوعات المرضى ومراجعة المدفوعات والزيارات غير المدفوعة</value>
@@ -4616,5 +4610,32 @@
   </data>
   <data name="Back to the home page" xml:space="preserve">
     <value>العودة إلى الصفحة الرئيسية</value>
+  </data>
+  <data name="Edit package" xml:space="preserve">
+    <value>تعديل الباقة</value>
+  </data>
+  <data name="Package saved." xml:space="preserve">
+    <value>تم حفظ الباقة.</value>
+  </data>
+  <data name="Given to or planned for a patient: the item and week stay; quantity, unit and notes can change." xml:space="preserve">
+    <value>صُرف لمريض أو مخطط له: يبقى الصنف والأسبوع، ويمكن تغيير الكمية والوحدة والملاحظات.</value>
+  </data>
+  <data name="Patients following this package: {0}. They keep the price they agreed; item changes apply to the weeks recorded from now on." xml:space="preserve">
+    <value>عدد المرضى المتابعين لهذه الباقة: {0}. يحتفظون بالسعر المتفق عليه، وتنطبق تغييرات الأصناف على الأسابيع المسجلة من الآن.</value>
+  </data>
+  <data name="The package changed while you were editing it. Reload the page and try again." xml:space="preserve">
+    <value>تغيّرت الباقة أثناء تعديلها. أعد تحميل الصفحة وحاول مرة أخرى.</value>
+  </data>
+  <data name="An item already given to or planned for a patient can't be removed. You can change its quantity, unit and notes." xml:space="preserve">
+    <value>لا يمكن حذف صنف صُرف لمريض أو مخطط له. يمكنك تغيير الكمية والوحدة والملاحظات.</value>
+  </data>
+  <data name="An item already given to or planned for a patient stays on the same item and week. You can change its quantity, unit and notes." xml:space="preserve">
+    <value>الصنف الذي صُرف لمريض أو مخطط له يبقى على نفس الصنف والأسبوع. يمكنك تغيير الكمية والوحدة والملاحظات.</value>
+  </data>
+  <data name="Consultations, medical records, lab requests, nutrition packages and their own payment report" xml:space="preserve">
+    <value>الكشوفات والسجلات الطبية وطلبات التحاليل وباقات التغذية وتقرير مدفوعاتهم</value>
+  </data>
+  <data name="Create, edit and deactivate nutrition packages" xml:space="preserve">
+    <value>إنشاء باقات التغذية وتعديلها وإيقافها</value>
   </data>
 </root>
